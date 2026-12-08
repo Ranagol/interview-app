@@ -3,11 +3,12 @@
 import streamlit as st
 from openai import OpenAIError
 
-# Import the functions and constants from the questions module
+# Import the prompt from the prompts module, and the functions and constants
+# from the questions module
+from interview_app.prompts import ROLE_PROMPT
 from interview_app.questions import (
     DIFFICULTIES,
     LANGUAGES,
-    ROLE_PROMPT,
     generate_questions,
 )
 

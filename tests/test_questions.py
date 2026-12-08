@@ -1,18 +1,14 @@
 import pytest
 
-from interview_app.questions import (
-    BASE_RULES,
+from interview_app.prompts import (
     COT_PROMPT,
     FEW_SHOT_PROMPT,
-    OUTPUT_RULE,
     QUESTIONS_MARKER,
     ROLE_PROMPT,
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
-    create_prompt,
-    generate_questions,
-    split_reasoning,
 )
+from interview_app.questions import create_prompt, generate_questions, split_reasoning
 
 
 def test_system_prompt_comes_first():
@@ -32,30 +28,15 @@ def test_user_prompt_contains_all_languages_and_difficulty():
     assert "Hard" in user_prompt
 
 
-def test_prompts_differ_by_one_technique():
-    # Every prompt is built on the same zero-shot rules...
-    assert ZERO_SHOT_PROMPT in ROLE_PROMPT
-    assert ZERO_SHOT_PROMPT in FEW_SHOT_PROMPT
-    # ...and only the role prompt gives the AI a role,
-    assert "You are" in ROLE_PROMPT
-    assert "You are" not in ZERO_SHOT_PROMPT
-    assert "You are" not in FEW_SHOT_PROMPT
-    # ...and only the few-shot prompt contains examples.
-    assert "Example" in FEW_SHOT_PROMPT
-    assert "Example" not in ZERO_SHOT_PROMPT
-    assert "Example" not in ROLE_PROMPT
-
-
-def test_zero_shot_is_base_rules_plus_output_rule():
-    assert ZERO_SHOT_PROMPT == BASE_RULES + OUTPUT_RULE
-
-
-def test_reasoning_prompts_use_marker_instead_of_output_rule():
-    for prompt in (COT_PROMPT, SELF_CRITIQUE_PROMPT):
-        assert prompt.startswith(BASE_RULES)
-        assert QUESTIONS_MARKER in prompt
-        # The "no text before the list" rule would forbid the reasoning
-        assert OUTPUT_RULE not in prompt
+def test_only_reasoning_prompts_ask_for_the_questions_marker():
+    # The prompts are edited separately, so this guards the one thing the code relies on:
+    # split_reasoning() needs the reasoning prompts to ask for the marker line...
+    assert QUESTIONS_MARKER in COT_PROMPT
+    assert QUESTIONS_MARKER in SELF_CRITIQUE_PROMPT
+    # ...and the other prompts must not mention it, or their answers would be split too.
+    assert QUESTIONS_MARKER not in ZERO_SHOT_PROMPT
+    assert QUESTIONS_MARKER not in ROLE_PROMPT
+    assert QUESTIONS_MARKER not in FEW_SHOT_PROMPT
 
 
 def test_split_reasoning_with_marker():
