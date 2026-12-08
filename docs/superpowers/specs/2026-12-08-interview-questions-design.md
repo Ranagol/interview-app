@@ -26,7 +26,7 @@ Code must stay simple.
 - `DIFFICULTIES` — `["Easy", "Medium", "Hard"]`.
 - `SYSTEM_PROMPT` — the rules: act as a web developer interviewer; return exactly 5 questions as a
   numbered Markdown list, no answers, no intro text; what easy / medium / hard mean.
-- `build_messages(languages, difficulty)` — returns the `[system, user]` message list; the user
+- `create_prompt(languages, difficulty)` — returns the `[system, user]` message list; the user
   prompt contains only the chosen languages and difficulty.
 - `generate_questions(languages, difficulty)` — reads env vars, calls OpenRouter via the `openai`
   client (`base_url="https://openrouter.ai/api/v1"`), returns the text.
@@ -39,7 +39,7 @@ Code must stay simple.
 - Otherwise `st.spinner` while calling, then `st.markdown` of the result.
 
 **`tests/test_questions.py`**
-- Tests for `build_messages` (system prompt first, languages and difficulty appear in user prompt).
+- Tests for `create_prompt` (system prompt first, languages and difficulty appear in user prompt).
   No real API calls.
 
 ## Left to the builder

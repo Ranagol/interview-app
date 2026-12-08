@@ -7,9 +7,10 @@ import streamlit as st
 from dotenv import load_dotenv
 from openai import OpenAIError
 
+# Import the functions and constants from the questions module
 from interview_app.questions import DIFFICULTIES, LANGUAGES, generate_questions
 
-# Read OPENROUTER_API_KEY and OPENROUTER_MODEL from .env into os.environ
+# Read OPENROUTER_API_KEY, OPENROUTER_MODEL and OPENROUTER_BASE_URL from .env into os.environ
 load_dotenv()
 
 st.set_page_config(page_title="Interview question generator", page_icon=":material/quiz:")
@@ -38,5 +39,6 @@ if generate:
             # Problems talking to OpenRouter: wrong key, unknown model, no internet, ...
             st.error(f"Could not reach OpenRouter: {error}", icon=":material/error:")
         else:
+            # Display the questions in a subheader and markdown block
             st.subheader(f"{difficulty} questions: {', '.join(languages)}")
             st.markdown(questions)

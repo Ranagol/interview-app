@@ -32,7 +32,7 @@
 
 **Interfaces — Produces:**
 - `LANGUAGES: list[str]`, `DIFFICULTIES: list[str]`, `SYSTEM_PROMPT: str`
-- `build_messages(languages: list[str], difficulty: str) -> list[dict]`
+- `create_prompt(languages: list[str], difficulty: str) -> list[dict]`
 - `generate_questions(languages: list[str], difficulty: str) -> str` — raises `RuntimeError` for missing env vars or empty reply.
 
 - [ ] Write tests: system message first with `SYSTEM_PROMPT`; user message contains every language and the difficulty; `generate_questions` raises `RuntimeError` when env vars are missing.
