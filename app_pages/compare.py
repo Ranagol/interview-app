@@ -4,12 +4,15 @@ import streamlit as st
 from openai import OpenAIError
 
 from interview_app.questions import (
+    COT_PROMPT,
     DIFFICULTIES,
     FEW_SHOT_PROMPT,
     LANGUAGES,
     ROLE_PROMPT,
+    SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
     generate_questions,
+    split_reasoning,
 )
 
 # The prompts to compare: column title -> system prompt
@@ -17,7 +20,10 @@ PROMPTS = {
     "Zero-shot": ZERO_SHOT_PROMPT,
     "Role": ROLE_PROMPT,
     "Few-shot": FEW_SHOT_PROMPT,
+    "Chain-of-Thought": COT_PROMPT,
+    "Self-critique": SELF_CRITIQUE_PROMPT,
 }
+COLUMN_WIDTH = 420  # pixels; about 3 columns fit on a laptop screen, scroll for the rest
 
 
 # Cache answers in memory: the same languages + difficulty + prompt text
@@ -44,24 +50,49 @@ with st.container(border=True):
 if compare and not languages:
     st.warning("Please choose at least one language.", icon=":material/warning:")
 
-# One column per prompt. The prompt is always shown; the questions appear
-# below it after clicking Compare, each column as soon as its answer arrives.
-columns = st.columns(len(PROMPTS))
-for column, (name, system_prompt) in zip(columns, PROMPTS.items()):
-    with column, st.container(border=True):
-        st.subheader(name)
-        st.caption("System prompt")
-        st.code(system_prompt, language=None, wrap_lines=True)
+# Every Streamlit container is at most as wide as the page, so the row of prompts below
+# would get its own scrollbar at its bottom edge (moving as the row grows), and the input
+# section above could never be wider than the page.
+# This CSS lets the page's main content block grow to the width of its widest content
+# (the prompt row). Everything inside then stretches to that width, so the input section
+# is exactly as wide as the prompt row, and the page's own scrollbar (always at the bottom
+# of the window) scrolls sideways.
+# - max-content: as wide as the widest content; min-width keeps it at least page-wide
+# - align-self: start at the left edge, so nothing is cut off when scrolling left
+st.html(
+    """<style>
+    .stMainBlockContainer {
+        width: max-content !important;
+        min-width: 100% !important;
+        align-self: flex-start !important;
+    }
+    </style>"""
+)
 
-        if compare and languages:
-            st.caption("Questions")
-            try:
-                with st.spinner("Writing questions..."):
-                    # Sorted, so "PHP + Python" and "Python + PHP" share one cache entry
-                    questions = cached_questions(sorted(languages), difficulty, system_prompt)
-            except RuntimeError as error:
-                st.error(str(error), icon=":material/error:")
-            except OpenAIError as error:
-                st.error(f"Could not reach OpenRouter: {error}", icon=":material/error:")
-            else:
-                st.markdown(questions)
+# One column per prompt, all in a single row. wrap=False keeps them on one line.
+# The prompt is always shown; the questions appear below it after clicking Compare,
+# each column as soon as its answer arrives.
+with st.container(horizontal=True, wrap=False):
+    for name, system_prompt in PROMPTS.items():
+        with st.container(border=True, width=COLUMN_WIDTH):
+            st.subheader(name)
+            st.caption("System prompt")
+            st.code(system_prompt, language=None, wrap_lines=True)
+
+            if compare and languages:
+                st.caption("Questions")
+                try:
+                    with st.spinner("Writing questions..."):
+                        # Sorted, so "PHP + Python" and "Python + PHP" share one cache entry
+                        answer = cached_questions(sorted(languages), difficulty, system_prompt)
+                except RuntimeError as error:
+                    st.error(str(error), icon=":material/error:")
+                except OpenAIError as error:
+                    st.error(f"Could not reach OpenRouter: {error}", icon=":material/error:")
+                else:
+                    # Reasoning prompts write their working-out before the questions
+                    reasoning, questions = split_reasoning(answer)
+                    if reasoning:
+                        with st.expander("Show reasoning", icon=":material/psychology:"):
+                            st.markdown(reasoning)
+                    st.markdown(questions)

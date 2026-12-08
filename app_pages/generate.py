@@ -4,7 +4,12 @@ import streamlit as st
 from openai import OpenAIError
 
 # Import the functions and constants from the questions module
-from interview_app.questions import DIFFICULTIES, LANGUAGES, ROLE_PROMPT, generate_questions
+from interview_app.questions import (
+    DIFFICULTIES,
+    LANGUAGES,
+    ROLE_PROMPT,
+    generate_questions,
+)
 
 st.title(":material/quiz: Interview question generator")
 st.caption("Practice for your next web developer interview with 5 fresh questions.")

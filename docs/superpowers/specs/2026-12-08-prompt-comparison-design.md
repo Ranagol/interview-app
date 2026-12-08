@@ -33,3 +33,13 @@ The user judges by reading the outputs side by side on a new page.
 - `src/interview_app/questions.py` — `ZERO_SHOT_PROMPT`, `ROLE_PROMPT` (replaces `SYSTEM_PROMPT`),
   `FEW_SHOT_PROMPT`; `create_prompt()` and `generate_questions()` take a `system_prompt` parameter.
 - Tests updated for the new parameter, plus a test that the prompts differ as intended.
+
+## Addition: Chain-of-Thought and Self-critique
+- Zero-shot prompt split into `BASE_RULES` + `OUTPUT_RULE` (zero-shot text unchanged).
+- `COT_PROMPT` = `BASE_RULES` + "reason step by step, then `## Questions`, then the list".
+- `SELF_CRITIQUE_PROMPT` = `BASE_RULES` + "draft, critique, then `## Questions`, then the final list".
+- `split_reasoning(text) -> (reasoning, questions)` splits at the marker; no marker → whole text
+  is the questions. Reasoning is shown in a collapsible section on the compare page.
+- Compare page shows prompts in rows of 3 columns. `max_tokens` raised to make room for reasoning.
+- Rejected alternatives for the 2nd technique: step-back (too close to CoT), JSON output
+  (changes format, not thinking).

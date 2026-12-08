@@ -9,7 +9,11 @@ from dotenv import load_dotenv
 # Read OPENROUTER_API_KEY, OPENROUTER_MODEL and OPENROUTER_BASE_URL from .env into os.environ
 load_dotenv()
 
-st.set_page_config(page_title="Interview question generator", page_icon=":material/quiz:")
+# layout="centered" is set on every run, so the Compare page's wide layout
+# doesn't stay switched on after navigating to another page
+st.set_page_config(
+    page_title="Interview question generator", page_icon=":material/quiz:", layout="centered"
+)
 
 # Each st.Page is one file in app_pages/; position="top" shows them as a navigation bar
 page = st.navigation(

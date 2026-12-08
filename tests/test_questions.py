@@ -1,11 +1,17 @@
 import pytest
 
 from interview_app.questions import (
+    BASE_RULES,
+    COT_PROMPT,
     FEW_SHOT_PROMPT,
+    OUTPUT_RULE,
+    QUESTIONS_MARKER,
     ROLE_PROMPT,
+    SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
     create_prompt,
     generate_questions,
+    split_reasoning,
 )
 
 
@@ -38,6 +44,34 @@ def test_prompts_differ_by_one_technique():
     assert "Example" in FEW_SHOT_PROMPT
     assert "Example" not in ZERO_SHOT_PROMPT
     assert "Example" not in ROLE_PROMPT
+
+
+def test_zero_shot_is_base_rules_plus_output_rule():
+    assert ZERO_SHOT_PROMPT == BASE_RULES + OUTPUT_RULE
+
+
+def test_reasoning_prompts_use_marker_instead_of_output_rule():
+    for prompt in (COT_PROMPT, SELF_CRITIQUE_PROMPT):
+        assert prompt.startswith(BASE_RULES)
+        assert QUESTIONS_MARKER in prompt
+        # The "no text before the list" rule would forbid the reasoning
+        assert OUTPUT_RULE not in prompt
+
+
+def test_split_reasoning_with_marker():
+    text = f"I should focus on APIs.\n\n{QUESTIONS_MARKER}\n1. First?\n2. Second?"
+
+    reasoning, questions = split_reasoning(text)
+
+    assert reasoning == "I should focus on APIs."
+    assert questions == "1. First?\n2. Second?"
+
+
+def test_split_reasoning_without_marker_keeps_everything_as_questions():
+    reasoning, questions = split_reasoning("1. First?\n2. Second?")
+
+    assert reasoning == ""
+    assert questions == "1. First?\n2. Second?"
 
 
 def test_missing_env_vars_raise_readable_error(monkeypatch):
