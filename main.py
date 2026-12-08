@@ -14,6 +14,7 @@ st.set_page_config(page_title="Interview question generator", page_icon=":materi
 # Each st.Page is one file in app_pages/; position="top" shows them as a navigation bar
 page = st.navigation(
     [
+        st.Page("app_pages/home.py", title="Home", icon=":material/home:", default=True),
         st.Page("app_pages/generate.py", title="Generate questions", icon=":material/quiz:"),
         st.Page("app_pages/compare.py", title="Compare prompts", icon=":material/compare:"),
     ],
