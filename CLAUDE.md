@@ -7,7 +7,7 @@ Python, Streamlit, OpenRouter
 
 - Package/env manager: **uv**. Python 3.12 (`.python-version`); the project venv is `.venv/`.
 - Build backend: `uv_build` with a `src/` layout (package `interview_app`).
-- The only runtime dependency is `streamlit>=1.68.0`.
+- Runtime dependencies: `streamlit`, `openai` (used as the OpenRouter client), `python-dotenv`.
 
 ```bash
 uv sync                    # install/refresh the venv from uv.lock
