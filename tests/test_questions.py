@@ -1,16 +1,22 @@
 import pytest
 
-from interview_app.questions import SYSTEM_PROMPT, create_prompt, generate_questions
+from interview_app.questions import (
+    FEW_SHOT_PROMPT,
+    ROLE_PROMPT,
+    ZERO_SHOT_PROMPT,
+    create_prompt,
+    generate_questions,
+)
 
 
 def test_system_prompt_comes_first():
-    messages = create_prompt(["Python"], "Easy")
+    messages = create_prompt(["Python"], "Easy", ROLE_PROMPT)
 
-    assert messages[0] == {"role": "system", "content": SYSTEM_PROMPT}
+    assert messages[0] == {"role": "system", "content": ROLE_PROMPT}
 
 
 def test_user_prompt_contains_all_languages_and_difficulty():
-    messages = create_prompt(["PHP", "JavaScript"], "Hard")
+    messages = create_prompt(["PHP", "JavaScript"], "Hard", ROLE_PROMPT)
 
     assert messages[1]["role"] == "user"
     user_prompt = messages[1].get("content")
@@ -20,6 +26,20 @@ def test_user_prompt_contains_all_languages_and_difficulty():
     assert "Hard" in user_prompt
 
 
+def test_prompts_differ_by_one_technique():
+    # Every prompt is built on the same zero-shot rules...
+    assert ZERO_SHOT_PROMPT in ROLE_PROMPT
+    assert ZERO_SHOT_PROMPT in FEW_SHOT_PROMPT
+    # ...and only the role prompt gives the AI a role,
+    assert "You are" in ROLE_PROMPT
+    assert "You are" not in ZERO_SHOT_PROMPT
+    assert "You are" not in FEW_SHOT_PROMPT
+    # ...and only the few-shot prompt contains examples.
+    assert "Example" in FEW_SHOT_PROMPT
+    assert "Example" not in ZERO_SHOT_PROMPT
+    assert "Example" not in ROLE_PROMPT
+
+
 def test_missing_env_vars_raise_readable_error(monkeypatch):
     # monkeypatch temporarily removes the variables just for this test
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
@@ -27,4 +47,4 @@ def test_missing_env_vars_raise_readable_error(monkeypatch):
     monkeypatch.delenv("OPENROUTER_BASE_URL", raising=False)
 
     with pytest.raises(RuntimeError, match="OPENROUTER_BASE_URL"):
-        generate_questions(["Python"], "Easy")
+        generate_questions(["Python"], "Easy", ZERO_SHOT_PROMPT)
