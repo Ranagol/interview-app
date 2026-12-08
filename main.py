@@ -1,34 +1,42 @@
-import os
+"""Streamlit page: the user picks languages and a difficulty, and gets 5 interview questions.
+
+Run with:  uv run streamlit run main.py
+"""
 
 import streamlit as st
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAIError
 
-# Read variables from .env into os.environ
-load_dotenv()  
+from interview_app.questions import DIFFICULTIES, LANGUAGES, generate_questions
 
-client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    # Now we read the API key from the environment variable
-    api_key=os.environ["OPENROUTER_API_KEY"],
-)
+# Read OPENROUTER_API_KEY and OPENROUTER_MODEL from .env into os.environ
+load_dotenv()
 
-# Define the parameters for the API call
-response = client.chat.completions.create(
-    model="openai/gpt-6-luna",  # Specify the model to use
-    messages=[
-        {"role": "system", "content": "You are a knowledgeable assistant."},
-        {"role": "user", "content": "Please just greet me with a friendly message."},
-        
-    ],
-    max_tokens=1000,  # Cap total output tokens
-)
+st.set_page_config(page_title="Interview question generator", page_icon=":material/quiz:")
 
-# Display the model's response in the Streamlit app
-st.markdown(response.choices[0].message.content)
+st.title(":material/quiz: Interview question generator")
+st.caption("Practice for your next web developer interview with 5 fresh questions.")
 
+with st.container(border=True):
+    languages = st.pills("Languages", LANGUAGES, selection_mode="multi")
+    difficulty = st.segmented_control(
+        "Difficulty", DIFFICULTIES, default="Medium", required=True
+    )
+    generate = st.button("Generate questions", type="primary", icon=":material/auto_awesome:")
 
-
-
-
-
+if generate:
+    if not languages:
+        st.warning("Please choose at least one language.", icon=":material/warning:")
+    else:
+        try:
+            with st.spinner("Writing your questions..."):
+                questions = generate_questions(languages, difficulty)
+        except RuntimeError as error:
+            # Our own readable errors: missing settings or an empty answer
+            st.error(str(error), icon=":material/error:")
+        except OpenAIError as error:
+            # Problems talking to OpenRouter: wrong key, unknown model, no internet, ...
+            st.error(f"Could not reach OpenRouter: {error}", icon=":material/error:")
+        else:
+            st.subheader(f"{difficulty} questions: {', '.join(languages)}")
+            st.markdown(questions)
