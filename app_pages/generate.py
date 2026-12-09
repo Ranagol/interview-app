@@ -1,12 +1,14 @@
 """Page: the user picks languages and a difficulty, and gets 5 interview questions."""
 
+import os
+
 import streamlit as st
 from openai import OpenAIError
 
 # Import the models, the button options, the prompt, the pricing functions,
 # and the function that calls the AI
 from interview_app.models import CostBreakdown, ModelPricing
-from interview_app.options import DIFFICULTIES, LANGUAGES
+from interview_app.options import DIFFICULTIES, LANGUAGES, MODELS
 from interview_app.pricing import calculate_cost, fetch_model_pricing
 from interview_app.prompts import ROLE_PROMPT
 from interview_app.question_generator import run_generation
@@ -22,7 +24,19 @@ def cached_pricing(model: str) -> ModelPricing:
 st.title(":material/quiz: Interview question generator")
 st.caption("Practice for your next web developer interview with 5 fresh questions.")
 
+# The dropdown starts on the model from .env. If that model is not in the list, it is added
+# at the top, so the default still works.
+env_model = os.environ.get("OPENROUTER_MODEL")
+model_options = [env_model] + MODELS if env_model and env_model not in MODELS else MODELS
+
 with st.container(border=True):
+    model = st.selectbox(
+        "Model",
+        model_options,
+        index=model_options.index(env_model) if env_model else 0,
+        key="model",
+        help="Which OpenRouter model writes the questions. Starts on the model from .env.",
+    )
     languages = st.pills("Languages", LANGUAGES, selection_mode="multi")
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
@@ -40,7 +54,7 @@ if generate:
     else:
         try:
             with st.spinner("Writing your questions..."):
-                result = run_generation(languages, difficulty, ROLE_PROMPT)
+                result = run_generation(languages, difficulty, ROLE_PROMPT, model=model)
         except RuntimeError as error:
             # Our own readable errors: missing settings or an empty answer
             st.error(str(error), icon=":material/error:")
@@ -62,6 +76,7 @@ if generate:
                 "answer": result.answer,
                 "languages": languages,
                 "difficulty": difficulty,
+                "model": result.model,
                 "cost": cost,
             }
 
@@ -75,12 +90,15 @@ if "generated" in st.session_state:
     )
     # The cost of the request, in dollars with 7 decimals (the amounts are tiny).
     # "\$" because in Streamlit's Markdown, text between two "$" signs becomes a math formula.
+    # The model is named too: the questions stay on screen after another model is picked.
     cost = generated["cost"]
+    written_by = f"Written by {generated['model']}"
     if cost:
         st.caption(
+            f"{written_by}  ·  "
             f"{cost.input_tokens:,} input tokens · \\${cost.input_cost:.7f}  ·  "
             f"{cost.output_tokens:,} output tokens · \\${cost.output_cost:.7f}  ·  "
             f"**Total: \\${cost.total:.7f}**"
         )
     else:
-        st.caption("Price unavailable")
+        st.caption(f"{written_by}  ·  Price unavailable")

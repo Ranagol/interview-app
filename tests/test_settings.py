@@ -49,6 +49,23 @@ def fake_openrouter(monkeypatch):
     return server
 
 
+# --- Choosing the model ---
+
+
+def test_chosen_model_replaces_the_env_model(fake_openrouter):
+    result = run_generation(["Python"], "Medium", ROLE_PROMPT, model="openai/gpt-6.1-terra")
+
+    assert fake_openrouter.requests[0]["model"] == "openai/gpt-6.1-terra"
+    assert result.model == "openai/gpt-6.1-terra"
+
+
+def test_without_a_chosen_model_the_env_model_is_used(fake_openrouter):
+    result = run_generation(["Python"], "Medium", ROLE_PROMPT)
+
+    assert fake_openrouter.requests[0]["model"] == "test-model"
+    assert result.model == "test-model"
+
+
 # --- ModelSettings validation ---
 
 

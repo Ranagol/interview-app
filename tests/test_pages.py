@@ -53,9 +53,9 @@ def fake_generate_page():
     """For the Generate page: a fake AI result and a fake price list (no network)."""
     calls = []
 
-    def fake_run_generation(languages, difficulty, system_prompt, settings=None):
-        calls.append((languages, difficulty))
-        return FAKE_RESULT
+    def fake_run_generation(languages, difficulty, system_prompt, settings=None, model=None):
+        calls.append((languages, difficulty, model))
+        return FAKE_RESULT.model_copy(update={"model": model})
 
     st.cache_data.clear()  # the page caches the price list
     with (
@@ -107,6 +107,35 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
 
     assert questions_shown(app) == 1
     assert "Price unavailable" in captions(app)
+
+
+def test_generate_page_starts_on_the_env_model(fake_generate_page, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-6-luna")
+    app = open_page("generate")
+
+    assert app.selectbox(key="model").value == "openai/gpt-6-luna"
+
+
+def test_generate_page_adds_an_env_model_that_is_not_in_the_list(fake_generate_page, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_MODEL", "some/other-model")
+    app = open_page("generate")
+
+    model_box = app.selectbox(key="model")
+    assert model_box.value == "some/other-model"
+    assert model_box.options[0] == "some/other-model"
+
+
+def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
+    app = open_page("generate")
+    app.selectbox(key="model").set_value("anthropic/claude-sonnet-5.5").run()
+    generate_for_python(app)
+
+    assert fake_generate_page[0][2] == "anthropic/claude-sonnet-5.5"
+
+    # Picking another model afterwards keeps the questions, labelled with the model that wrote them
+    app.selectbox(key="model").set_value("openai/gpt-6.1-terra").run()
+    assert questions_shown(app) == 1
+    assert "Written by anthropic/claude-sonnet-5.5" in captions(app)
 
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):

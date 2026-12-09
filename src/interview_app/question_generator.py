@@ -21,11 +21,13 @@ def generate_questions(languages: list[str], difficulty: str, system_prompt: str
 # Does the actual work. settings=None means "the model's own defaults" (like the Generate page);
 # with settings, the chosen values are sent too (the "Tune parameters" page).
 # Returns the questions plus the output tokens and seconds, to compare different settings.
+# model=None means "the model from .env"; the Generate page passes the model picked in its dropdown.
 def run_generation(
     languages: list[str],
     difficulty: str,
     system_prompt: str,
     settings: ModelSettings | None = None,
+    model: str | None = None,
 ) -> GenerationResult:
 
     # Check the input first; an invalid request is never sent.
@@ -39,7 +41,7 @@ def run_generation(
         raise RuntimeError(f"Invalid request: {problems}") from error
 
     api_key = os.environ.get("OPENROUTER_API_KEY")
-    model = os.environ.get("OPENROUTER_MODEL")
+    model = model or os.environ.get("OPENROUTER_MODEL")
     base_url = os.environ.get("OPENROUTER_BASE_URL")
 
     if not api_key or not model or not base_url:
