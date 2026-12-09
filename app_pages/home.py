@@ -13,14 +13,14 @@ with st.container(horizontal=True):
     with st.container(border=True):
         st.subheader(":material/quiz: Generate questions")
         st.write("Get 5 interview questions for your languages and difficulty.")
-        st.page_link("app_pages/generate.py", label="Start practicing", icon=":material/arrow_forward:")
+        st.page_link("app_pages/one-prompt.py", label="Start practicing", icon=":material/arrow_forward:")
 
     with st.container(border=True):
         st.subheader(":material/compare: Compare prompts")
         st.write("See how different prompting techniques change the questions.")
-        st.page_link("app_pages/compare.py", label="Compare prompts", icon=":material/arrow_forward:")
+        st.page_link("app_pages/compare-prompts.py", label="Compare prompts", icon=":material/arrow_forward:")
 
     with st.container(border=True):
         st.subheader(":material/tune: Tune parameters")
         st.write("See how LLM settings like reasoning effort change the questions.")
-        st.page_link("app_pages/parameters.py", label="Tune parameters", icon=":material/arrow_forward:")
+        st.page_link("app_pages/change-parameters.py", label="Tune parameters", icon=":material/arrow_forward:")

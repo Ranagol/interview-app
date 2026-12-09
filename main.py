@@ -11,10 +11,10 @@ load_dotenv()
 
 # Each st.Page is one file in app_pages/
 home_page = st.Page("app_pages/home.py", title="Home", icon=":material/home:", default=True)
-generate_page = st.Page("app_pages/generate.py", title="Generate questions", icon=":material/quiz:")
-compare_page = st.Page("app_pages/compare.py", title="Compare prompts", icon=":material/compare:")
+generate_page = st.Page("app_pages/one-prompt.py", title="Generate questions", icon=":material/quiz:")
+compare_page = st.Page("app_pages/compare-prompts.py", title="Compare prompts", icon=":material/compare:")
 parameters_page = st.Page(
-    "app_pages/parameters.py", title="Tune parameters", icon=":material/tune:"
+    "app_pages/change-parameters.py", title="Tune parameters", icon=":material/tune:"
 )
 
 # position="top" shows the pages as a navigation bar; returns the page the user is on

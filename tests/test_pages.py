@@ -76,7 +76,7 @@ def generate_for_python(app: AppTest) -> None:
 
 
 def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
-    app = open_page("generate")
+    app = open_page("one-prompt")
     generate_for_python(app)
 
     language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
@@ -87,7 +87,7 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
 
 
 def test_generate_page_shows_the_cost_and_keeps_it(fake_generate_page):
-    app = open_page("generate")
+    app = open_page("one-prompt")
     generate_for_python(app)
     language_pills(app).set_value(["Python", "PHP"]).run()  # another click
 
@@ -102,7 +102,7 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
         raise RuntimeError("Could not load the price list from OpenRouter.")
 
     with patch("interview_app.pricing.fetch_model_pricing", no_price_list):
-        app = open_page("generate")
+        app = open_page("one-prompt")
         generate_for_python(app)
 
     assert questions_shown(app) == 1
@@ -111,14 +111,14 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
 
 def test_generate_page_starts_on_the_env_model(fake_generate_page, monkeypatch):
     monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-6-luna")
-    app = open_page("generate")
+    app = open_page("one-prompt")
 
     assert app.selectbox(key="model").value == "openai/gpt-6-luna"
 
 
 def test_generate_page_adds_an_env_model_that_is_not_in_the_list(fake_generate_page, monkeypatch):
     monkeypatch.setenv("OPENROUTER_MODEL", "some/other-model")
-    app = open_page("generate")
+    app = open_page("one-prompt")
 
     model_box = app.selectbox(key="model")
     assert model_box.value == "some/other-model"
@@ -126,7 +126,7 @@ def test_generate_page_adds_an_env_model_that_is_not_in_the_list(fake_generate_p
 
 
 def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
-    app = open_page("generate")
+    app = open_page("one-prompt")
     app.selectbox(key="model").set_value("anthropic/claude-sonnet-5.5").run()
     generate_for_python(app)
 
@@ -139,7 +139,7 @@ def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
 
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
-    app = open_page("compare")
+    app = open_page("compare-prompts")
     language_pills(app).set_value(["Python"]).run()
     app.button[0].click().run()  # Compare
     assert len(fake_ai) == 5  # one call per prompt
@@ -159,7 +159,7 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
 
     st.cache_data.clear()
     with patch("interview_app.question_generator.generate_questions", failing_generate_questions):
-        app = open_page("compare")
+        app = open_page("compare-prompts")
         language_pills(app).set_value(["Python"]).run()
         app.button[0].click().run()  # Compare: all 5 calls fail
         language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
@@ -176,7 +176,7 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
         return FAKE_RESULT
 
     with patch("interview_app.question_generator.run_generation", fake_run_generation):
-        app = open_page("parameters")
+        app = open_page("change-parameters")
         language_pills(app).set_value(["Python"]).run()
         app.button_group(key="reasoning_effort").set_value("high").run()
         app.slider(key="max_tokens").set_value(3000).run()
