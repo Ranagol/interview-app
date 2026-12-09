@@ -8,9 +8,6 @@ from interview_app.options import DIFFICULTIES, LANGUAGES, REASONING_EFFORTS, VE
 from interview_app.prompts import ROLE_PROMPT
 from interview_app.question_generator import run_generation
 
-# Wide layout gives the two columns more room
-st.set_page_config(layout="wide")
-
 st.title(":material/tune: Tune parameters")
 st.caption(
     "Send the same request twice: once with the model's default settings, once with your own. "

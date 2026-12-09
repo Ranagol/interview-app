@@ -9,20 +9,26 @@ from dotenv import load_dotenv
 # Read OPENROUTER_API_KEY, OPENROUTER_MODEL and OPENROUTER_BASE_URL from .env into os.environ
 load_dotenv()
 
-# layout="centered" is set on every run, so the Compare page's wide layout
-# doesn't stay switched on after navigating to another page
-st.set_page_config(
-    page_title="Interview question generator", page_icon=":material/quiz:", layout="centered"
+# Each st.Page is one file in app_pages/
+home_page = st.Page("app_pages/home.py", title="Home", icon=":material/home:", default=True)
+generate_page = st.Page("app_pages/generate.py", title="Generate questions", icon=":material/quiz:")
+compare_page = st.Page("app_pages/compare.py", title="Compare prompts", icon=":material/compare:")
+parameters_page = st.Page(
+    "app_pages/parameters.py", title="Tune parameters", icon=":material/tune:"
 )
 
-# Each st.Page is one file in app_pages/; position="top" shows them as a navigation bar
+# position="top" shows the pages as a navigation bar; returns the page the user is on
 page = st.navigation(
-    [
-        st.Page("app_pages/home.py", title="Home", icon=":material/home:", default=True),
-        st.Page("app_pages/generate.py", title="Generate questions", icon=":material/quiz:"),
-        st.Page("app_pages/compare.py", title="Compare prompts", icon=":material/compare:"),
-        st.Page("app_pages/parameters.py", title="Tune parameters", icon=":material/tune:"),
-    ],
-    position="top",
+    [home_page, generate_page, compare_page, parameters_page], position="top"
+)
+
+# The layout is set exactly once per run, here, for the page that is about to run.
+# (Setting "centered" here and "wide" again inside a page sends two conflicting layouts
+# on every rerun, which makes the page width jump back and forth.)
+WIDE_PAGES = [compare_page, parameters_page]  # side-by-side columns need the room
+st.set_page_config(
+    page_title="Interview question generator",
+    page_icon=":material/quiz:",
+    layout="wide" if page in WIDE_PAGES else "centered",
 )
 page.run()

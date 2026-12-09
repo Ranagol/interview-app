@@ -33,9 +33,6 @@ def cached_questions(languages: list[str], difficulty: str, system_prompt: str) 
     return generate_questions(languages, difficulty, system_prompt)
 
 
-# Wide layout gives the side-by-side columns more room
-st.set_page_config(layout="wide")
-
 st.title(":material/compare: Compare prompts")
 st.caption("Send the same request with different prompting techniques and compare the questions.")
 
