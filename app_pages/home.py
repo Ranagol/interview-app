@@ -8,7 +8,7 @@ st.markdown(
     "Pick your languages and a difficulty, and practice"
 )
 
-# Two cards side by side, one for each page
+# Cards side by side, one for each page
 with st.container(horizontal=True):
     with st.container(border=True):
         st.subheader(":material/quiz: Generate questions")
@@ -19,3 +19,8 @@ with st.container(horizontal=True):
         st.subheader(":material/compare: Compare prompts")
         st.write("See how different prompting techniques change the questions.")
         st.page_link("app_pages/compare.py", label="Compare prompts", icon=":material/arrow_forward:")
+
+    with st.container(border=True):
+        st.subheader(":material/tune: Tune parameters")
+        st.write("See how LLM settings like reasoning effort change the questions.")
+        st.page_link("app_pages/parameters.py", label="Tune parameters", icon=":material/arrow_forward:")

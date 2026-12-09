@@ -22,7 +22,10 @@ uv add <pkg>               # add a dependency (updates pyproject.toml + uv.lock)
 uv run streamlit run main.py   # run the app
 uv run pytest              # run the tests
 uv run pyright             # type-check (settings in [tool.pyright], pyproject.toml)
+uv run ruff check --fix    # lint + sort imports (settings in [tool.ruff], pyproject.toml)
 ```
+
+After editing Python files, run `uv run ruff check --fix` so imports stay sorted.
 
 ## Streamlit skill
 

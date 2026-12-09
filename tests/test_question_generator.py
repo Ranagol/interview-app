@@ -1,6 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
+from interview_app.models import QuestionRequest, QuestionSet
 from interview_app.prompts import (
     COT_PROMPT,
     FEW_SHOT_PROMPT,
@@ -9,7 +10,6 @@ from interview_app.prompts import (
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
-from interview_app.models import QuestionRequest, QuestionSet
 from interview_app.question_generator import create_prompt, generate_questions
 
 

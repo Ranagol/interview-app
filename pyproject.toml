@@ -22,6 +22,7 @@ build-backend = "uv_build"
 dev = [
     "pyright>=1.1.414",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
@@ -35,3 +36,10 @@ include = ["src", "tests", "app_pages", "main.py"]
 venvPath = "."
 venv = ".venv"
 typeCheckingMode = "standard"
+
+# Linting and import sorting. Read by Ruff in the terminal and by the Ruff extension in VS Code.
+[tool.ruff]
+line-length = 100  # matches how the code is written (Ruff's default is 88)
+
+[tool.ruff.lint]
+extend-select = ["I"]  # "I" = isort rules: imports must be sorted and grouped

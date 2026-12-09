@@ -7,7 +7,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from interview_app.models import QuestionSet
+from interview_app.models import GenerationResult, ModelSettings, QuestionSet
 
 MAIN = str(Path(__file__).parent.parent / "main.py")
 FAKE_ANSWER = QuestionSet(questions=["Q1?", "Q2?", "Q3?", "Q4?", "Q5?"])
@@ -77,3 +77,37 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
 
     assert len(calls) == 5  # errors are not cached, but they must not be retried on every rerun
     assert len(app.error) == 5  # the error messages stay visible
+
+
+def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
+    calls = []
+
+    def fake_run_generation(languages, difficulty, system_prompt, settings=None):
+        calls.append(settings)
+        return GenerationResult(answer=FAKE_ANSWER, output_tokens=42, seconds=1.5)
+
+    with patch("interview_app.question_generator.run_generation", fake_run_generation):
+        app = open_page("parameters")
+        app.button_group[0].set_value(["Python"]).run()
+        app.button_group(key="reasoning_effort").set_value("high").run()
+        app.slider(key="max_tokens").set_value(3000).run()
+        app.button_group(key="verbosity").set_value("low").run()
+        app.checkbox(key="use_seed").check().run()
+        app.number_input(key="seed").set_value(42).run()
+        app.button(key="generate_both").click().run()
+
+        # Left: default settings (None); right: exactly the chosen settings
+        assert calls == [
+            None,
+            ModelSettings(reasoning_effort="high", max_tokens=3000, verbosity="low", seed=42),
+        ]
+        assert questions_shown(app) == 2
+        assert any("42 output tokens · 1.5 s" in caption.value for caption in app.caption)
+
+        # Changing a setting afterwards keeps both results and doesn't call the AI again
+        app.button_group(key="reasoning_effort").set_value("low").run()
+
+    assert questions_shown(app) == 2
+    assert len(calls) == 2
+    # The result is still labelled with the settings that produced it
+    assert any("effort high" in caption.value for caption in app.caption)

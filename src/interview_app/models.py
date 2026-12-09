@@ -4,7 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
-from interview_app.options import Difficulty, Language
+from interview_app.options import Difficulty, Language, ReasoningEffort, Verbosity
 
 
 # What we send: validated before anything goes to the AI.
@@ -46,3 +46,19 @@ class QuestionSet(BaseModel):
         if len({question.lower() for question in questions}) != len(questions):
             raise ValueError("each question may only appear once")
         return questions
+
+
+# The LLM settings chosen on the "Tune parameters" page. Without these, the model uses its own
+# defaults (that is what the other pages do).
+class ModelSettings(BaseModel):
+    reasoning_effort: ReasoningEffort = "medium"  # how much the model thinks before answering
+    max_tokens: int = Field(default=2000, ge=100, le=8000)  # upper limit for the answer length
+    verbosity: Verbosity = "medium"  # how detailed and wordy the answer is
+    seed: int | None = Field(default=None, ge=0)  # same seed -> (nearly) the same answer
+
+
+# One finished generation: the questions, plus how much work it took (to compare settings).
+class GenerationResult(BaseModel):
+    answer: QuestionSet
+    output_tokens: int | None  # tokens the model produced, including its hidden reasoning
+    seconds: float  # how long the request took
