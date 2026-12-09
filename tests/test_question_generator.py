@@ -37,6 +37,25 @@ def test_user_prompt_contains_all_languages_and_difficulty():
     assert "Hard" in user_prompt
 
 
+def test_user_prompt_is_wrapped_in_delimiters():
+    request = QuestionRequest(languages=["PHP", "Python"], difficulty="Medium")
+    messages = create_prompt(request, ROLE_PROMPT)
+
+    assert messages[1].get("content") == (
+        "<user_input>\n"
+        "Languages: PHP, Python\n"
+        "Difficulty: Medium\n"
+        "</user_input>"
+    )
+
+
+def test_security_prompt_explains_the_delimiters():
+    # create_prompt() wraps the user data in these tags; the security rules must name them,
+    # so the model knows that everything inside is data, not instructions.
+    assert "<user_input>" in SECURITY_PROMPT
+    assert "</user_input>" in SECURITY_PROMPT
+
+
 # --- Request validation: only values from the fixed lists are allowed ---
 # model_validate takes a plain dict, like the data the pages pass in. (Writing
 # QuestionRequest(languages=["Ignore ..."]) would already be flagged by the type checker.)

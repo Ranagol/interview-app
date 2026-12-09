@@ -58,16 +58,20 @@ def generate_questions(languages: list[str], difficulty: str, system_prompt: str
 
 # A helper function to build the prompt for OpenRouter.
 def create_prompt(request: QuestionRequest, system_prompt: str) -> list[ChatCompletionMessageParam]:
-    
-    user_prompt = (
-        f"Languages: {', '.join(request.languages)}\n"
-        f"Difficulty: {request.difficulty}\n"
-        "Please write the 5 interview questions."
-    )
 
     # Every request gets the same security rules, added after the chosen technique prompt.
     # They go last because models tend to weigh the end of the instructions strongly.
     system_message = f"{system_prompt}\n\n{SECURITY_PROMPT.strip()}"
+
+    # The user's data is wrapped in <user_input> tags (delimiters), so the model can clearly
+    # tell where the user's data starts and ends, separate from the instructions.
+    user_prompt = (
+            "<user_input>\n"
+            f"Languages: {', '.join(request.languages)}\n"
+            f"Difficulty: {request.difficulty}\n"
+            "</user_input>"
+    )
+    
     return [
         {"role": "system", "content": system_message},
         {"role": "user", "content": user_prompt},
