@@ -5,6 +5,7 @@ from interview_app.prompts import (
     COT_PROMPT,
     FEW_SHOT_PROMPT,
     ROLE_PROMPT,
+    SECURITY_PROMPT,
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
@@ -12,11 +13,16 @@ from interview_app.models import QuestionRequest, QuestionSet
 from interview_app.questions import create_prompt, generate_questions
 
 
-def test_system_prompt_comes_first():
+def test_system_prompt_comes_first_with_security_rules_last():
     request = QuestionRequest(languages=["Python"], difficulty="Easy")
     messages = create_prompt(request, ROLE_PROMPT)
 
-    assert messages[0] == {"role": "system", "content": ROLE_PROMPT}
+    assert messages[0]["role"] == "system"
+    system_message = messages[0].get("content")
+    assert isinstance(system_message, str)
+    # The chosen technique prompt first, the shared security rules at the end
+    assert system_message.startswith(ROLE_PROMPT)
+    assert system_message.endswith(SECURITY_PROMPT.strip())
 
 
 def test_user_prompt_contains_all_languages_and_difficulty():

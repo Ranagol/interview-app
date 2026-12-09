@@ -8,6 +8,7 @@ from openai.types.chat import ChatCompletionMessageParam
 from pydantic import ValidationError
 
 from interview_app.models import QuestionRequest, QuestionSet
+from interview_app.prompts import SECURITY_PROMPT
 
 
 # The main function that sends the request to the AI, and receives the AI answer (the 5 questions).
@@ -64,7 +65,10 @@ def create_prompt(
         f"Difficulty: {request.difficulty}\n"
         "Please write the 5 interview questions."
     )
+    # Every request gets the same security rules, added after the chosen technique prompt.
+    # They go last because models tend to weigh the end of the instructions strongly.
+    system_message = f"{system_prompt}\n\n{SECURITY_PROMPT.strip()}"
     return [
-        {"role": "system", "content": system_prompt},
+        {"role": "system", "content": system_message},
         {"role": "user", "content": user_prompt},
     ]
