@@ -3,14 +3,11 @@
 import streamlit as st
 from openai import OpenAIError
 
-# Import the prompt from the prompts module, and the functions and constants
-# from the questions module
+# Import the button options from the options module, the prompt from the prompts module,
+# and the function from the questions module
+from interview_app.options import DIFFICULTIES, LANGUAGES
 from interview_app.prompts import ROLE_PROMPT
-from interview_app.questions import (
-    DIFFICULTIES,
-    LANGUAGES,
-    generate_questions,
-)
+from interview_app.questions import generate_questions
 
 st.title(":material/quiz: Interview question generator")
 st.caption("Practice for your next web developer interview with 5 fresh questions.")
@@ -28,7 +25,7 @@ if generate:
     else:
         try:
             with st.spinner("Writing your questions..."):
-                questions = generate_questions(languages, difficulty, ROLE_PROMPT)
+                answer = generate_questions(languages, difficulty, ROLE_PROMPT)
         except RuntimeError as error:
             # Our own readable errors: missing settings or an empty answer
             st.error(str(error), icon=":material/error:")
@@ -36,6 +33,6 @@ if generate:
             # Problems talking to OpenRouter: wrong key, unknown model, no internet, ...
             st.error(f"Could not reach OpenRouter: {error}", icon=":material/error:")
         else:
-            # Display the questions in a subheader and markdown block
+            # Display the questions in a subheader and a numbered markdown list
             st.subheader(f"{difficulty} questions: {', '.join(languages)}")
-            st.markdown(questions)
+            st.markdown("\n".join(f"{i}. {q}" for i, q in enumerate(answer.questions, start=1)))

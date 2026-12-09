@@ -287,6 +287,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "openai" },
+    { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "streamlit" },
 ]
@@ -299,6 +300,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "openai", specifier = ">=3.66.0" },
+    { name = "pydantic", specifier = ">=2.14.4" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "streamlit", specifier = ">=1.68.0" },
 ]

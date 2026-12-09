@@ -1,19 +1,28 @@
-"""Builds the messages and calls OpenRouter. Contains no Streamlit code and no prompt text
-(the system prompts live in prompts.py)."""
+"""Builds the messages and calls OpenRouter. Contains no Streamlit code, no prompt text
+(the system prompts live in prompts.py) and no Pydantic models (they live in models.py)."""
 
 import os
 
 from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam
+from pydantic import ValidationError
 
-from interview_app.prompts import QUESTIONS_MARKER
-
-LANGUAGES = ["PHP", "JavaScript", "TypeScript", "Python", "Java", "C#", "Go", "Ruby"]
-DIFFICULTIES = ["Easy", "Medium", "Hard"]
+from interview_app.models import QuestionRequest, QuestionSet
 
 
 # The main function that sends the request to the AI, and receives the AI answer (the 5 questions).
-def generate_questions(languages: list[str], difficulty: str, system_prompt: str) -> str:
+def generate_questions(languages: list[str], difficulty: str, system_prompt: str) -> QuestionSet:
+    
+    # Check the input first; an invalid request is never sent.
+    # model_validate raises a ValidationError by itself if the data is invalid;
+    # we turn it into a readable RuntimeError, which the pages show as an error message.
+    try:
+        request = QuestionRequest.model_validate({"languages": languages, "difficulty": difficulty})
+    except ValidationError as error:
+        # error.errors() lists every problem; "loc" is the field, "msg" what is wrong with it
+        problems = "; ".join(f"{e['loc'][0]}: {e['msg']}" for e in error.errors())
+        raise RuntimeError(f"Invalid request: {problems}") from error
+
     api_key = os.environ.get("OPENROUTER_API_KEY")
     model = os.environ.get("OPENROUTER_MODEL")
     base_url = os.environ.get("OPENROUTER_BASE_URL")
@@ -26,37 +35,36 @@ def generate_questions(languages: list[str], difficulty: str, system_prompt: str
 
     client = OpenAI(base_url=base_url, api_key=api_key)
 
-    # Send request, receive response
-    response = client.chat.completions.create(
-        model=model,
-        messages=create_prompt(languages, difficulty, system_prompt),
-        max_tokens=2000,  # Upper limit; room for the reasoning prompts' extra text
-    )
+    # Send request, receive response. response_format turns QuestionSet into a JSON schema
+    # the model must follow, and .parse() checks the answer against QuestionSet.
+    try:
+        response = client.chat.completions.parse(
+            model=model,
+            messages=create_prompt(request, system_prompt),
+            response_format=QuestionSet,
+            max_tokens=2000,  # Upper limit; room for the reasoning prompts' extra text
+        )
+    except ValidationError:
+        raise RuntimeError(
+            "The AI's answer did not have the expected format (exactly 5 questions). "
+            "Please try again."
+        )
 
-    content = response.choices[0].message.content
-    if not content:
+    answer = response.choices[0].message.parsed
+    if answer is None:
         raise RuntimeError("The model returned an empty answer. Please try again.")
-    return content
+    return answer
 
-# A helper function to build the prompt for OpenRouter. 
+# A helper function to build the prompt for OpenRouter.
 def create_prompt(
-    languages: list[str], difficulty: str, system_prompt: str
+    request: QuestionRequest, system_prompt: str
 ) -> list[ChatCompletionMessageParam]:
     user_prompt = (
-        f"Languages: {', '.join(languages)}\n"
-        f"Difficulty: {difficulty}\n"
+        f"Languages: {', '.join(request.languages)}\n"
+        f"Difficulty: {request.difficulty}\n"
         "Please write the 5 interview questions."
     )
     return [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
     ]
-
-# Split a reasoning answer into (reasoning, questions) at the QUESTIONS_MARKER line.
-# Without the marker (normal prompts, or the model ignored the instruction),
-# everything is treated as the questions, so nothing gets lost.
-def split_reasoning(text: str) -> tuple[str, str]:
-    reasoning, marker, questions = text.partition(QUESTIONS_MARKER)
-    if not marker:
-        return "", text.strip()
-    return reasoning.strip(), questions.strip()

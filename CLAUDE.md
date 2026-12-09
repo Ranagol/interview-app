@@ -14,7 +14,7 @@ And this should be displayed for the user with Streamlit.
 
 - Package/env manager: **uv**. Python 3.12 (`.python-version`); the project venv is `.venv/`.
 - Build backend: `uv_build` with a `src/` layout (package `interview_app`).
-- Runtime dependencies: `streamlit`, `openai` (used as the OpenRouter client), `python-dotenv`.
+- Runtime dependencies: `streamlit`, `openai` (used as the OpenRouter client), `python-dotenv`, `pydantic` (request/response validation).
 
 ```bash
 uv sync                    # install/refresh the venv from uv.lock
