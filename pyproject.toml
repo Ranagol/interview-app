@@ -23,9 +23,18 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1.414",
     "pytest>=9.2.0",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers"]
+
+# Type checking. Read by both Pyright (terminal, pre-commit hook) and Pylance (VS Code),
+# so the editor and the hook report the same errors.
+[tool.pyright]
+include = ["src", "tests", "app_pages", "main.py"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
