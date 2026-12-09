@@ -19,11 +19,10 @@ And this should be displayed for the user with Streamlit.
 ```bash
 uv sync                    # install/refresh the venv from uv.lock
 uv add <pkg>               # add a dependency (updates pyproject.toml + uv.lock)
-uv run interview-app       # run the console script (interview_app:main)
-uv run streamlit run <path/to/app.py>   # run a Streamlit app
+uv run streamlit run main.py   # run the app
+uv run pytest              # run the tests
+uv run pyright             # type-check (settings in [tool.pyright], pyproject.toml)
 ```
-
-Note: `interview-app` (the `[project.scripts]` entry) runs `main()` as plain Python; it does **not** launch Streamlit. Streamlit apps must be started with `streamlit run` on a script file.
 
 ## Streamlit skill
 
