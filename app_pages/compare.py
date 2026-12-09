@@ -10,7 +10,12 @@ from interview_app.prompts import (
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
-from interview_app.questions import DIFFICULTIES, LANGUAGES, generate_questions, split_reasoning
+from interview_app.questions import (
+    DIFFICULTIES,
+    LANGUAGES,
+    generate_questions,
+    split_reasoning,
+)
 
 # The prompts to compare: column title -> system prompt
 PROMPTS = {
