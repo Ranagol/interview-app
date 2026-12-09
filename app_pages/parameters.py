@@ -17,17 +17,7 @@ st.caption(
     "Both use the same prompt as the Generate page."
 )
 
-with st.container(border=True):
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi")
-    difficulty = st.segmented_control(
-        "Difficulty", DIFFICULTIES, default="Medium", required=True
-    )
-    generate = st.button(
-        "Generate both", type="primary", icon=":material/auto_awesome:", key="generate_both"
-    )
 
-if generate and not languages:
-    st.warning("Please choose at least one language.", icon=":material/warning:")
 
 # Filled in further down, once we know what is being shown
 showing = st.empty()
@@ -67,6 +57,22 @@ settings = ModelSettings.model_validate({
     "verbosity": verbosity,
     "seed": int(seed) if use_seed else None,
 })
+
+
+# The inputs are created here, after the two cards, so they appear BELOW them on the page.
+# But their code runs BEFORE the results code further down: Streamlit runs the script top to
+# bottom, and a click must be saved before the results are drawn, or nothing would appear.
+with st.container(border=True):
+    languages = st.pills("Languages", LANGUAGES, selection_mode="multi")
+    difficulty = st.segmented_control(
+        "Difficulty", DIFFICULTIES, default="Medium", required=True
+    )
+    generate = st.button(
+        "Generate both", type="primary", icon=":material/auto_awesome:", key="generate_both"
+    )
+
+if generate and not languages:
+    st.warning("Please choose at least one language.", icon=":material/warning:")
 
 # Streamlit reruns this whole script on every click, and the button is only True in the
 # one rerun caused by clicking it. So the experiment is saved in st.session_state (which

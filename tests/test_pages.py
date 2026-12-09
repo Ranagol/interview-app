@@ -39,6 +39,11 @@ def open_page(page: str) -> AppTest:
     return app
 
 
+def language_pills(app: AppTest):
+    # Found by its label, not its position, so reordering a page doesn't break the tests
+    return next(group for group in app.button_group if group.label == "Languages")
+
+
 def questions_shown(app: AppTest) -> int:
     return sum("1. Q1?" in markdown.value for markdown in app.markdown)
 
@@ -66,7 +71,7 @@ def captions(app: AppTest) -> str:
 
 
 def generate_for_python(app: AppTest) -> None:
-    app.button_group[0].set_value(["Python"]).run()
+    language_pills(app).set_value(["Python"]).run()
     app.button[0].click().run()  # Generate
 
 
@@ -74,7 +79,7 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
     app = open_page("generate")
     generate_for_python(app)
 
-    app.button_group[0].set_value(["Python", "PHP"]).run()  # the user clicks another pill
+    language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
 
     assert questions_shown(app) == 1
     # The heading still describes the settings that produced the questions, not the new pills
@@ -84,7 +89,7 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
 def test_generate_page_shows_the_cost_and_keeps_it(fake_generate_page):
     app = open_page("generate")
     generate_for_python(app)
-    app.button_group[0].set_value(["Python", "PHP"]).run()  # another click
+    language_pills(app).set_value(["Python", "PHP"]).run()  # another click
 
     # 375 × $0.0000001 + 194 × $0.0000005 = $0.0001345
     assert "375 input tokens · $0.0000375" in captions(app)
@@ -106,11 +111,11 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
     app = open_page("compare")
-    app.button_group[0].set_value(["Python"]).run()
+    language_pills(app).set_value(["Python"]).run()
     app.button[0].click().run()  # Compare
     assert len(fake_ai) == 5  # one call per prompt
 
-    app.button_group[0].set_value(["Python", "PHP"]).run()  # the user clicks another pill
+    language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
 
     assert questions_shown(app) == 5  # all five columns still show their questions
     assert len(fake_ai) == 5  # and no new AI calls were made
@@ -126,9 +131,9 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
     st.cache_data.clear()
     with patch("interview_app.question_generator.generate_questions", failing_generate_questions):
         app = open_page("compare")
-        app.button_group[0].set_value(["Python"]).run()
+        language_pills(app).set_value(["Python"]).run()
         app.button[0].click().run()  # Compare: all 5 calls fail
-        app.button_group[0].set_value(["Python", "PHP"]).run()  # the user clicks another pill
+        language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
 
     assert len(calls) == 5  # errors are not cached, but they must not be retried on every rerun
     assert len(app.error) == 5  # the error messages stay visible
@@ -143,7 +148,7 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
 
     with patch("interview_app.question_generator.run_generation", fake_run_generation):
         app = open_page("parameters")
-        app.button_group[0].set_value(["Python"]).run()
+        language_pills(app).set_value(["Python"]).run()
         app.button_group(key="reasoning_effort").set_value("high").run()
         app.slider(key="max_tokens").set_value(3000).run()
         app.button_group(key="verbosity").set_value("low").run()
