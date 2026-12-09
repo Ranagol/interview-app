@@ -12,7 +12,7 @@ from interview_app.prompts import (
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
-from interview_app.questions import generate_questions
+from interview_app.question_generator import generate_questions
 
 # The prompts to compare: column title -> system prompt
 PROMPTS = {

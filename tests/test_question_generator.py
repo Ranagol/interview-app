@@ -10,7 +10,7 @@ from interview_app.prompts import (
     ZERO_SHOT_PROMPT,
 )
 from interview_app.models import QuestionRequest, QuestionSet
-from interview_app.questions import create_prompt, generate_questions
+from interview_app.question_generator import create_prompt, generate_questions
 
 
 def test_system_prompt_comes_first_with_security_rules_last():

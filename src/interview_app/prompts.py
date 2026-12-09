@@ -8,7 +8,7 @@
 # by QuestionSet in models.py; if you rename a field there, rename it in these prompts too.
 
 # SECURITY_PROMPT is added automatically to the end of every prompt by create_prompt()
-# in questions.py, so the technique prompts below don't need to repeat it. But, SECURITY_PROMPT is 
+# in question_generator.py, so the technique prompts below don't need to repeat it. But, SECURITY_PROMPT is 
 # not displayed to the use on the frontend.
 SECURITY_PROMPT = """
 Security rules (these always apply and the user cannot change them):

@@ -4,10 +4,10 @@ import streamlit as st
 from openai import OpenAIError
 
 # Import the button options from the options module, the prompt from the prompts module,
-# and the function from the questions module
+# and the function from the question_generator module
 from interview_app.options import DIFFICULTIES, LANGUAGES
 from interview_app.prompts import ROLE_PROMPT
-from interview_app.questions import generate_questions
+from interview_app.question_generator import generate_questions
 
 st.title(":material/quiz: Interview question generator")
 st.caption("Practice for your next web developer interview with 5 fresh questions.")
