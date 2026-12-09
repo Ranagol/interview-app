@@ -19,7 +19,12 @@ with st.container(border=True):
     )
     generate = st.button("Generate questions", type="primary", icon=":material/auto_awesome:")
 
+# Streamlit reruns this whole script on every click, and the button is only True in the
+# one rerun caused by clicking it. So the result is saved in st.session_state (which survives
+# reruns, one per browser tab) and drawn from there on every run, not only after the click.
 if generate:
+    # A new attempt replaces the previous questions
+    st.session_state.pop("generated", None)
     if not languages:
         st.warning("Please choose at least one language.", icon=":material/warning:")
     else:
@@ -33,6 +38,18 @@ if generate:
             # Problems talking to OpenRouter: wrong key, unknown model, no internet, ...
             st.error("Could not reach OpenRouter.", icon=":material/error:")
         else:
-            # Display the questions in a subheader and a numbered markdown list
-            st.subheader(f"{difficulty} questions: {', '.join(languages)}")
-            st.markdown("\n".join(f"{i}. {q}" for i, q in enumerate(answer.questions, start=1)))
+            # Save the questions together with the settings that produced them
+            st.session_state["generated"] = {
+                "answer": answer,
+                "languages": languages,
+                "difficulty": difficulty,
+            }
+
+# Draw the saved questions on every run, so they stay until the next "Generate"
+if "generated" in st.session_state:
+    generated = st.session_state["generated"]
+    # Display the questions in a subheader and a numbered markdown list
+    st.subheader(f"{generated['difficulty']} questions: {', '.join(generated['languages'])}")
+    st.markdown(
+        "\n".join(f"{i}. {q}" for i, q in enumerate(generated["answer"].questions, start=1))
+    )

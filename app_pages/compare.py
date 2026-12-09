@@ -27,7 +27,7 @@ COLUMN_WIDTH = 420  # pixels; about 3 columns fit on a laptop screen, scroll for
 
 # Cache answers in memory: the same languages + difficulty + prompt text
 # returns the saved answer instantly, without a new (paid) API call.
-# Errors are not cached, so a failed call is retried on the next click.
+# Errors are not cached, so a failed call is retried on the next "Compare".
 @st.cache_data(show_spinner=False, max_entries=100)
 def cached_questions(languages: list[str], difficulty: str, system_prompt: str) -> QuestionSet:
     return generate_questions(languages, difficulty, system_prompt)
@@ -48,6 +48,21 @@ with st.container(border=True):
 
 if compare and not languages:
     st.warning("Please choose at least one language.", icon=":material/warning:")
+
+# Streamlit reruns this whole script on every click, and the button is only True in the
+# one rerun caused by clicking it. So the comparison is saved in st.session_state (which
+# survives reruns, one per browser tab): the settings that were compared, plus one result per
+# prompt. Every rerun draws from there, so the results stay until the next "Compare".
+if compare and languages:
+    st.session_state["compared"] = {
+        # Sorted, so "PHP + Python" and "Python + PHP" share one cache entry
+        "languages": sorted(languages),
+        "difficulty": difficulty,
+        "results": {},  # prompt name -> QuestionSet, or an error message (str)
+    }
+compared = st.session_state.get("compared")
+if compared:
+    st.caption(f"Showing: {compared['difficulty']} · {', '.join(compared['languages'])}")
 
 # Every Streamlit container is at most as wide as the page, so the row of prompts below
 # would get its own scrollbar at its bottom edge (moving as the row grows), and the input
@@ -78,21 +93,31 @@ with st.container(horizontal=True, wrap=False):
             st.caption("System prompt")
             st.code(system_prompt, language=None, wrap_lines=True)
 
-            if compare and languages:
+            if compared:
                 st.caption("Questions")
-                try:
-                    with st.spinner("Writing questions..."):
-                        # Sorted, so "PHP + Python" and "Python + PHP" share one cache entry
-                        answer = cached_questions(sorted(languages), difficulty, system_prompt)
-                except RuntimeError as error:
-                    st.error(str(error), icon=":material/error:")
-                except OpenAIError:
-                    st.error("Could not reach OpenRouter.", icon=":material/error:")
+                results = compared["results"]
+                # Ask the AI only if this prompt has no saved result yet (normally only in the
+                # run right after clicking Compare). Errors are saved too, so a failed call is
+                # not repeated (and paid for again) on every click; the next Compare retries it.
+                if name not in results:
+                    try:
+                        with st.spinner("Writing questions..."):
+                            results[name] = cached_questions(
+                                compared["languages"], compared["difficulty"], system_prompt
+                            )
+                    except RuntimeError as error:
+                        results[name] = str(error)
+                    except OpenAIError:
+                        results[name] = "Could not reach OpenRouter."
+
+                result = results[name]
+                if isinstance(result, str):
+                    st.error(result, icon=":material/error:")
                 else:
                     # Reasoning prompts fill the "reasoning" field; the others leave it empty
-                    if answer.reasoning:
+                    if result.reasoning:
                         with st.expander("Show reasoning", icon=":material/psychology:"):
-                            st.markdown(answer.reasoning)
+                            st.markdown(result.reasoning)
                     st.markdown(
-                        "\n".join(f"{i}. {q}" for i, q in enumerate(answer.questions, start=1))
+                        "\n".join(f"{i}. {q}" for i, q in enumerate(result.questions, start=1))
                     )
