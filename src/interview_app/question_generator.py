@@ -82,6 +82,8 @@ def run_generation(
         raise RuntimeError("The model returned an empty answer. Please try again.")
     return GenerationResult(
         answer=answer,
+        model=model,
+        input_tokens=response.usage.prompt_tokens if response.usage else None,
         output_tokens=response.usage.completion_tokens if response.usage else None,
         seconds=seconds,
     )

@@ -113,7 +113,9 @@ def test_result_contains_answer_tokens_and_time(fake_openrouter):
     result = run_generation(["Go"], "Easy", ROLE_PROMPT)
 
     assert result.answer.questions[0] == "Q1?"
+    assert result.input_tokens == 300
     assert result.output_tokens == 42
+    assert result.model == "test-model"
     assert result.seconds >= 0
 
 

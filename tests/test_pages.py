@@ -1,5 +1,6 @@
 """Page tests with Streamlit's AppTest: runs the pages headless, with a fake AI (no real calls)."""
 
+from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
 
@@ -7,10 +8,15 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from interview_app.models import GenerationResult, ModelSettings, QuestionSet
+from interview_app.models import GenerationResult, ModelPricing, ModelSettings, QuestionSet
 
 MAIN = str(Path(__file__).parent.parent / "main.py")
 FAKE_ANSWER = QuestionSet(questions=["Q1?", "Q2?", "Q3?", "Q4?", "Q5?"])
+# Token numbers and prices from a real Generate request on 2026-12-09
+FAKE_RESULT = GenerationResult(
+    answer=FAKE_ANSWER, model="test-model", input_tokens=375, output_tokens=194, seconds=1.5
+)
+FAKE_PRICING = ModelPricing(prompt=Decimal("0.0000001"), completion=Decimal("0.0000005"))
 
 
 @pytest.fixture
@@ -37,16 +43,65 @@ def questions_shown(app: AppTest) -> int:
     return sum("1. Q1?" in markdown.value for markdown in app.markdown)
 
 
-def test_generate_page_keeps_questions_after_another_click(fake_ai):
-    app = open_page("generate")
+@pytest.fixture
+def fake_generate_page():
+    """For the Generate page: a fake AI result and a fake price list (no network)."""
+    calls = []
+
+    def fake_run_generation(languages, difficulty, system_prompt, settings=None):
+        calls.append((languages, difficulty))
+        return FAKE_RESULT
+
+    st.cache_data.clear()  # the page caches the price list
+    with (
+        patch("interview_app.question_generator.run_generation", fake_run_generation),
+        patch("interview_app.pricing.fetch_model_pricing", lambda model: FAKE_PRICING),
+    ):
+        yield calls
+
+
+def captions(app: AppTest) -> str:
+    # The page writes "\$" (an escaped dollar sign in Markdown); the user sees "$"
+    return " | ".join(caption.value.replace("\\$", "$") for caption in app.caption)
+
+
+def generate_for_python(app: AppTest) -> None:
     app.button_group[0].set_value(["Python"]).run()
     app.button[0].click().run()  # Generate
+
+
+def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
+    app = open_page("generate")
+    generate_for_python(app)
 
     app.button_group[0].set_value(["Python", "PHP"]).run()  # the user clicks another pill
 
     assert questions_shown(app) == 1
     # The heading still describes the settings that produced the questions, not the new pills
     assert app.subheader[0].value == "Medium questions: Python"
+
+
+def test_generate_page_shows_the_cost_and_keeps_it(fake_generate_page):
+    app = open_page("generate")
+    generate_for_python(app)
+    app.button_group[0].set_value(["Python", "PHP"]).run()  # another click
+
+    # 375 × $0.0000001 + 194 × $0.0000005 = $0.0001345
+    assert "375 input tokens · $0.0000375" in captions(app)
+    assert "194 output tokens · $0.0000970" in captions(app)
+    assert "Total: $0.0001345" in captions(app)
+
+
+def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_generate_page):
+    def no_price_list(model):
+        raise RuntimeError("Could not load the price list from OpenRouter.")
+
+    with patch("interview_app.pricing.fetch_model_pricing", no_price_list):
+        app = open_page("generate")
+        generate_for_python(app)
+
+    assert questions_shown(app) == 1
+    assert "Price unavailable" in captions(app)
 
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
@@ -84,7 +139,7 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
 
     def fake_run_generation(languages, difficulty, system_prompt, settings=None):
         calls.append(settings)
-        return GenerationResult(answer=FAKE_ANSWER, output_tokens=42, seconds=1.5)
+        return FAKE_RESULT
 
     with patch("interview_app.question_generator.run_generation", fake_run_generation):
         app = open_page("parameters")
@@ -102,7 +157,7 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
             ModelSettings(reasoning_effort="high", max_tokens=3000, verbosity="low", seed=42),
         ]
         assert questions_shown(app) == 2
-        assert any("42 output tokens · 1.5 s" in caption.value for caption in app.caption)
+        assert any("194 output tokens · 1.5 s" in caption.value for caption in app.caption)
 
         # Changing a setting afterwards keeps both results and doesn't call the AI again
         app.button_group(key="reasoning_effort").set_value("low").run()

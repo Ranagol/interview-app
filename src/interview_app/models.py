@@ -1,5 +1,6 @@
 """The Pydantic models: what a valid request to the AI and a valid answer from it look like."""
 
+from decimal import Decimal
 from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints, field_validator
@@ -60,5 +61,24 @@ class ModelSettings(BaseModel):
 # One finished generation: the questions, plus how much work it took (to compare settings).
 class GenerationResult(BaseModel):
     answer: QuestionSet
+    model: str  # which model answered (needed to look up its price)
+    input_tokens: int | None  # tokens we sent: system prompt, security rules and user data
     output_tokens: int | None  # tokens the model produced, including its hidden reasoning
     seconds: float  # how long the request took
+
+
+# A model's prices from OpenRouter, in US dollars per token. Decimal instead of float,
+# because float can't store numbers like 0.0000001 exactly (money must add up exactly).
+# Pydantic turns OpenRouter's price strings ("0.0000001") into Decimal by itself.
+class ModelPricing(BaseModel):
+    prompt: Decimal  # price of one input token
+    completion: Decimal  # price of one output token
+
+
+# What one request cost, split into input and output.
+class CostBreakdown(BaseModel):
+    input_tokens: int
+    output_tokens: int
+    input_cost: Decimal
+    output_cost: Decimal
+    total: Decimal
