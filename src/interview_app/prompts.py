@@ -34,7 +34,10 @@ Rules:
 - If several languages are given, spread the questions across them.
 - Put exactly 5 questions in the "questions" field, one question per item, without numbering.
 - Set the "reasoning" field to null.
-- Do not include answers, hints, or explanations."""
+- Do not include answers, hints, or explanations.
+- Avoid the most common, textbook interview questions.
+
+"""
 
 # Role: gives the AI a role to play.
 ROLE_PROMPT = """You are an experienced technical interviewer hiring web developers.
@@ -51,7 +54,8 @@ Rules:
 - If several languages are given, spread the questions across them.
 - Put exactly 5 questions in the "questions" field, one question per item, without numbering.
 - Set the "reasoning" field to null.
-- Do not include answers, hints, or explanations."""
+- Do not include answers, hints, or explanations.
+- Avoid the most common, textbook interview questions."""
 
 # Few-shot: gives the AI examples that show the expected style.
 FEW_SHOT_PROMPT = """Write exactly 5 interview questions for the programming language(s) and difficulty the user gives.
@@ -67,6 +71,7 @@ Rules:
 - Put exactly 5 questions in the "questions" field, one question per item, without numbering.
 - Set the "reasoning" field to null.
 - Do not include answers, hints, or explanations.
+- Avoid the most common, textbook interview questions.
 
 Example questions (copy their style and level of detail, not their topics):
 - Easy: What is the difference between GET and POST requests, and when would you use each?
@@ -85,6 +90,7 @@ Rules:
 - Every question must be about web development with the given language(s).
 - If several languages are given, spread the questions across them.
 - Do not include answers or hints to the questions.
+- Avoid the most common, textbook interview questions.
 
 Think step by step before writing the questions:
 1. What does the chosen difficulty mean for the chosen language(s)?
@@ -106,6 +112,7 @@ Rules:
 - Every question must be about web development with the given language(s).
 - If several languages are given, spread the questions across them.
 - Do not include answers or hints to the questions.
+- Avoid the most common, textbook interview questions.
 
 Work in three steps and write all three in your answer, in this order:
 1. In the "reasoning" field, under the heading "## Draft": a first version of the 5 questions.

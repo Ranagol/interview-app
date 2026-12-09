@@ -113,6 +113,17 @@ def test_response_rejects_empty_question():
         QuestionSet(reasoning="", questions=["Q1?", "Q2?", "Q3?", "Q4?", "  "])
 
 
+def test_response_rejects_duplicate_questions():
+    with pytest.raises(ValidationError):
+        QuestionSet(questions=["Q1?", "Q2?", "Q3?", "Q4?", "Q1?"])
+
+
+def test_response_rejects_duplicates_that_differ_only_in_case_or_spaces():
+    # "What is PHP?" and "  what is php?" are the same question for the user
+    with pytest.raises(ValidationError):
+        QuestionSet(questions=["What is PHP?", "Q2?", "Q3?", "Q4?", "  what is php?"])
+
+
 def test_every_prompt_names_both_answer_fields():
     # The prompts are edited separately, so this guards the one thing the code relies on:
     # each prompt must tell the AI about the two fields of QuestionSet.

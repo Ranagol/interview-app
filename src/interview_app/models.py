@@ -36,3 +36,13 @@ class QuestionSet(BaseModel):
         ]
         # There has to be exactly 5 questions, no more, no less.
     ] = (Field(min_length=5, max_length=5))
+
+    # It makes sure no question appears twice. Comparing in lowercase also catches
+    # "What is PHP?" and "what is php?". Spaces are already stripped by StringConstraints,
+    # which runs before this validator.
+    @field_validator("questions")
+    @classmethod
+    def no_duplicate_questions(cls, questions: list[str]) -> list[str]:
+        if len({question.lower() for question in questions}) != len(questions):
+            raise ValueError("each question may only appear once")
+        return questions

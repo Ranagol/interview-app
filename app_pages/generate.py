@@ -29,9 +29,9 @@ if generate:
         except RuntimeError as error:
             # Our own readable errors: missing settings or an empty answer
             st.error(str(error), icon=":material/error:")
-        except OpenAIError as error:
+        except OpenAIError:
             # Problems talking to OpenRouter: wrong key, unknown model, no internet, ...
-            st.error(f"Could not reach OpenRouter: {error}", icon=":material/error:")
+            st.error("Could not reach OpenRouter.", icon=":material/error:")
         else:
             # Display the questions in a subheader and a numbered markdown list
             st.subheader(f"{difficulty} questions: {', '.join(languages)}")

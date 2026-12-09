@@ -86,8 +86,8 @@ with st.container(horizontal=True, wrap=False):
                         answer = cached_questions(sorted(languages), difficulty, system_prompt)
                 except RuntimeError as error:
                     st.error(str(error), icon=":material/error:")
-                except OpenAIError as error:
-                    st.error(f"Could not reach OpenRouter: {error}", icon=":material/error:")
+                except OpenAIError:
+                    st.error("Could not reach OpenRouter.", icon=":material/error:")
                 else:
                     # Reasoning prompts fill the "reasoning" field; the others leave it empty
                     if answer.reasoning:

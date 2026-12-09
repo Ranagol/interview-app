@@ -47,7 +47,7 @@ def generate_questions(languages: list[str], difficulty: str, system_prompt: str
         )
     except ValidationError:
         raise RuntimeError(
-            "The AI's answer did not have the expected format (exactly 5 questions). "
+            "The AI's answer did not have the expected format (exactly 5 different questions). "
             "Please try again."
         )
 
