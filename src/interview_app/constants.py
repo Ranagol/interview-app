@@ -25,6 +25,7 @@ VERBOSITIES: list[str] = list(get_args(Verbosity))
 MAX_TOKENS_DEFAULT = 2000  # used when nothing else is chosen; leaves room for the reasoning prompts
 MAX_TOKENS_LOWEST = 100    # the "Tune parameters" slider's range,
 MAX_TOKENS_HIGHEST = 8000  # also enforced by ModelSettings in models.py
+GUIDE_MAX_TOKENS = 4000    # the interviewer guide (7 criteria) is much longer than 5 questions
 
 # The models for the Generate page's dropdown. Only models that support structured outputs
 # (the fixed JSON answer this app asks for), checked against OpenRouter's list on 2026-12-09.

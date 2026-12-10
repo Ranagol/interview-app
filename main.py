@@ -19,11 +19,14 @@ parameters_page = st.Page(
 styles_page = st.Page(
     "app_pages/concise-vs-detailed.py", title="Concise vs. detailed", icon=":material/short_text:"
 )
+guide_page = st.Page(
+    "app_pages/interviewer-guide.py", title="Interviewer guide", icon=":material/assignment:"
+)
 chatbot_page = st.Page("app_pages/chatbot.py", title="HR chatbot", icon=":material/chat:")
 
 # position="top" shows the pages as a navigation bar; returns the page the user is on
 page = st.navigation(
-    [home_page, generate_page, compare_page, parameters_page, styles_page, chatbot_page],
+    [home_page, generate_page, compare_page, parameters_page, styles_page, guide_page, chatbot_page],
     position="top",
 )
 

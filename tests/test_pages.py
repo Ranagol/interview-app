@@ -8,7 +8,14 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from interview_app.models import LLMResponse, ModelPricing, ModelSettings, QuestionSet
+from interview_app.models import (
+    Criterion,
+    InterviewerGuide,
+    LLMResponse,
+    ModelPricing,
+    ModelSettings,
+    QuestionSet,
+)
 from interview_app.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
 
 MAIN = str(Path(__file__).parent.parent / "main.py")
@@ -215,7 +222,8 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
 
 
 @pytest.mark.parametrize(
-    "page", ["one-prompt", "compare-prompts", "change-parameters", "concise-vs-detailed"]
+    "page",
+    ["one-prompt", "compare-prompts", "change-parameters", "concise-vs-detailed", "interviewer-guide"],
 )
 def test_pages_start_with_php_selected(page):
     app = open_page(page)
@@ -227,6 +235,51 @@ def test_styles_page_php_can_be_unselected():
     language_pills(app).set_value([]).run()
     app.button(key="generate_styles").click().run()
     assert any("at least one language" in warning.value for warning in app.warning)
+
+
+def fake_criterion(name: str) -> Criterion:
+    return Criterion(
+        name=name, checks="c", strong="s", average="a", weak="w", red_flags=["r"]
+    )
+
+
+FAKE_GUIDE = InterviewerGuide(
+    technical=[fake_criterion(f"Tech {i}") for i in range(1, 5)],
+    behavioural=[fake_criterion(f"Behaviour {i}") for i in range(1, 4)],
+)
+
+
+def test_guide_page_shows_7_criteria_and_keeps_them():
+    calls = []
+
+    def fake_send_guide_request(languages, difficulty):
+        calls.append((languages, difficulty))
+        return FAKE_GUIDE
+
+    with patch("interview_app.interviewer_guide_generator.send_guide_request", fake_send_guide_request):
+        app = open_page("interviewer-guide")
+        app.button(key="generate_guide").click().run()
+        language_pills(app).set_value(["Python"]).run()  # another click afterwards
+
+    assert calls == [(["PHP"], "Medium")]
+    subheaders = [subheader.value for subheader in app.subheader]
+    for criterion in FAKE_GUIDE.technical + FAKE_GUIDE.behavioural:
+        assert criterion.name in subheaders
+
+
+def test_guide_page_warns_without_language_and_shows_errors():
+    def failing_send_guide_request(languages, difficulty):
+        raise RuntimeError("The model returned an empty answer. Please try again.")
+
+    with patch("interview_app.interviewer_guide_generator.send_guide_request", failing_send_guide_request):
+        app = open_page("interviewer-guide")
+        language_pills(app).set_value([]).run()
+        app.button(key="generate_guide").click().run()
+        assert any("at least one language" in warning.value for warning in app.warning)
+
+        language_pills(app).set_value(["PHP"]).run()
+        app.button(key="generate_guide").click().run()
+        assert any("empty answer" in error.value for error in app.error)
 
 
 def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():

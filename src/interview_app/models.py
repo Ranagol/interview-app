@@ -56,6 +56,26 @@ class QuestionSet(BaseModel):
             raise ValueError("each question may only appear once")
         return questions
 
+# A text field the AI must fill in: not empty, spaces stripped from both ends.
+FilledText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+# One evaluation criterion of the interviewer guide, e.g. "Security awareness".
+class Criterion(BaseModel):
+    name: FilledText
+    checks: FilledText      # what this criterion checks, in one sentence
+    strong: FilledText      # what a strong answer (score 5) sounds like
+    average: FilledText     # what an average answer (score 3) sounds like
+    weak: FilledText        # what a weak answer (score 1) sounds like
+    red_flags: list[FilledText] = Field(min_length=1)  # warning signs, whatever else is said
+
+
+# The AI's answer on the "Interviewer guide" page: exactly 4 technical and 3 behavioural criteria.
+class InterviewerGuide(BaseModel):
+    technical: list[Criterion] = Field(min_length=4, max_length=4)
+    behavioural: list[Criterion] = Field(min_length=3, max_length=3)
+
+
 # The LLM's response to one question request
 class LLMResponse(BaseModel):
     question_set: QuestionSet         # the 5 questions
