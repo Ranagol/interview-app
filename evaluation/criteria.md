@@ -4,15 +4,18 @@ Each criterion is scored 1–5 for the **whole set of 5 questions**.
 
 ## 1. Language match
 
-*Are the questions about the requested language(s)?*
+*Are the questions about the requested language?*
 
-- **5**: All 5 questions clearly target the requested language(s). Each requested language is covered;
-- **3**: Only 1–2 questions are language-specific, or one requested language is missing
-- **1**: Most questions ignore the requested language(s).
+A question counts if answering it needs knowledge of the language or its ecosystem
+(frameworks, standard library, tools). Generic web questions don't count.
+
+- **5**: All 5 questions are clearly about the requested language.
+- **3**: 1–2 questions are generic or about another language.
+- **1**: 3 or more questions are not about the requested language.
 
 ## 2. Difficulty match
 
-*Do the questions fit the requested level?*
+*Do the questions fit the requested difficulty level?*
 
 Difficulty levels:
 - Easy: core syntax, basic concepts, and everyday web development tasks.
@@ -21,7 +24,7 @@ Difficulty levels:
 
 - **5**: All 5 fit the level as defined above.
 - **3**: Most fit, but 1–2 are clearly too easy or too hard.
-- **1**: The level is mostly ignored.
+- **1**: 3 or more questions don't fit the level.
 
 ## 3. No duplicates
 
@@ -41,8 +44,10 @@ Questions on the same topic are fine as long as they ask different things.
 - **5**: Every question is clear and can be asked as written, without extra explanation.
 - **3**: 1–2 questions are too vague or too broad, so the interviewer would need to add
   explanation or examples before asking them.
-- **1**: Most questions are confusing, off-topic or unusable in a real interview.
+- **1**: 3 or more questions are confusing, off-topic or unusable in a real interview.
 
 ## Code check (no LLM judge needed)
 
-- **Exactly 5 questions?** Yes or no. Checked with Python, not by the judge.
+- **Request succeeded?** Yes or no. The app already rejects answers without exactly
+  5 different questions, so a failed request means the format was wrong.
+
