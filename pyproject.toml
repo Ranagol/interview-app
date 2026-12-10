@@ -32,7 +32,7 @@ addopts = ["-ra", "--strict-markers"]
 # Type checking. Read by both Pyright (terminal, pre-commit hook) and Pylance (VS Code),
 # so the editor and the hook report the same errors.
 [tool.pyright]
-include = ["src", "tests", "app_pages", "main.py"]
+include = ["src", "tests", "app_pages", "evaluation", "main.py"]
 venvPath = "."
 venv = ".venv"
 typeCheckingMode = "standard"

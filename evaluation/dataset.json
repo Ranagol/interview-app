@@ -1,0 +1,17 @@
+[
+  {"id": "php-easy", "language": "PHP", "difficulty": "Easy"},
+  {"id": "php-medium", "language": "PHP", "difficulty": "Medium"},
+  {"id": "php-hard", "language": "PHP", "difficulty": "Hard"},
+  {"id": "javascript-easy", "language": "JavaScript", "difficulty": "Easy"},
+  {"id": "javascript-medium", "language": "JavaScript", "difficulty": "Medium"},
+  {"id": "javascript-hard", "language": "JavaScript", "difficulty": "Hard"},
+  {"id": "typescript-easy", "language": "TypeScript", "difficulty": "Easy"},
+  {"id": "typescript-medium", "language": "TypeScript", "difficulty": "Medium"},
+  {"id": "typescript-hard", "language": "TypeScript", "difficulty": "Hard"},
+  {"id": "python-easy", "language": "Python", "difficulty": "Easy"},
+  {"id": "python-medium", "language": "Python", "difficulty": "Medium"},
+  {"id": "python-hard", "language": "Python", "difficulty": "Hard"},
+  {"id": "ruby-easy", "language": "Ruby", "difficulty": "Easy"},
+  {"id": "ruby-medium", "language": "Ruby", "difficulty": "Medium"},
+  {"id": "ruby-hard", "language": "Ruby", "difficulty": "Hard"}
+]

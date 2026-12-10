@@ -1,0 +1,302 @@
+[
+  {
+    "id": "php-easy",
+    "language": "PHP",
+    "difficulty": "Easy",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How do you declare a variable and assign it a value in PHP?",
+      "What is the difference between the `echo` and `print` statements in PHP?",
+      "How can you retrieve a value submitted through an HTML form using PHP?",
+      "How do you include or require another PHP file in a web page?",
+      "How can you start a session and store a value in it using PHP?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 124,
+    "response_time": 2.2,
+    "cost": "0.0000970"
+  },
+  {
+    "id": "php-medium",
+    "language": "PHP",
+    "difficulty": "Medium",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you validate and sanitize form input in a PHP application before storing it in a database?",
+      "How would you use PDO prepared statements to safely query a database, and what problems do they help prevent?",
+      "How would you organize shared functionality such as database access and templates in a PHP web application?",
+      "A PHP page works locally but returns a 500 error in production; how would you investigate the issue while avoiding exposure of sensitive details to users?",
+      "How would you manage user sessions and authentication state across requests in a PHP web application?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 150,
+    "response_time": 1.5,
+    "cost": "0.0001100"
+  },
+  {
+    "id": "php-hard",
+    "language": "PHP",
+    "difficulty": "Hard",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you design a PHP application architecture that supports horizontal scaling while keeping session state consistent across multiple web servers?",
+      "How would you investigate and optimize a PHP endpoint with high latency and memory usage under production load, while avoiding regressions in correctness?",
+      "How would you prevent SQL injection, cross-site scripting, and cross-site request forgery in a PHP application, and how would you test that the protections are effective?",
+      "How would you handle database transactions and retries in PHP when an operation spans multiple services and may encounter partial failures?",
+      "How would you design a secure file-upload workflow in PHP that handles large files, validates content, and prevents resource exhaustion and unsafe file access?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 153,
+    "response_time": 2.4,
+    "cost": "0.0001115"
+  },
+  {
+    "id": "javascript-easy",
+    "language": "JavaScript",
+    "difficulty": "Easy",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How do you select an HTML element in JavaScript and change its text content?",
+      "What is the difference between `let` and `const` when declaring variables in JavaScript?",
+      "How can you respond to a button click using JavaScript in a web page?",
+      "What is an array in JavaScript, and how can you access one of its items?",
+      "How can you check whether a form input is empty before submitting a form?"
+    ],
+    "input_tokens": 351,
+    "output_tokens": 132,
+    "response_time": 1.38,
+    "cost": "0.0001011"
+  },
+  {
+    "id": "javascript-medium",
+    "language": "JavaScript",
+    "difficulty": "Medium",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you use JavaScript's async/await to fetch data from an API and handle both network errors and non-success HTTP responses?",
+      "How do closures work in JavaScript, and how might you use one to maintain private state in a web application?",
+      "What is event delegation, and when would you use it to handle interactions in a dynamically updated DOM?",
+      "How would you prevent a form from submitting duplicate requests while an asynchronous submission is in progress?",
+      "What are the differences between localStorage, sessionStorage, and cookies, and which would you choose to store a user's preference in a web application?"
+    ],
+    "input_tokens": 351,
+    "output_tokens": 139,
+    "response_time": 1.57,
+    "cost": "0.0001046"
+  },
+  {
+    "id": "javascript-hard",
+    "language": "JavaScript",
+    "difficulty": "Hard",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you design a JavaScript front-end architecture for a large application with independently deployable features while keeping shared state, routing, and error handling consistent?",
+      "How would you investigate and reduce memory usage in a long-running single-page application where memory grows after repeated navigation between views?",
+      "How would you prevent cross-site scripting when rendering user-generated content in a JavaScript web application that supports rich text and dynamic HTML?",
+      "How would you optimize the loading and runtime performance of a JavaScript web application with a large dependency graph, while preserving accessibility and avoiding regressions?",
+      "How would you handle race conditions and stale responses when multiple asynchronous requests update the same UI state, including cases where users navigate away before a request completes?"
+    ],
+    "input_tokens": 351,
+    "output_tokens": 194,
+    "response_time": 2.11,
+    "cost": "0.0001321"
+  },
+  {
+    "id": "typescript-easy",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How do you declare a variable whose value should not be reassigned in TypeScript?",
+      "What is the difference between `string`, `number`, and `boolean` types in TypeScript?",
+      "How do you define a type for the props of a simple React component using TypeScript?",
+      "How can you make a property optional in a TypeScript interface?",
+      "How would you type a function that accepts a string and returns a number?"
+    ],
+    "input_tokens": 351,
+    "output_tokens": 105,
+    "response_time": 1.28,
+    "cost": "0.0000876"
+  },
+  {
+    "id": "typescript-medium",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you use TypeScript generics to create a reusable React component that accepts different data types while preserving type safety for its props?",
+      "How would you type the response from a web API and handle the possibility of malformed or missing data at runtime?",
+      "When building a form in TypeScript, how would you model its values and validation errors so that field names and value types remain consistent?",
+      "How would you investigate and fix a TypeScript error caused by a component receiving props from a third-party library with incomplete or overly broad type definitions?",
+      "How would you structure shared types between a frontend and a backend in a web application to reduce duplication while avoiding tight coupling?"
+    ],
+    "input_tokens": 351,
+    "output_tokens": 181,
+    "response_time": 2.5,
+    "cost": "0.0001256"
+  },
+  {
+    "id": "typescript-hard",
+    "language": "TypeScript",
+    "difficulty": "Hard",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you design a TypeScript API client for a large web application that handles retries, cancellation, typed errors, and evolving server response schemas without weakening type safety?",
+      "How would you structure a TypeScript web application to prevent performance bottlenecks from unnecessary rendering and oversized bundles as the application scales?",
+      "How would you model authorization and user-controlled data in a TypeScript web application so that compile-time types do not create a false sense of runtime security?",
+      "How would you approach migrating a large JavaScript web application to TypeScript incrementally while preserving build reliability and avoiding widespread unsafe type assertions?",
+      "How would you design TypeScript types for a complex form with conditional fields and asynchronous validation, ensuring that invalid states are difficult to represent and edge cases are handled?"
+    ],
+    "input_tokens": 351,
+    "output_tokens": 203,
+    "response_time": 2.12,
+    "cost": "0.0001366"
+  },
+  {
+    "id": "python-easy",
+    "language": "Python",
+    "difficulty": "Easy",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you define a function in Python to handle a web request and return a response?",
+      "What is the purpose of a Python web framework such as Flask or Django?",
+      "How can you read a value submitted through a form in a basic Python web application?",
+      "What is the difference between a GET request and a POST request in a web application?",
+      "How would you use a Python template to display a variable in an HTML page?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 130,
+    "response_time": 2.04,
+    "cost": "0.0001000"
+  },
+  {
+    "id": "python-medium",
+    "language": "Python",
+    "difficulty": "Medium",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you structure a Python web application using a framework such as Django or Flask to keep routing, business logic, and data access maintainable?",
+      "How would you implement and validate a REST API endpoint in Python that accepts user input and returns appropriate HTTP status codes?",
+      "A Python web application becomes slow when loading a page that displays related database records; how would you investigate and address the performance issue?",
+      "How would you manage configuration and secrets across development, testing, and production environments in a Python web application?",
+      "How would you write tests for a Python web endpoint that interacts with a database and an external service?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 163,
+    "response_time": 1.67,
+    "cost": "0.0001165"
+  },
+  {
+    "id": "python-hard",
+    "language": "Python",
+    "difficulty": "Hard",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you design a Python web service to handle sustained traffic spikes while preserving low latency, and how would you identify and address bottlenecks across the application, database, and cache?",
+      "How would you structure a Python web application that uses asynchronous request handlers and blocking dependencies, and how would you prevent blocking work from degrading concurrency?",
+      "How would you design authentication and authorization for a multi-tenant Python web API, including tenant isolation, token lifecycle, and protection against privilege escalation?",
+      "How would you make a Python web service resilient when it depends on multiple external APIs, and how would you balance retries, timeouts, circuit breakers, and idempotency?",
+      "How would you safely process large user-uploaded files in a Python web application while limiting resource consumption and preventing malicious content from reaching downstream systems?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 240,
+    "response_time": 2.45,
+    "cost": "0.0001550"
+  },
+  {
+    "id": "ruby-easy",
+    "language": "Ruby",
+    "difficulty": "Easy",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How do you define a method in Ruby, and how might you use one to format data before rendering it in a web page?",
+      "What is the difference between a Ruby hash and an array, and when might a web application use each to represent data?",
+      "How would you read a value from a form parameter in a basic Ruby web application?",
+      "What is a Ruby block, and how might you use one when iterating over a collection of records to display on a web page?",
+      "How can you handle a missing or nil value in Ruby when preparing content for a web page?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 154,
+    "response_time": 1.52,
+    "cost": "0.0001120"
+  },
+  {
+    "id": "ruby-medium",
+    "language": "Ruby",
+    "difficulty": "Medium",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you structure a Ruby on Rails application to keep controllers focused while organizing business logic that is shared across multiple models?",
+      "How would you implement and validate a nested resource in Rails, such as creating comments under a specific post, while ensuring the comment belongs to that post?",
+      "A Rails page is slow because it loads a list of records and each record\u2019s associated data separately. How would you identify and address this performance issue?",
+      "How would you handle user-submitted parameters in a Rails controller to prevent mass assignment and validate data before saving it?",
+      "How would you write a Rails request spec for an endpoint that requires authentication and returns different responses for valid and invalid input?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 153,
+    "response_time": 1.67,
+    "cost": "0.0001115"
+  },
+  {
+    "id": "ruby-hard",
+    "language": "Ruby",
+    "difficulty": "Hard",
+    "prompt_version": "v1",
+    "model": "openai/gpt-6-luna",
+    "succeeded": true,
+    "error": null,
+    "questions": [
+      "How would you design a Ruby on Rails application to handle high read traffic while keeping data consistent across multiple database replicas?",
+      "How would you diagnose and address memory growth in a long-running Ruby web process, including distinguishing leaks from normal garbage-collection behavior?",
+      "How would you securely handle authentication and authorization in a multi-tenant Rails application, especially to prevent cross-tenant data access?",
+      "How would you design background job processing in a Ruby web application to remain reliable when jobs are retried, duplicated, or processed out of order?",
+      "How would you investigate and improve the performance of a slow Rails endpoint with complex associations, while avoiding N+1 queries and excessive database load?"
+    ],
+    "input_tokens": 350,
+    "output_tokens": 153,
+    "response_time": 1.79,
+    "cost": "0.0001115"
+  }
+]
