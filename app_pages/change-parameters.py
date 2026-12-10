@@ -111,7 +111,6 @@ if tuned:
     # The two requests run one after the other; each column shows its result when it's ready
     for key, card, column_settings, used_label in columns:
         with card:
-            st.divider()
             results = tuned["results"]
             # Ask the AI only if this column has no saved result yet. Errors are saved too,
             # so a failed call is not repeated on every click; the next "Generate both" retries.

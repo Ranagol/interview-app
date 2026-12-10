@@ -13,10 +13,17 @@ textColor = "#ECEFF4"
 linkColor = "#88C0D0"
 borderColor = "#4C566A"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+# Source Code Pro has no ligatures, so "==" and "===" are shown exactly as typed
+codeFont = "'Source Code Pro':https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap"
 codeFontSize = "0.85rem"
 baseRadius = "8px"
 buttonRadius = "8px"
 showWidgetBorder = true
 headingFontWeights = [700, 600, 600, 600, 600, 600]
 linkUnderline = false
+
+# Nord's "aurora" colors, used by badges (difficulty, languages) and colored text
+greenColor = "#A3BE8C"
+orangeColor = "#D08770"
+redColor = "#BF616A"
+blueColor = "#81A1C1"

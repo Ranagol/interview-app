@@ -22,6 +22,10 @@ def cached_pricing(model: str) -> ModelPricing:
     return fetch_model_pricing(model)
 
 
+# Badge color for each difficulty: easy is green, medium orange, hard red
+DIFFICULTY_COLORS = {"Easy": "green", "Medium": "orange", "Hard": "red"}
+
+
 st.title(":material/quiz: Interview question generator")
 st.caption("Practice for your next web developer interview with 5 fresh questions.")
 
@@ -84,11 +88,17 @@ if generate:
 # Draw the saved questions on every run, so they stay until the next "Generate"
 if "generated" in st.session_state:
     generated = st.session_state["generated"]
-    # Display the questions in a subheader and a numbered markdown list
-    st.subheader(f"{generated['difficulty']} questions: {', '.join(generated['languages'])}")
-    st.markdown(
-        "\n".join(f"{i}. {q}" for i, q in enumerate(generated["question_set"].questions, start=1))
-    )
+    st.subheader("Your questions")
+    # Colored badges show the settings that produced the questions:
+    # the difficulty in its traffic-light color, each language in blue
+    badges = [f":{DIFFICULTY_COLORS[generated['difficulty']]}-badge[{generated['difficulty']}]"]
+    badges += [f":blue-badge[{language}]" for language in generated["languages"]]
+    st.markdown(" ".join(badges))
+    # One bordered card per question, so each reads like a separate practice card
+    for i, question in enumerate(generated["question_set"].questions, start=1):
+        with st.container(border=True):
+            st.caption(f"Question {i}")
+            st.markdown(question)
     # The cost of the request, in dollars with 7 decimals (the amounts are tiny).
     # "\$" because in Streamlit's Markdown, text between two "$" signs becomes a math formula.
     # The model is named too: the questions stay on screen after another model is picked.

@@ -19,7 +19,7 @@ PROMPTS = {
     "Zero-shot": ZERO_SHOT_PROMPT,
     "Role": ROLE_PROMPT,
     "Few-shot": FEW_SHOT_PROMPT,
-    "Chain-of-Thought": COT_PROMPT,
+    "Chain-of-thought": COT_PROMPT,
     "Self-critique": SELF_CRITIQUE_PROMPT,
 }
 COLUMN_WIDTH = 420  # pixels; about 3 columns fit on a laptop screen, scroll for the rest

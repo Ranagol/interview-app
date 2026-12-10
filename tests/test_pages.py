@@ -45,7 +45,8 @@ def language_pills(app: AppTest):
 
 
 def questions_shown(app: AppTest) -> int:
-    return sum("1. Q1?" in markdown.value for markdown in app.markdown)
+    # "Q1?" is in a numbered list on most pages, and alone in a card on the Generate page
+    return sum("Q1?" in markdown.value for markdown in app.markdown)
 
 
 @pytest.fixture
@@ -82,8 +83,20 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
     language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
 
     assert questions_shown(app) == 1
-    # The heading still describes the settings that produced the questions, not the new pills
-    assert app.subheader[0].value == "Medium questions: Python"
+    # The badges still describe the settings that produced the questions, not the new pills
+    badges = " ".join(markdown.value for markdown in app.markdown)
+    assert ":orange-badge[Medium]" in badges
+    assert ":blue-badge[Python]" in badges
+    assert ":blue-badge[PHP]" not in badges
+
+
+def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):
+    app = open_page("one-prompt")
+    generate_for_python(app)
+
+    for number, question in enumerate(FAKE_ANSWER.questions, start=1):
+        assert any(markdown.value == question for markdown in app.markdown)
+        assert any(caption.value == f"Question {number}" for caption in app.caption)
 
 
 def test_generate_page_shows_the_cost_and_keeps_it(fake_generate_page):
@@ -136,6 +149,13 @@ def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
     app.selectbox(key="model").set_value("openai/gpt-6.1-terra").run()
     assert questions_shown(app) == 1
     assert "Written by anthropic/claude-sonnet-5.5" in captions(app)
+
+
+def test_home_page_main_button_opens_the_generate_page():
+    app = AppTest.from_file(MAIN).run()  # starts on the home page
+    app.button(key="start_practicing").click().run()
+
+    assert app.title[0].value.endswith("Interview question generator")
 
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
@@ -256,4 +276,37 @@ def test_new_chat_empties_the_history(fake_chat):
     app.button(key="new_chat").click().run()
 
     assert app.session_state["chat"] == []
-    assert len(app.chat_message) == 0
+    assert len(app.chat_message) == 1  # only the recruiter's welcome greeting
+    assert len(suggestion_pills(app)) == 1  # the example questions are back
+
+
+def suggestion_pills(app: AppTest):
+    return [group for group in app.button_group if group.key == "suggestion"]
+
+
+def test_chatbot_empty_chat_shows_a_greeting_and_example_questions(fake_chat):
+    app = open_page("chatbot")
+
+    assert len(app.chat_message) == 1
+    assert app.chat_message[0].name == "assistant"
+    assert len(suggestion_pills(app)) == 1
+
+
+def test_chatbot_clicking_an_example_question_asks_it(fake_chat):
+    app = open_page("chatbot")
+    example = suggestion_pills(app)[0].options[0]
+    suggestion_pills(app)[0].set_value(example).run()
+
+    assert fake_chat == [[{"role": "user", "content": example}]]
+    # The greeting and the examples are gone; only the question and the answer are shown
+    assert len(suggestion_pills(app)) == 0
+    assert [message.name for message in app.chat_message] == ["user", "assistant"]
+
+
+def test_chatbot_messages_use_custom_avatars(fake_chat):
+    app = open_page("chatbot")
+    send_message(app, "How do I prepare?")
+    send_message(app, "And for salary questions?")  # the first pair is now redrawn from history
+
+    avatars = {message.name: message.avatar for message in app.chat_message}
+    assert avatars == {"user": ":material/person:", "assistant": ":material/badge:"}

@@ -5,6 +5,24 @@ from openai import OpenAIError
 
 from interview_app.chat import build_chat_messages, send_chat
 
+# The picture next to each chat bubble: a person for the user, a name badge for the recruiter
+AVATARS = {"user": ":material/person:", "assistant": ":material/badge:"}
+
+# Example questions shown as clickable pills while the chat is still empty
+SUGGESTIONS = [
+    "How do I answer \"Tell me about yourself\"?",
+    "How should I prepare for a technical interview?",
+    "How do I talk about salary expectations?",
+    "What questions should I ask the interviewer?",
+]
+
+
+def ask_suggestion() -> None:
+    # Runs when a pill is clicked, before the page reruns. The clicked question is saved so the
+    # rerun below can send it just like a typed one.
+    st.session_state["pending_question"] = st.session_state["suggestion"]
+
+
 st.title(":material/chat: HR chatbot")
 st.caption("Ask an experienced recruiter anything about job interviews, preparation and careers.")
 
@@ -22,23 +40,37 @@ if st.button("New chat", icon=":material/restart_alt:", key="new_chat"):
 
 # We display here the whole chat conversation on the screen, one chat bubble per message.
 for message in chat:
-    with st.chat_message(message["role"]):
+    with st.chat_message(message["role"], avatar=AVATARS[message["role"]]):
         st.markdown(message["content"])
 
-# We display the input box the the users new question
-question = st.chat_input("Ask about job interviews...")
+# We display the input box the the users new question.
+# If an example pill was clicked instead, its question is used (pop also removes it, so it's sent once).
+question = st.chat_input("Ask about job interviews...") or st.session_state.pop("pending_question", None)
+
+# An empty chat gets a greeting and the example questions. They are not part of the history,
+# and they disappear as soon as the first question is asked.
+if not chat and not question:
+    with st.chat_message("assistant", avatar=AVATARS["assistant"]):
+        st.markdown(
+            "Hi! I'm an experienced IT recruiter. Ask me anything about job interviews, "
+            "preparation or your career, or pick one of these to get started:"
+        )
+        st.pills(
+            "Example questions", SUGGESTIONS, key="suggestion",
+            on_change=ask_suggestion, label_visibility="collapsed",
+        )
 
 if question:
 
-    # Add the user's question to the history in session state 
+    # Add the user's question to the history in session state
     chat.append({"role": "user", "content": question})
 
     # Also display the users new question
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=AVATARS["user"]):
         st.markdown(question)
 
 
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=AVATARS["assistant"]):
         try:
             # Displays a "Thinking..." spinner while the model is generating a response
             with st.spinner("Thinking..."):

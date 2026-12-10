@@ -32,4 +32,7 @@ st.set_page_config(
     page_icon=":material/quiz:",
     layout="wide" if page in WIDE_PAGES else "centered",
 )
+# The app's logo in the top-left corner (a Material icon, so no image file is needed).
+# Clicking it goes back to the home page.
+st.logo(":material/work:")
 page.run()
