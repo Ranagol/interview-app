@@ -38,7 +38,8 @@ st.title(":material/compare: Compare prompts")
 st.caption("Send the same request with different prompting techniques and compare the questions.")
 
 with st.container(border=True):
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi")
+    # PHP starts selected, so one click on the button is enough; it can be unselected
+    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )

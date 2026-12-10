@@ -42,7 +42,8 @@ with st.container(border=True):
         key="model",
         help="Which OpenRouter model writes the questions. Starts on the model from .env.",
     )
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi")
+    # PHP starts selected, so one click on the button is enough; it can be unselected
+    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )

@@ -69,7 +69,8 @@ settings = ModelSettings.model_validate({
 # But their code runs BEFORE the results code further down: Streamlit runs the script top to
 # bottom, and a click must be saved before the results are drawn, or nothing would appear.
 with st.container(border=True):
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi")
+    # PHP starts selected, so one click on the button is enough; it can be unselected
+    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )

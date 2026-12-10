@@ -121,6 +121,19 @@ Work in three steps and write all three in your answer, in this order:
    fairly? Are any two questions too similar? Write down what to improve.
 3. In the "questions" field: the 5 improved questions, one question per item, without numbering."""
 
+# Question styles for the "Concise vs. detailed" page. One of them is added to the end of
+# ROLE_PROMPT, so the two requests differ only in this one instruction about question length.
+CONCISE_STYLE = """Question style: concise.
+- Each question is one short sentence, at most 20 words.
+- Ask about one thing only. No background, no scenario, no code."""
+
+DETAILED_STYLE = """Question style: detailed.
+- Each question describes a realistic situation in 3-5 sentences before asking: what the
+  application does, what is going wrong or what needs to be built, and any limits.
+- The question may have several parts (for example: how would you find the cause, how would
+  you fix it, and how would you prevent it).
+- Still do not include answers, hints, or explanations."""
+
 # The chatbot page's prompt. Unlike the prompts above, it is not for writing exactly 5 questions:
 # it is a whole conversation, so it has its own rules instead of SECURITY_PROMPT
 # (which limits the model to writing interview questions).

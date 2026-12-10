@@ -1,0 +1,88 @@
+"""Page: the same request twice, with a concise and a detailed question style, side by side."""
+
+import streamlit as st
+from openai import OpenAIError
+
+from interview_app.constants import DIFFICULTIES, LANGUAGES
+from interview_app.models import LLMResponse
+from interview_app.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
+from interview_app.question_generator import send_request_to_llm
+
+
+# Shows one AI answer: the numbered questions, and under them how long they are
+# and what that cost in tokens and time (this is the measurement of the experiment).
+def show_questions(result: LLMResponse) -> None:
+
+    # Extract the questions from the LLMResponse object
+    questions = result.question_set.questions
+
+    # number each question, turn each into a line like "1. question", join the lines with line breaks, and show the result as a Markdown numbered list.
+    st.markdown("\n".join(f"{i}. {q}" for i, q in enumerate(questions, start=1)))
+
+    words = sum(len(q.split()) for q in questions) / len(questions)
+    tokens = f"{result.output_tokens:,}" if result.output_tokens is not None else "?"
+
+    # Display the average number of words per question, the number of output tokens, and the response time in seconds.
+    st.caption(
+        f"{words:.1f} words per question · {tokens} output tokens · "
+        f"{result.response_time:.1f} s"
+    )
+
+
+st.title(":material/short_text: Concise vs. detailed")
+st.caption(
+    "Send the same request twice: once asking for short questions, once for detailed ones. "
+    "Only one instruction in the prompt is different."
+)
+
+# Display the language + difficulty + "Generate both" button
+with st.container(border=True):
+    # PHP starts selected, so one click on "Generate both" is enough; it can be unselected
+    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
+    difficulty = st.segmented_control(
+        "Difficulty", DIFFICULTIES, default="Medium", required=True
+    )
+    generate = st.button(
+        "Generate both", type="primary", icon=":material/auto_awesome:", key="generate_styles"
+    )
+
+
+if generate and not languages:
+    st.warning("Please choose at least one language.", icon=":material/warning:")
+elif generate:
+    try:
+        with st.spinner("Writing questions..."):
+
+            # Here we send the concise and detailed requests to the LLM
+            concise = send_request_to_llm(languages, difficulty, f"{ROLE_PROMPT}\n\n{CONCISE_STYLE}")
+            detailed = send_request_to_llm(languages, difficulty, f"{ROLE_PROMPT}\n\n{DETAILED_STYLE}")
+
+        # We save the LLMResponse objects in the session state
+        st.session_state["comparison"] = {
+            "languages": languages,
+            "difficulty": difficulty,
+            "concise": concise,
+            "detailed": detailed,
+        }
+    except RuntimeError as error:
+        st.error(str(error), icon=":material/error:")
+    except OpenAIError:
+        st.error("Could not reach OpenRouter.", icon=":material/error:")
+
+# comparison is initially None. Once the user clicks "Generate both", then we store here the LLMResponse 
+comparison = st.session_state.get("comparison")
+
+# And once we have LLM response, then we can display it...
+if comparison:
+    st.caption(f"Showing: {comparison['difficulty']} · {', '.join(comparison['languages'])}")
+
+    # st.columns(2) returns a list of 2 columns; the 1st goes into concise_column, the 2nd into detailed_column.
+    concise_column, detailed_column = st.columns(2)
+
+    with concise_column.container(border=True):
+        st.subheader("Concise")
+        show_questions(comparison["concise"])
+
+    with detailed_column.container(border=True):
+        st.subheader("Detailed")
+        show_questions(comparison["detailed"])
