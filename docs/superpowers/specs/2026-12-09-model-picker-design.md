@@ -5,7 +5,7 @@ Let the user choose which OpenRouter model writes the questions on the Generate 
 always using `OPENROUTER_MODEL` from `.env`. The `.env` model stays the default. Generate page only.
 
 ## Decisions
-- **Approaches considered:** A. optional `model` argument on `run_generation()`, falling back to
+- **Approaches considered:** A. optional `model` argument on `send_request_to_llm()`, falling back to
   `.env` — **chosen**; B. change `os.environ["OPENROUTER_MODEL"]` at runtime — rejected, it would
   switch the model for the other pages and other browser tabs too; C. load the list live from
   OpenRouter's models API — rejected, an extra download and failure point for a hand-picked list.
@@ -23,12 +23,12 @@ always using `OPENROUTER_MODEL` from `.env`. The `.env` model stays the default.
 
 ## Design
 - `options.py`: `MODELS: list[str]` with the 25 IDs.
-- `question_generator.py`: `run_generation(..., model: str | None = None)`; `None` → `.env`.
+- `question_generator.py`: `send_request_to_llm(..., model: str | None = None)`; `None` → `.env`.
   `generate_questions()`, the Compare and Tune parameters pages are unchanged.
-- `generate.py`: `st.selectbox("Model", ...)` at the top of the card, above Languages; the
-  chosen model is passed to `run_generation()` and saved with the result.
+- `one-prompt.py`: `st.selectbox("Model", ...)` at the top of the card, above Languages; the
+  chosen model is passed to `send_request_to_llm()` and saved with the result.
 
 ## Tests
 - A chosen model replaces the `.env` model in the request; with no choice, the `.env` model is used.
 - The dropdown starts on the `.env` model; a `.env` model outside the list is added to it.
-- The chosen model reaches `run_generation()` and is shown with the result.
+- The chosen model reaches `send_request_to_llm()` and is shown with the result.

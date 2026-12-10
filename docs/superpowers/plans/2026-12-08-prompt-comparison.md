@@ -33,7 +33,7 @@
 - [ ] `uv run pytest` → FAIL; implement; `uv run pytest` → PASS.
 
 ### Task 2: Navigation and pages
-**Files:** Modify `main.py`; Create `app_pages/generate.py`, `app_pages/compare.py`
-- [ ] Move page body to `app_pages/generate.py` (passes `ROLE_PROMPT`); `main.py` → navigation entry point.
-- [ ] Build `compare.py` with `@st.cache_data` wrapper and per-column error handling.
+**Files:** Modify `main.py`; Create `app_pages/one-prompt.py`, `app_pages/compare-prompts.py`
+- [ ] Move page body to `app_pages/one-prompt.py` (passes `ROLE_PROMPT`); `main.py` → navigation entry point.
+- [ ] Build `compare-prompts.py` with `@st.cache_data` wrapper and per-column error handling.
 - [ ] AppTest smoke check: both pages render; compare with no language shows warning; one real comparison.

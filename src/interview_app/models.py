@@ -5,7 +5,15 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
-from interview_app.options import Difficulty, Language, ReasoningEffort, Verbosity
+from interview_app.constants import (
+    MAX_TOKENS_DEFAULT,
+    MAX_TOKENS_HIGHEST,
+    MAX_TOKENS_LOWEST,
+    Difficulty,
+    Language,
+    ReasoningEffort,
+    Verbosity,
+)
 
 
 # What we send: validated before anything goes to the AI.
@@ -48,23 +56,22 @@ class QuestionSet(BaseModel):
             raise ValueError("each question may only appear once")
         return questions
 
+# The LLM's response to one question request
+class LLMResponse(BaseModel):
+    question_set: QuestionSet         # the 5 questions
+    model: str                  # which model answered (needed to look up its price)
+    input_tokens: int | None    # tokens we sent: system prompt, security rules and user data
+    output_tokens: int | None   # tokens the model produced, including its hidden reasoning
+    response_time: float        # how long the request took, in seconds
 
 # The LLM settings chosen on the "Tune parameters" page. Without these, the model uses its own
 # defaults (that is what the other pages do).
 class ModelSettings(BaseModel):
     reasoning_effort: ReasoningEffort = "medium"  # how much the model thinks before answering
-    max_tokens: int = Field(default=2000, ge=100, le=8000)  # upper limit for the answer length
+    # upper limit for the answer length
+    max_tokens: int = Field(default=MAX_TOKENS_DEFAULT, ge=MAX_TOKENS_LOWEST, le=MAX_TOKENS_HIGHEST)
     verbosity: Verbosity = "medium"  # how detailed and wordy the answer is
     seed: int | None = Field(default=None, ge=0)  # same seed -> (nearly) the same answer
-
-
-# One finished generation: the questions, plus how much work it took (to compare settings).
-class GenerationResult(BaseModel):
-    answer: QuestionSet
-    model: str  # which model answered (needed to look up its price)
-    input_tokens: int | None  # tokens we sent: system prompt, security rules and user data
-    output_tokens: int | None  # tokens the model produced, including its hidden reasoning
-    seconds: float  # how long the request took
 
 
 # A model's prices from OpenRouter, in US dollars per token. Decimal instead of float,

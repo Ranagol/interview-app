@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A page comparing default vs. user-chosen LLM settings for the same request.
-**Architecture:** Settings validated by a Pydantic model, passed through `run_generation()`;
+**Architecture:** Settings validated by a Pydantic model, passed through `send_request_to_llm()`;
 `generate_questions()` unchanged for existing pages.
 **Tech Stack:** Streamlit 1.68, openai 3.66 (`parse`), Pydantic 2.14, pytest + AppTest.
 **Spec:** `docs/superpowers/specs/2026-12-09-tune-parameters-design.md`
@@ -21,12 +21,12 @@
 
 ### Task 1: Settings in the generator
 **Files:** `options.py`, `models.py`, `question_generator.py`, `tests/test_question_generator.py`
-**Produces:** `ModelSettings`, `GenerationResult`, `run_generation(languages, difficulty, system_prompt, settings=None) -> GenerationResult`
+**Produces:** `ModelSettings`, `LLMResponse`, `send_request_to_llm(languages, difficulty, system_prompt, settings=None) -> LLMResponse`
 - [ ] Tests: settings validation; request body contains/omits the settings; cut-off message → FAIL
 - [ ] Implement → PASS
 
 ### Task 2: Page
-**Files:** `app_pages/parameters.py`, `main.py`, `app_pages/home.py`, `tests/test_pages.py`
+**Files:** `app_pages/change-parameters.py`, `main.py`, `app_pages/home.py`, `tests/test_pages.py`
 - [ ] Page test: both results stay, 2 calls, custom settings passed → FAIL
 - [ ] Implement page, nav entry, Home card → PASS
 - [ ] Hook, real calls, headless browser check

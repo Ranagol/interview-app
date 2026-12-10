@@ -4,7 +4,7 @@
 
 **Goal:** A "Model" dropdown on the Generate page that overrides `OPENROUTER_MODEL` from `.env` for that page only.
 
-**Architecture:** `run_generation()` gets an optional `model` argument (falls back to `.env`). The Generate page shows a selectbox built from `MODELS` in `options.py`, preselecting the `.env` model, and passes the choice through.
+**Architecture:** `send_request_to_llm()` gets an optional `model` argument (falls back to `.env`). The Generate page shows a selectbox built from `MODELS` in `options.py`, preselecting the `.env` model, and passes the choice through.
 
 **Tech Stack:** Python 3.12, Streamlit, openai SDK (OpenRouter), pytest, AppTest.
 
@@ -25,17 +25,17 @@
 
 ---
 
-### Task 1: `model` override in `run_generation`
+### Task 1: `model` override in `send_request_to_llm`
 
 **Files:**
 - Modify: `src/interview_app/question_generator.py`
 - Test: `tests/test_settings.py`
 
 **Interfaces:**
-- Produces: `run_generation(languages, difficulty, system_prompt, settings: ModelSettings | None = None, model: str | None = None) -> GenerationResult`; `GenerationResult.model` is the model actually used.
+- Produces: `send_request_to_llm(languages, difficulty, system_prompt, settings: ModelSettings | None = None, model: str | None = None) -> LLMResponse`; `LLMResponse.model` is the model actually used.
 
 - [ ] **Step 1: Failing tests** in `tests/test_settings.py`, using `fake_openrouter`:
-  - `test_chosen_model_replaces_the_env_model`: `run_generation(["Python"], "Medium", ROLE_PROMPT, model="openai/gpt-6.1-terra")` → `requests[0]["model"] == "openai/gpt-6.1-terra"` and `result.model == "openai/gpt-6.1-terra"`.
+  - `test_chosen_model_replaces_the_env_model`: `send_request_to_llm(["Python"], "Medium", ROLE_PROMPT, model="openai/gpt-6.1-terra")` → `requests[0]["model"] == "openai/gpt-6.1-terra"` and `result.model == "openai/gpt-6.1-terra"`.
   - `test_without_a_chosen_model_the_env_model_is_used`: no `model` → `requests[0]["model"] == "test-model"`.
 - [ ] **Step 2:** `uv run pytest tests/test_settings.py -v` → first test FAILS (unexpected keyword `model`).
 - [ ] **Step 3:** Add the parameter; `model = model or os.environ.get("OPENROUTER_MODEL")`.
@@ -44,19 +44,19 @@
 ### Task 2: `MODELS` list and the Generate page picker
 
 **Files:**
-- Modify: `src/interview_app/options.py`, `app_pages/generate.py`
+- Modify: `src/interview_app/options.py`, `app_pages/one-prompt.py`
 - Test: `tests/test_pages.py`
 
 **Interfaces:**
-- Consumes: `run_generation(..., model=...)` from Task 1.
+- Consumes: `send_request_to_llm(..., model=...)` from Task 1.
 - Produces: `MODELS: list[str]` (the 25 IDs from the spec, paid by provider then free strongest→weakest).
 
-- [ ] **Step 1: Failing tests** in `tests/test_pages.py` (`monkeypatch.setenv("OPENROUTER_MODEL", ...)`; `fake_run_generation` gains `model=None` and records it):
+- [ ] **Step 1: Failing tests** in `tests/test_pages.py` (`monkeypatch.setenv("OPENROUTER_MODEL", ...)`; `fake_send_request_to_llm` gains `model=None` and records it):
   - `test_generate_page_starts_on_the_env_model`: env `openai/gpt-6-luna` → `app.selectbox(key="model").value == "openai/gpt-6-luna"`.
   - `test_generate_page_adds_an_env_model_that_is_not_in_the_list`: env `some/other-model` → value is it, and `options[0] == "some/other-model"`.
   - `test_generate_page_uses_the_chosen_model_and_shows_it`: select `anthropic/claude-sonnet-5.5`, generate → recorded model is it; then select another model → captions still contain `Written by anthropic/claude-sonnet-5.5`.
 - [ ] **Step 2:** Run → FAIL (no selectbox).
-- [ ] **Step 3:** `MODELS` in `options.py`; in `generate.py` a `st.selectbox("Model", options, index=..., key="model")` above Languages, model passed to `run_generation`, saved in `st.session_state["generated"]["model"]`, and the cost caption prefixed with `Written by {model} · `. "Price unavailable" caption also names the model.
+- [ ] **Step 3:** `MODELS` in `options.py`; in `one-prompt.py` a `st.selectbox("Model", options, index=..., key="model")` above Languages, model passed to `send_request_to_llm`, saved in `st.session_state["generated"]["model"]`, and the cost caption prefixed with `Written by {model} · `. "Price unavailable" caption also names the model.
 - [ ] **Step 4:** All tests PASS.
 
 ### Task 3: Verify

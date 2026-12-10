@@ -28,8 +28,8 @@ The user judges by reading the outputs side by side on a new page.
 
 ## Design
 - `main.py` — entry point: `load_dotenv()`, page config, `st.navigation([...], position="top").run()`.
-- `app_pages/generate.py` — the current page, moved from `main.py` unchanged (uses `ROLE_PROMPT`).
-- `app_pages/compare.py` — the comparison page with the cached call.
+- `app_pages/one-prompt.py` — the current page, moved from `main.py` unchanged (uses `ROLE_PROMPT`).
+- `app_pages/compare-prompts.py` — the comparison page with the cached call.
 - `src/interview_app/questions.py` — `ZERO_SHOT_PROMPT`, `ROLE_PROMPT` (replaces `SYSTEM_PROMPT`),
   `FEW_SHOT_PROMPT`; `create_prompt()` and `generate_questions()` take a `system_prompt` parameter.
 - Tests updated for the new parameter, plus a test that the prompts differ as intended.

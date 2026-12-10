@@ -3,8 +3,8 @@
 import streamlit as st
 from openai import OpenAIError
 
+from interview_app.constants import DIFFICULTIES, LANGUAGES
 from interview_app.models import QuestionSet
-from interview_app.options import DIFFICULTIES, LANGUAGES
 from interview_app.prompts import (
     COT_PROMPT,
     FEW_SHOT_PROMPT,
@@ -12,7 +12,7 @@ from interview_app.prompts import (
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
-from interview_app.question_generator import generate_questions
+from interview_app.question_generator import send_request_to_llm
 
 # The prompts to compare: column title -> system prompt
 PROMPTS = {
@@ -30,7 +30,8 @@ COLUMN_WIDTH = 420  # pixels; about 3 columns fit on a laptop screen, scroll for
 # Errors are not cached, so a failed call is retried on the next "Compare".
 @st.cache_data(show_spinner=False, max_entries=100)
 def cached_questions(languages: list[str], difficulty: str, system_prompt: str) -> QuestionSet:
-    return generate_questions(languages, difficulty, system_prompt)
+    # .question_set: this page only needs the questions, not the tokens or the time
+    return send_request_to_llm(languages, difficulty, system_prompt).question_set
 
 
 st.title(":material/compare: Compare prompts")

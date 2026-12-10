@@ -1,4 +1,5 @@
-"""The languages and difficulties this app supports. To add or remove one, edit the Literal below."""
+"""Fixed values the app is built around: the allowed choices (languages, difficulties,
+LLM settings, models) and the limits for max tokens. To add or remove a choice, edit the Literal."""
 
 from typing import Literal, get_args
 
@@ -19,6 +20,11 @@ Verbosity = Literal["low", "medium", "high"]
 
 REASONING_EFFORTS: list[str] = list(get_args(ReasoningEffort))
 VERBOSITIES: list[str] = list(get_args(Verbosity))
+
+# Max tokens: the upper limit for one answer, including the model's hidden reasoning.
+MAX_TOKENS_DEFAULT = 2000  # used when nothing else is chosen; leaves room for the reasoning prompts
+MAX_TOKENS_LOWEST = 100    # the "Tune parameters" slider's range,
+MAX_TOKENS_HIGHEST = 8000  # also enforced by ModelSettings in models.py
 
 # The models for the Generate page's dropdown. Only models that support structured outputs
 # (the fixed JSON answer this app asks for), checked against OpenRouter's list on 2026-12-09.

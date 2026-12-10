@@ -16,10 +16,11 @@ compare_page = st.Page("app_pages/compare-prompts.py", title="Compare prompts", 
 parameters_page = st.Page(
     "app_pages/change-parameters.py", title="Tune parameters", icon=":material/tune:"
 )
+chatbot_page = st.Page("app_pages/chatbot.py", title="HR chatbot", icon=":material/chat:")
 
 # position="top" shows the pages as a navigation bar; returns the page the user is on
 page = st.navigation(
-    [home_page, generate_page, compare_page, parameters_page], position="top"
+    [home_page, generate_page, compare_page, parameters_page, chatbot_page], position="top"
 )
 
 # The layout is set exactly once per run, here, for the page that is about to run.

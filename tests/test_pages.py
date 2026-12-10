@@ -8,13 +8,13 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from interview_app.models import GenerationResult, ModelPricing, ModelSettings, QuestionSet
+from interview_app.models import LLMResponse, ModelPricing, ModelSettings, QuestionSet
 
 MAIN = str(Path(__file__).parent.parent / "main.py")
 FAKE_ANSWER = QuestionSet(questions=["Q1?", "Q2?", "Q3?", "Q4?", "Q5?"])
 # Token numbers and prices from a real Generate request on 2026-12-09
-FAKE_RESULT = GenerationResult(
-    answer=FAKE_ANSWER, model="test-model", input_tokens=375, output_tokens=194, seconds=1.5
+FAKE_RESULT = LLMResponse(
+    question_set=FAKE_ANSWER, model="test-model", input_tokens=375, output_tokens=194, response_time=1.5
 )
 FAKE_PRICING = ModelPricing(prompt=Decimal("0.0000001"), completion=Decimal("0.0000005"))
 
@@ -24,12 +24,12 @@ def fake_ai():
     """Replace the real AI call; records every call so tests can count them."""
     calls = []
 
-    def fake_generate_questions(languages, difficulty, system_prompt):
+    def fake_send_request_to_llm(languages, difficulty, system_prompt, settings=None, model=None):
         calls.append((languages, difficulty))
-        return FAKE_ANSWER
+        return FAKE_RESULT
 
     st.cache_data.clear()  # the compare page's cache must not keep answers from other tests
-    with patch("interview_app.question_generator.generate_questions", fake_generate_questions):
+    with patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm):
         yield calls
 
 
@@ -53,13 +53,13 @@ def fake_generate_page():
     """For the Generate page: a fake AI result and a fake price list (no network)."""
     calls = []
 
-    def fake_run_generation(languages, difficulty, system_prompt, settings=None, model=None):
+    def fake_send_request_to_llm(languages, difficulty, system_prompt, settings=None, model=None):
         calls.append((languages, difficulty, model))
         return FAKE_RESULT.model_copy(update={"model": model})
 
     st.cache_data.clear()  # the page caches the price list
     with (
-        patch("interview_app.question_generator.run_generation", fake_run_generation),
+        patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm),
         patch("interview_app.pricing.fetch_model_pricing", lambda model: FAKE_PRICING),
     ):
         yield calls
@@ -153,12 +153,12 @@ def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
 def test_compare_page_does_not_retry_failed_calls_on_every_click():
     calls = []
 
-    def failing_generate_questions(languages, difficulty, system_prompt):
+    def failing_send_request_to_llm(languages, difficulty, system_prompt, settings=None, model=None):
         calls.append(1)
         raise RuntimeError("Something went wrong.")
 
     st.cache_data.clear()
-    with patch("interview_app.question_generator.generate_questions", failing_generate_questions):
+    with patch("interview_app.question_generator.send_request_to_llm", failing_send_request_to_llm):
         app = open_page("compare-prompts")
         language_pills(app).set_value(["Python"]).run()
         app.button[0].click().run()  # Compare: all 5 calls fail
@@ -171,11 +171,11 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
 def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
     calls = []
 
-    def fake_run_generation(languages, difficulty, system_prompt, settings=None):
+    def fake_send_request_to_llm(languages, difficulty, system_prompt, settings=None):
         calls.append(settings)
         return FAKE_RESULT
 
-    with patch("interview_app.question_generator.run_generation", fake_run_generation):
+    with patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm):
         app = open_page("change-parameters")
         language_pills(app).set_value(["Python"]).run()
         app.button_group(key="reasoning_effort").set_value("high").run()
@@ -200,3 +200,60 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
     assert len(calls) == 2
     # The result is still labelled with the settings that produced it
     assert any("effort high" in caption.value for caption in app.caption)
+
+
+# --- Chatbot ---
+
+
+@pytest.fixture
+def fake_chat():
+    """Replaces the real chat call; records a copy of the history each call received."""
+    calls = []
+
+    def fake_send_chat(history):
+        calls.append([dict(message) for message in history])
+        return f"Answer {len(calls)}"
+
+    with patch("interview_app.chat.send_chat", fake_send_chat):
+        yield calls
+
+
+def send_message(app: AppTest, text: str) -> None:
+    app.chat_input[0].set_value(text).run()
+
+
+def test_chatbot_resends_the_whole_conversation(fake_chat):
+    app = open_page("chatbot")
+    send_message(app, "How do I prepare?")
+    send_message(app, "And for salary questions?")
+
+    # The second request contains the first question, its answer, and the new question
+    assert fake_chat[1] == [
+        {"role": "user", "content": "How do I prepare?"},
+        {"role": "assistant", "content": "Answer 1"},
+        {"role": "user", "content": "And for salary questions?"},
+    ]
+    assert len(app.chat_message) == 4  # both questions and both answers are on screen
+
+
+def test_chatbot_removes_the_message_when_the_request_fails():
+    def failing_send_chat(history):
+        raise RuntimeError("Something went wrong.")
+
+    with patch("interview_app.chat.send_chat", failing_send_chat):
+        app = open_page("chatbot")
+        send_message(app, "How do I prepare?")
+
+    assert len(app.error) == 1
+    # No unanswered question is left in the history, so the next request starts clean
+    assert app.session_state["chat"] == []
+
+
+def test_new_chat_empties_the_history(fake_chat):
+    app = open_page("chatbot")
+    send_message(app, "How do I prepare?")
+
+    app.button(key="new_chat").click().run()
+
+    assert app.session_state["chat"] == []
+    assert len(app.chat_message) == 0

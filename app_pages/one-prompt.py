@@ -5,13 +5,14 @@ import os
 import streamlit as st
 from openai import OpenAIError
 
+from interview_app.constants import DIFFICULTIES, LANGUAGES, MODELS
+
 # Import the models, the button options, the prompt, the pricing functions,
 # and the function that calls the AI
 from interview_app.models import CostBreakdown, ModelPricing
-from interview_app.options import DIFFICULTIES, LANGUAGES, MODELS
 from interview_app.pricing import calculate_cost, fetch_model_pricing
 from interview_app.prompts import ROLE_PROMPT
-from interview_app.question_generator import run_generation
+from interview_app.question_generator import send_request_to_llm
 
 
 # The price list rarely changes, so it is downloaded at most once an hour.
@@ -54,7 +55,7 @@ if generate:
     else:
         try:
             with st.spinner("Writing your questions..."):
-                result = run_generation(languages, difficulty, ROLE_PROMPT, model=model)
+                result = send_request_to_llm(languages, difficulty, ROLE_PROMPT, model=model)
         except RuntimeError as error:
             # Our own readable errors: missing settings or an empty answer
             st.error(str(error), icon=":material/error:")
@@ -73,7 +74,7 @@ if generate:
                     pass
             # Save the questions together with the settings that produced them, and the cost
             st.session_state["generated"] = {
-                "answer": result.answer,
+                "question_set": result.question_set,
                 "languages": languages,
                 "difficulty": difficulty,
                 "model": result.model,
@@ -86,7 +87,7 @@ if "generated" in st.session_state:
     # Display the questions in a subheader and a numbered markdown list
     st.subheader(f"{generated['difficulty']} questions: {', '.join(generated['languages'])}")
     st.markdown(
-        "\n".join(f"{i}. {q}" for i, q in enumerate(generated["answer"].questions, start=1))
+        "\n".join(f"{i}. {q}" for i, q in enumerate(generated["question_set"].questions, start=1))
     )
     # The cost of the request, in dollars with 7 decimals (the amounts are tiny).
     # "\$" because in Streamlit's Markdown, text between two "$" signs becomes a math formula.

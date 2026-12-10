@@ -19,8 +19,8 @@
 
 ### Task 1: Pricing logic — `models.py`, `pricing.py`, `tests/test_pricing.py`
 - [ ] Tests (find / missing model / exact cost) → FAIL → implement → PASS
-### Task 2: Tokens and model in `GenerationResult` — `question_generator.py`, `tests/test_settings.py`
+### Task 2: Tokens and model in `LLMResponse` — `question_generator.py`, `tests/test_settings.py`
 - [ ] Extend result test → FAIL → implement → PASS
-### Task 3: Generate page — `app_pages/generate.py`, `tests/test_pages.py`
+### Task 3: Generate page — `app_pages/one-prompt.py`, `tests/test_pages.py`
 - [ ] Page tests (cost shown and kept; price unavailable) → FAIL → implement → PASS
 - [ ] Ruff, hook, real run in headless browser

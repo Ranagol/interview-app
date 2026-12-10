@@ -3,10 +3,18 @@
 import streamlit as st
 from openai import OpenAIError
 
-from interview_app.models import GenerationResult, ModelSettings
-from interview_app.options import DIFFICULTIES, LANGUAGES, REASONING_EFFORTS, VERBOSITIES
+from interview_app.constants import (
+    DIFFICULTIES,
+    LANGUAGES,
+    MAX_TOKENS_DEFAULT,
+    MAX_TOKENS_HIGHEST,
+    MAX_TOKENS_LOWEST,
+    REASONING_EFFORTS,
+    VERBOSITIES,
+)
+from interview_app.models import LLMResponse, ModelSettings
 from interview_app.prompts import ROLE_PROMPT
-from interview_app.question_generator import run_generation
+from interview_app.question_generator import send_request_to_llm
 
 st.title(":material/tune: Tune parameters")
 st.caption(
@@ -25,7 +33,7 @@ custom_card = right.container(border=True)
 
 with default_card:
     st.subheader("Default settings")
-    st.caption("No settings sent: the model uses its own defaults (max tokens 2000).")
+    st.caption(f"No settings sent: the model uses its own defaults (max tokens {MAX_TOKENS_DEFAULT}).")
 
 with custom_card:
     st.subheader("Custom settings")
@@ -34,7 +42,8 @@ with custom_card:
         key="reasoning_effort", help="How much the model thinks before answering.",
     )
     max_tokens = st.slider(
-        "Max tokens", min_value=100, max_value=8000, value=2000, step=100, key="max_tokens",
+        "Max tokens", min_value=MAX_TOKENS_LOWEST, max_value=MAX_TOKENS_HIGHEST,
+        value=MAX_TOKENS_DEFAULT, step=100, key="max_tokens",
         help="Upper limit for the answer, including the model's hidden reasoning. "
         "Too low and the answer is cut off.",
     )
@@ -80,7 +89,7 @@ if generate and languages:
         "languages": languages,
         "difficulty": difficulty,
         "settings": settings,
-        "results": {},  # "default" / "custom" -> GenerationResult, or an error message (str)
+        "results": {},  # "default" / "custom" -> LLMResponse, or an error message (str)
     }
 
 tuned = st.session_state.get("tuned")
@@ -88,7 +97,7 @@ if tuned:
     showing.caption(f"Showing: {tuned['difficulty']} · {', '.join(tuned['languages'])}")
     used: ModelSettings = tuned["settings"]
     columns = [
-        ("default", default_card, None, "Used: the model's defaults · max tokens 2000"),
+        ("default", default_card, None, f"Used: the model's defaults · max tokens {MAX_TOKENS_DEFAULT}"),
         (
             "custom",
             custom_card,
@@ -109,7 +118,7 @@ if tuned:
             if key not in results:
                 try:
                     with st.spinner("Writing questions..."):
-                        results[key] = run_generation(
+                        results[key] = send_request_to_llm(
                             tuned["languages"], tuned["difficulty"], ROLE_PROMPT, column_settings
                         )
                 except RuntimeError as error:
@@ -118,12 +127,12 @@ if tuned:
                     results[key] = "Could not reach OpenRouter."
 
             st.caption(used_label)
-            result: GenerationResult | str = results[key]
+            result: LLMResponse | str = results[key]
             if isinstance(result, str):
                 st.error(result, icon=":material/error:")
             else:
                 st.markdown(
-                    "\n".join(f"{i}. {q}" for i, q in enumerate(result.answer.questions, start=1))
+                    "\n".join(f"{i}. {q}" for i, q in enumerate(result.question_set.questions, start=1))
                 )
                 tokens = f"{result.output_tokens:,}" if result.output_tokens is not None else "?"
-                st.caption(f"{tokens} output tokens · {result.seconds:.1f} s")
+                st.caption(f"{tokens} output tokens · {result.response_time:.1f} s")

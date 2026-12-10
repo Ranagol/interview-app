@@ -1,68 +1,84 @@
-"""Builds the messages and calls OpenRouter. Contains no Streamlit code, no prompt text
-(the system prompts live in prompts.py) and no Pydantic models (they live in models.py)."""
+"""Builds the messages and calls OpenRouter (for questions). """
 
-import os
 import time
 
 from openai import LengthFinishReasonError, OpenAI, omit
-from openai.types.chat import ChatCompletionMessageParam
+from openai.types.chat import ChatCompletionMessageParam, ParsedChatCompletion
 from pydantic import ValidationError
 
-from interview_app.models import GenerationResult, ModelSettings, QuestionRequest, QuestionSet
+from interview_app.client_creator import create_client, get_model
+from interview_app.constants import MAX_TOKENS_DEFAULT
+from interview_app.models import LLMResponse, ModelSettings, QuestionRequest, QuestionSet
 from interview_app.prompts import SECURITY_PROMPT
 
 
-# The main function that sends the request to the AI, and receives the AI answer (the 5 questions).
-# Used by the Generate and Compare pages: default settings, and only the questions are needed.
-def generate_questions(languages: list[str], difficulty: str, system_prompt: str) -> QuestionSet:
-    return run_generation(languages, difficulty, system_prompt).answer
-
-
-# Does the actual work. settings=None means "the model's own defaults" (like the Generate page);
-# with settings, the chosen values are sent too (the "Tune parameters" page).
-# Returns the questions plus the output tokens and seconds, to compare different settings.
-# model=None means "the model from .env"; the Generate page passes the model picked in its dropdown.
-def run_generation(
-    languages: list[str],
-    difficulty: str,
+# This is the main function that the pages call to get questions from the LLM.
+def send_request_to_llm(
+    languages: list[str],                       # Set by the user
+    difficulty: str,                            # Set by the user
     system_prompt: str,
-    settings: ModelSettings | None = None,
-    model: str | None = None,
-) -> GenerationResult:
+    settings: ModelSettings | None = None,      # The LLM settings could be chosen on the "Tune parameters" page
+    model: str | None = None,                   # Default model is from .env, but the user can change this in Generate question page
+) -> LLMResponse:
+    
+    questions_parameters = validate_question_parameters(languages, difficulty)
+    
+    client = create_client()
 
-    # Check the input first; an invalid request is never sent.
-    # model_validate raises a ValidationError by itself if the data is invalid;
-    # we turn it into a readable RuntimeError, which the pages show as an error message.
+    model = get_model(model)
+
+    # Start measuring the response time here
+    start_time = time.perf_counter()
+
+    prompt = create_prompt(questions_parameters, system_prompt)
+
+    response = call_llm(client, model, prompt, settings)
+
+    # We finish measuring the response time here
+    response_time = time.perf_counter() - start_time    
+
+    # We have here the desired set of 5 questions.
+    question_set: QuestionSet | None = response.choices[0].message.parsed
+    
+    if question_set is None:
+        raise RuntimeError("The model returned an empty answer. Please try again.")
+    
+    return LLMResponse(
+        question_set=question_set,
+        model=model,
+        input_tokens=response.usage.prompt_tokens if response.usage else None,
+        output_tokens=response.usage.completion_tokens if response.usage else None,
+        response_time=response_time,
+    )
+
+# A helper function to validate languages and difficulty user inputs
+def validate_question_parameters(languages: list[str], difficulty: str) -> QuestionRequest:
     try:
-        request = QuestionRequest.model_validate({"languages": languages, "difficulty": difficulty})
+        # We validate with Pydantic, create a Pydantic model from the user inputs
+        return QuestionRequest.model_validate({"languages": languages, "difficulty": difficulty})
     except ValidationError as error:
         # error.errors() lists every problem; "loc" is the field, "msg" what is wrong with it
         problems = "; ".join(f"{e['loc'][0]}: {e['msg']}" for e in error.errors())
+        # We must transform the ValidationError into a RuntimeError, so Streamlit could display it in a user-friendly way. Otherwise, Streamlit shows a long traceback that is not useful to the user.
         raise RuntimeError(f"Invalid request: {problems}") from error
 
-    api_key = os.environ.get("OPENROUTER_API_KEY")
-    model = model or os.environ.get("OPENROUTER_MODEL")
-    base_url = os.environ.get("OPENROUTER_BASE_URL")
 
-    if not api_key or not model or not base_url:
-        raise RuntimeError(
-            "OPENROUTER_API_KEY, OPENROUTER_MODEL and OPENROUTER_BASE_URL "
-            "must all be set in your .env file."
-        )
-
-    client = OpenAI(base_url=base_url, api_key=api_key)
-
-    # Send request, receive response. response_format turns QuestionSet into a JSON schema
-    # the model must follow, and .parse() checks the answer against QuestionSet.
-    # "omit" means "don't send this setting at all", so the model uses its own default.
-    start = time.perf_counter()
+# A helper function that sends the messages to OpenRouter and returns its response.
+# response_format=QuestionSet makes the model answer in that JSON shape, and .parse() checks it.
+# "omit" means "don't send this setting at all", so the model uses its own default.
+# The two errors .parse() can raise are turned into readable RuntimeErrors for the pages.
+def call_llm(
+    client: OpenAI,
+    model: str,
+    messages: list[ChatCompletionMessageParam],
+    settings: ModelSettings | None,
+) -> ParsedChatCompletion[QuestionSet]:
     try:
-        response = client.chat.completions.parse(
+        return client.chat.completions.parse(
             model=model,
-            messages=create_prompt(request, system_prompt),
+            messages=messages,
             response_format=QuestionSet,
-            # Upper limit; 2000 leaves room for the reasoning prompts' extra text
-            max_tokens=settings.max_tokens if settings else 2000,
+            max_tokens=settings.max_tokens if settings else MAX_TOKENS_DEFAULT,
             reasoning_effort=settings.reasoning_effort if settings else omit,
             verbosity=settings.verbosity if settings else omit,
             seed=settings.seed if settings and settings.seed is not None else omit,
@@ -77,36 +93,26 @@ def run_generation(
             "The answer was cut off because it reached the max tokens limit. "
             "Raise max tokens and try again."
         ) from error
-    seconds = time.perf_counter() - start
 
-    answer = response.choices[0].message.parsed
-    if answer is None:
-        raise RuntimeError("The model returned an empty answer. Please try again.")
-    return GenerationResult(
-        answer=answer,
-        model=model,
-        input_tokens=response.usage.prompt_tokens if response.usage else None,
-        output_tokens=response.usage.completion_tokens if response.usage else None,
-        seconds=seconds,
-    )
 
-# A helper function to build the prompt for OpenRouter.
+# A helper function to build the interview question prompt for OpenRouter.There is no chat here,
+# this is just a signle request - single response thing.
 def create_prompt(request: QuestionRequest, system_prompt: str) -> list[ChatCompletionMessageParam]:
 
     # Every request gets the same security rules, added after the chosen technique prompt.
     # They go last because models tend to weigh the end of the instructions strongly.
     system_message = f"{system_prompt}\n\n{SECURITY_PROMPT.strip()}"
 
-    # The user's data is wrapped in <user_input> tags (delimiters), so the model can clearly
-    # tell where the user's data starts and ends, separate from the instructions.
     user_prompt = (
-            "<user_input>\n"
+            "<user_input>\n" # Delimiter
             f"Languages: {', '.join(request.languages)}\n"
             f"Difficulty: {request.difficulty}\n"
             "</user_input>"
     )
     
     return [
+        # The system prompt
         {"role": "system", "content": system_message},
+        # The user prompt
         {"role": "user", "content": user_prompt},
     ]

@@ -10,7 +10,7 @@ from interview_app.prompts import (
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
-from interview_app.question_generator import create_prompt, generate_questions
+from interview_app.question_generator import create_prompt, send_request_to_llm
 
 
 def test_system_prompt_comes_first_with_security_rules_last():
@@ -135,7 +135,7 @@ def test_every_prompt_names_both_answer_fields():
 def test_invalid_request_raises_readable_error():
     # Checked before anything is sent, so no API key or network is needed
     with pytest.raises(RuntimeError, match="Invalid request"):
-        generate_questions(["Rust"], "Easy", ZERO_SHOT_PROMPT)
+        send_request_to_llm(["Rust"], "Easy", ZERO_SHOT_PROMPT)
 
 
 def test_missing_env_vars_raise_readable_error(monkeypatch):
@@ -145,4 +145,4 @@ def test_missing_env_vars_raise_readable_error(monkeypatch):
     monkeypatch.delenv("OPENROUTER_BASE_URL", raising=False)
 
     with pytest.raises(RuntimeError, match="OPENROUTER_BASE_URL"):
-        generate_questions(["Python"], "Easy", ZERO_SHOT_PROMPT)
+        send_request_to_llm(["Python"], "Easy", ZERO_SHOT_PROMPT)
