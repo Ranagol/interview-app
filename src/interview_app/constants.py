@@ -5,7 +5,7 @@ from typing import Literal, get_args
 
 # The allowed values as types. Literal means "only exactly these strings";
 # the Pydantic models in models.py use these to validate requests.
-Language = Literal["PHP", "JavaScript", "TypeScript", "Python", "Java", "C#", "Go", "Ruby"]
+Language = Literal["PHP", "JavaScript", "TypeScript", "Python", "Ruby"]
 Difficulty = Literal["Easy", "Medium", "Hard"]
 
 # The same values as plain lists, for the pages' buttons.

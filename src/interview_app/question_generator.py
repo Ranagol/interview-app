@@ -14,14 +14,14 @@ from interview_app.prompts import SECURITY_PROMPT
 
 # This is the main function that the pages call to get questions from the LLM.
 def send_request_to_llm(
-    languages: list[str],                       # Set by the user
+    language: str,                              # Set by the user
     difficulty: str,                            # Set by the user
     system_prompt: str,
     settings: ModelSettings | None = None,      # The LLM settings could be chosen on the "Tune parameters" page
     model: str | None = None,                   # Default model is from .env, but the user can change this in Generate question page
 ) -> LLMResponse:
     
-    questions_parameters = validate_question_parameters(languages, difficulty)
+    questions_parameters = validate_question_parameters(language, difficulty)
     
     client = create_client()
 
@@ -51,11 +51,11 @@ def send_request_to_llm(
         response_time=response_time,
     )
 
-# A helper function to validate languages and difficulty user inputs
-def validate_question_parameters(languages: list[str], difficulty: str) -> QuestionRequest:
+# A helper function to validate the language and difficulty user inputs
+def validate_question_parameters(language: str, difficulty: str) -> QuestionRequest:
     try:
         # We validate with Pydantic, create a Pydantic model from the user inputs
-        return QuestionRequest.model_validate({"languages": languages, "difficulty": difficulty})
+        return QuestionRequest.model_validate({"language": language, "difficulty": difficulty})
     except ValidationError as error:
         # error.errors() lists every problem; "loc" is the field, "msg" what is wrong with it
         problems = "; ".join(f"{e['loc'][0]}: {e['msg']}" for e in error.errors())
@@ -105,7 +105,7 @@ def create_prompt(request: QuestionRequest, system_prompt: str) -> list[ChatComp
 
     user_prompt = (
             "<user_input>\n" # Delimiter
-            f"Languages: {', '.join(request.languages)}\n"
+            f"Language: {request.language}\n"
             f"Difficulty: {request.difficulty}\n"
             "</user_input>"
     )

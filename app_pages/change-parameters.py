@@ -70,7 +70,7 @@ settings = ModelSettings.model_validate({
 # bottom, and a click must be saved before the results are drawn, or nothing would appear.
 with st.container(border=True):
     # PHP starts selected, so one click on the button is enough; it can be unselected
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
+    language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )
@@ -78,16 +78,16 @@ with st.container(border=True):
         "Generate both", type="primary", icon=":material/auto_awesome:", key="generate_both"
     )
 
-if generate and not languages:
-    st.warning("Please choose at least one language.", icon=":material/warning:")
+if generate and not language:
+    st.warning("Please choose a language.", icon=":material/warning:")
 
 # Streamlit reruns this whole script on every click, and the button is only True in the
 # one rerun caused by clicking it. So the experiment is saved in st.session_state (which
 # survives reruns): the request, the settings used, and the two results. Every rerun draws
 # from there, so the results stay until the next "Generate both".
-if generate and languages:
+if generate and language:
     st.session_state["tuned"] = {
-        "languages": languages,
+        "language": language,
         "difficulty": difficulty,
         "settings": settings,
         "results": {},  # "default" / "custom" -> LLMResponse, or an error message (str)
@@ -95,7 +95,7 @@ if generate and languages:
 
 tuned = st.session_state.get("tuned")
 if tuned:
-    showing.caption(f"Showing: {tuned['difficulty']} · {', '.join(tuned['languages'])}")
+    showing.caption(f"Showing: {tuned['difficulty']} · {tuned['language']}")
     used: ModelSettings = tuned["settings"]
     columns = [
         ("default", default_card, None, f"Used: the model's defaults · max tokens {MAX_TOKENS_DEFAULT}"),
@@ -119,7 +119,7 @@ if tuned:
                 try:
                     with st.spinner("Writing questions..."):
                         results[key] = send_request_to_llm(
-                            tuned["languages"], tuned["difficulty"], ROLE_PROMPT, column_settings
+                            tuned["language"], tuned["difficulty"], ROLE_PROMPT, column_settings
                         )
                 except RuntimeError as error:
                     results[key] = str(error)

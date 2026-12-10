@@ -31,16 +31,16 @@ def test_guide_prompt_has_security_rules():
 
 
 def test_guide_messages_use_guide_prompt_and_delimiters():
-    request = QuestionRequest(languages=["PHP", "Python"], difficulty="Medium")
+    request = QuestionRequest(language="PHP", difficulty="Medium")
     messages = create_guide_messages(request)
 
     assert messages[0] == {"role": "system", "content": GUIDE_PROMPT}
     assert messages[1] == {
         "role": "user",
-        "content": "<user_input>\nLanguages: PHP, Python\nDifficulty: Medium\n</user_input>",
+        "content": "<user_input>\nLanguage: PHP\nDifficulty: Medium\n</user_input>",
     }
 
 
-def test_guide_request_rejects_empty_languages():
+def test_guide_request_rejects_empty_language():
     with pytest.raises(RuntimeError, match="Invalid request"):
-        send_guide_request([], "Medium")
+        send_guide_request("", "Medium")

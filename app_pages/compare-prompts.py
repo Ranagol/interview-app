@@ -25,13 +25,13 @@ PROMPTS = {
 COLUMN_WIDTH = 420  # pixels; about 3 columns fit on a laptop screen, scroll for the rest
 
 
-# Cache answers in memory: the same languages + difficulty + prompt text
+# Cache answers in memory: the same language + difficulty + prompt text
 # returns the saved answer instantly, without a new (paid) API call.
 # Errors are not cached, so a failed call is retried on the next "Compare".
 @st.cache_data(show_spinner=False, max_entries=100)
-def cached_questions(languages: list[str], difficulty: str, system_prompt: str) -> QuestionSet:
+def cached_questions(language: str, difficulty: str, system_prompt: str) -> QuestionSet:
     # .question_set: this page only needs the questions, not the tokens or the time
-    return send_request_to_llm(languages, difficulty, system_prompt).question_set
+    return send_request_to_llm(language, difficulty, system_prompt).question_set
 
 
 st.title(":material/compare: Compare prompts")
@@ -39,29 +39,28 @@ st.caption("Send the same request with different prompting techniques and compar
 
 with st.container(border=True):
     # PHP starts selected, so one click on the button is enough; it can be unselected
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
+    language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )
     compare = st.button("Compare", type="primary", icon=":material/compare:")
 
-if compare and not languages:
-    st.warning("Please choose at least one language.", icon=":material/warning:")
+if compare and not language:
+    st.warning("Please choose a language.", icon=":material/warning:")
 
 # Streamlit reruns this whole script on every click, and the button is only True in the
 # one rerun caused by clicking it. So the comparison is saved in st.session_state (which
 # survives reruns, one per browser tab): the settings that were compared, plus one result per
 # prompt. Every rerun draws from there, so the results stay until the next "Compare".
-if compare and languages:
+if compare and language:
     st.session_state["compared"] = {
-        # Sorted, so "PHP + Python" and "Python + PHP" share one cache entry
-        "languages": sorted(languages),
+        "language": language,
         "difficulty": difficulty,
         "results": {},  # prompt name -> QuestionSet, or an error message (str)
     }
 compared = st.session_state.get("compared")
 if compared:
-    st.caption(f"Showing: {compared['difficulty']} · {', '.join(compared['languages'])}")
+    st.caption(f"Showing: {compared['difficulty']} · {compared['language']}")
 
 # Every Streamlit container is at most as wide as the page, so the row of prompts below
 # would get its own scrollbar at its bottom edge (moving as the row grows), and the input
@@ -102,7 +101,7 @@ with st.container(horizontal=True, wrap=False):
                     try:
                         with st.spinner("Writing questions..."):
                             results[name] = cached_questions(
-                                compared["languages"], compared["difficulty"], system_prompt
+                                compared["language"], compared["difficulty"], system_prompt
                             )
                     except RuntimeError as error:
                         results[name] = str(error)

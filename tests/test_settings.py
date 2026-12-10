@@ -12,14 +12,14 @@ from interview_app.question_generator import send_request_to_llm
 
 
 def test_chosen_model_replaces_the_env_model(fake_openrouter):
-    result = send_request_to_llm(["Python"], "Medium", ROLE_PROMPT, model="openai/gpt-6.1-terra")
+    result = send_request_to_llm("Python", "Medium", ROLE_PROMPT, model="openai/gpt-6.1-terra")
 
     assert fake_openrouter.requests[0]["model"] == "openai/gpt-6.1-terra"
     assert result.model == "openai/gpt-6.1-terra"
 
 
 def test_without_a_chosen_model_the_env_model_is_used(fake_openrouter):
-    result = send_request_to_llm(["Python"], "Medium", ROLE_PROMPT)
+    result = send_request_to_llm("Python", "Medium", ROLE_PROMPT)
 
     assert fake_openrouter.requests[0]["model"] == "test-model"
     assert result.model == "test-model"
@@ -58,7 +58,7 @@ def test_settings_reject_negative_seed():
 
 
 def test_default_request_sends_no_custom_settings(fake_openrouter):
-    send_request_to_llm(["Go"], "Easy", ROLE_PROMPT)
+    send_request_to_llm("Python", "Easy", ROLE_PROMPT)
 
     body = fake_openrouter.requests[0]
     assert body["max_tokens"] == 2000  # same as the Generate page
@@ -70,7 +70,7 @@ def test_default_request_sends_no_custom_settings(fake_openrouter):
 def test_custom_settings_are_sent(fake_openrouter):
     settings = ModelSettings(reasoning_effort="high", max_tokens=3000, verbosity="low", seed=42)
 
-    send_request_to_llm(["Go"], "Easy", ROLE_PROMPT, settings)
+    send_request_to_llm("Python", "Easy", ROLE_PROMPT, settings)
 
     body = fake_openrouter.requests[0]
     assert body["reasoning_effort"] == "high"
@@ -80,13 +80,13 @@ def test_custom_settings_are_sent(fake_openrouter):
 
 
 def test_seed_is_not_sent_when_switched_off(fake_openrouter):
-    send_request_to_llm(["Go"], "Easy", ROLE_PROMPT, ModelSettings(seed=None))
+    send_request_to_llm("Python", "Easy", ROLE_PROMPT, ModelSettings(seed=None))
 
     assert "seed" not in fake_openrouter.requests[0]
 
 
 def test_result_contains_answer_tokens_and_time(fake_openrouter):
-    result = send_request_to_llm(["Go"], "Easy", ROLE_PROMPT)
+    result = send_request_to_llm("Python", "Easy", ROLE_PROMPT)
 
     assert result.question_set.questions[0] == "Q1?"
     assert result.input_tokens == 300
@@ -99,4 +99,4 @@ def test_cut_off_answer_gives_readable_error(fake_openrouter):
     fake_openrouter.finish_reason = "length"  # the model hit max_tokens
 
     with pytest.raises(RuntimeError, match="max tokens"):
-        send_request_to_llm(["Go"], "Easy", ROLE_PROMPT, ModelSettings(max_tokens=100))
+        send_request_to_llm("Python", "Easy", ROLE_PROMPT, ModelSettings(max_tokens=100))

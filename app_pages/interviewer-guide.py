@@ -26,7 +26,7 @@ st.title(":material/assignment: Interviewer guide")
 st.caption("For interviewers: criteria for judging a candidate in the technical and behavioural interview.")
 
 with st.container(border=True):
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
+    language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )
@@ -34,14 +34,14 @@ with st.container(border=True):
         "Generate guide", type="primary", icon=":material/auto_awesome:", key="generate_guide"
     )
 
-if generate and not languages:
-    st.warning("Please choose at least one language.", icon=":material/warning:")
-elif generate:
+if generate and not language:
+    st.warning("Please choose a language.", icon=":material/warning:")
+elif generate and language:
     try:
         with st.spinner("Writing the guide..."):
-            guide = send_guide_request(languages, difficulty)
+            guide = send_guide_request(language, difficulty)
         # Saved in session state, so the guide stays on the page after other clicks
-        st.session_state["guide"] = {"languages": languages, "difficulty": difficulty, "guide": guide}
+        st.session_state["guide"] = {"language": language, "difficulty": difficulty, "guide": guide}
     except RuntimeError as error:
         st.error(str(error), icon=":material/error:")
     except OpenAIError:
@@ -49,7 +49,7 @@ elif generate:
 
 saved = st.session_state.get("guide")
 if saved:
-    st.caption(f"Showing: {saved['difficulty']} · {', '.join(saved['languages'])}")
+    st.caption(f"Showing: {saved['difficulty']} · {saved['language']}")
 
     st.header("Technical criteria")
     for criterion in saved["guide"].technical:

@@ -38,7 +38,7 @@ st.caption(
 # Display the language + difficulty + "Generate both" button
 with st.container(border=True):
     # PHP starts selected, so one click on "Generate both" is enough; it can be unselected
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
+    language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )
@@ -47,19 +47,19 @@ with st.container(border=True):
     )
 
 
-if generate and not languages:
-    st.warning("Please choose at least one language.", icon=":material/warning:")
-elif generate:
+if generate and not language:
+    st.warning("Please choose a language.", icon=":material/warning:")
+elif generate and language:
     try:
         with st.spinner("Writing questions..."):
 
             # Here we send the concise and detailed requests to the LLM
-            concise = send_request_to_llm(languages, difficulty, f"{ROLE_PROMPT}\n\n{CONCISE_STYLE}")
-            detailed = send_request_to_llm(languages, difficulty, f"{ROLE_PROMPT}\n\n{DETAILED_STYLE}")
+            concise = send_request_to_llm(language, difficulty, f"{ROLE_PROMPT}\n\n{CONCISE_STYLE}")
+            detailed = send_request_to_llm(language, difficulty, f"{ROLE_PROMPT}\n\n{DETAILED_STYLE}")
 
         # We save the LLMResponse objects in the session state
         st.session_state["comparison"] = {
-            "languages": languages,
+            "language": language,
             "difficulty": difficulty,
             "concise": concise,
             "detailed": detailed,
@@ -74,7 +74,7 @@ comparison = st.session_state.get("comparison")
 
 # And once we have LLM response, then we can display it...
 if comparison:
-    st.caption(f"Showing: {comparison['difficulty']} · {', '.join(comparison['languages'])}")
+    st.caption(f"Showing: {comparison['difficulty']} · {comparison['language']}")
 
     # st.columns(2) returns a list of 2 columns; the 1st goes into concise_column, the 2nd into detailed_column.
     concise_column, detailed_column = st.columns(2)

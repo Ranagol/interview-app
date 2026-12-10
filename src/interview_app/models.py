@@ -18,16 +18,8 @@ from interview_app.constants import (
 
 # What we send: validated before anything goes to the AI.
 class QuestionRequest(BaseModel):
-    languages: list[Language] = Field(min_length=1)  # at least one, only known languages
+    language: Language  # only known languages
     difficulty: Difficulty
-
-    # It makes sure no language appears twice, for example ["Python", "Python"].
-    @field_validator("languages")
-    @classmethod
-    def no_duplicates(cls, languages: list[Language]) -> list[Language]:
-        if len(set(languages)) != len(languages):
-            raise ValueError("each language may only be chosen once")
-        return languages
 
 
 # What we expect back: the AI must answer with JSON in exactly this shape.

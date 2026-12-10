@@ -32,8 +32,8 @@ def fake_ai():
     """Replace the real AI call; records every call so tests can count them."""
     calls = []
 
-    def fake_send_request_to_llm(languages, difficulty, system_prompt, settings=None, model=None):
-        calls.append((languages, difficulty))
+    def fake_send_request_to_llm(language, difficulty, system_prompt, settings=None, model=None):
+        calls.append((language, difficulty))
         return FAKE_RESULT
 
     st.cache_data.clear()  # the compare page's cache must not keep answers from other tests
@@ -49,7 +49,7 @@ def open_page(page: str) -> AppTest:
 
 def language_pills(app: AppTest):
     # Found by its label, not its position, so reordering a page doesn't break the tests
-    return next(group for group in app.button_group if group.label == "Languages")
+    return next(group for group in app.button_group if group.label == "Language")
 
 
 def questions_shown(app: AppTest) -> int:
@@ -62,8 +62,8 @@ def fake_generate_page():
     """For the Generate page: a fake AI result and a fake price list (no network)."""
     calls = []
 
-    def fake_send_request_to_llm(languages, difficulty, system_prompt, settings=None, model=None):
-        calls.append((languages, difficulty, model))
+    def fake_send_request_to_llm(language, difficulty, system_prompt, settings=None, model=None):
+        calls.append((language, difficulty, model))
         return FAKE_RESULT.model_copy(update={"model": model})
 
     st.cache_data.clear()  # the page caches the price list
@@ -80,7 +80,7 @@ def captions(app: AppTest) -> str:
 
 
 def generate_for_python(app: AppTest) -> None:
-    language_pills(app).set_value(["Python"]).run()
+    language_pills(app).set_value("Python").run()
     app.button[0].click().run()  # Generate
 
 
@@ -88,7 +88,7 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
     app = open_page("one-prompt")
     generate_for_python(app)
 
-    language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
+    language_pills(app).set_value("PHP").run()  # the user clicks another pill
 
     assert questions_shown(app) == 1
     # The badges still describe the settings that produced the questions, not the new pills
@@ -110,7 +110,7 @@ def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):
 def test_generate_page_shows_the_cost_and_keeps_it(fake_generate_page):
     app = open_page("one-prompt")
     generate_for_python(app)
-    language_pills(app).set_value(["Python", "PHP"]).run()  # another click
+    language_pills(app).set_value("PHP").run()  # another click
 
     # 375 × $0.0000001 + 194 × $0.0000005 = $0.0001345
     assert "375 input tokens · $0.0000375" in captions(app)
@@ -168,11 +168,11 @@ def test_home_page_main_button_opens_the_generate_page():
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
     app = open_page("compare-prompts")
-    language_pills(app).set_value(["Python"]).run()
+    language_pills(app).set_value("Python").run()
     app.button[0].click().run()  # Compare
     assert len(fake_ai) == 5  # one call per prompt
 
-    language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
+    language_pills(app).set_value("PHP").run()  # the user clicks another pill
 
     assert questions_shown(app) == 5  # all five columns still show their questions
     assert len(fake_ai) == 5  # and no new AI calls were made
@@ -181,16 +181,16 @@ def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
 def test_compare_page_does_not_retry_failed_calls_on_every_click():
     calls = []
 
-    def failing_send_request_to_llm(languages, difficulty, system_prompt, settings=None, model=None):
+    def failing_send_request_to_llm(language, difficulty, system_prompt, settings=None, model=None):
         calls.append(1)
         raise RuntimeError("Something went wrong.")
 
     st.cache_data.clear()
     with patch("interview_app.question_generator.send_request_to_llm", failing_send_request_to_llm):
         app = open_page("compare-prompts")
-        language_pills(app).set_value(["Python"]).run()
+        language_pills(app).set_value("Python").run()
         app.button[0].click().run()  # Compare: all 5 calls fail
-        language_pills(app).set_value(["Python", "PHP"]).run()  # the user clicks another pill
+        language_pills(app).set_value("PHP").run()  # the user clicks another pill
 
     assert len(calls) == 5  # errors are not cached, but they must not be retried on every rerun
     assert len(app.error) == 5  # the error messages stay visible
@@ -199,13 +199,13 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
 def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
     prompts = []
 
-    def fake_send_request_to_llm(languages, difficulty, system_prompt, settings=None, model=None):
+    def fake_send_request_to_llm(language, difficulty, system_prompt, settings=None, model=None):
         prompts.append(system_prompt)
         return FAKE_RESULT
 
     with patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm):
         app = open_page("concise-vs-detailed")
-        language_pills(app).set_value(["Python"]).run()
+        language_pills(app).set_value("Python").run()
         app.button(key="generate_styles").click().run()
 
         # Same role prompt both times; only the style instruction at the end differs
@@ -215,7 +215,7 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
         assert any("1.0 words per question · 194 output tokens · 1.5 s" in c.value for c in app.caption)
 
         # Another click keeps both results and doesn't call the AI again
-        language_pills(app).set_value(["Python", "PHP"]).run()
+        language_pills(app).set_value("PHP").run()
 
     assert questions_shown(app) == 2
     assert len(prompts) == 2
@@ -227,14 +227,14 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
 )
 def test_pages_start_with_php_selected(page):
     app = open_page(page)
-    assert language_pills(app).value == ["PHP"]
+    assert language_pills(app).value == "PHP"
 
 
 def test_styles_page_php_can_be_unselected():
     app = open_page("concise-vs-detailed")
-    language_pills(app).set_value([]).run()
+    language_pills(app).set_value(None).run()
     app.button(key="generate_styles").click().run()
-    assert any("at least one language" in warning.value for warning in app.warning)
+    assert any("choose a language" in warning.value for warning in app.warning)
 
 
 def fake_criterion(name: str) -> Criterion:
@@ -252,32 +252,32 @@ FAKE_GUIDE = InterviewerGuide(
 def test_guide_page_shows_7_criteria_and_keeps_them():
     calls = []
 
-    def fake_send_guide_request(languages, difficulty):
-        calls.append((languages, difficulty))
+    def fake_send_guide_request(language, difficulty):
+        calls.append((language, difficulty))
         return FAKE_GUIDE
 
     with patch("interview_app.interviewer_guide_generator.send_guide_request", fake_send_guide_request):
         app = open_page("interviewer-guide")
         app.button(key="generate_guide").click().run()
-        language_pills(app).set_value(["Python"]).run()  # another click afterwards
+        language_pills(app).set_value("Python").run()  # another click afterwards
 
-    assert calls == [(["PHP"], "Medium")]
+    assert calls == [("PHP", "Medium")]
     subheaders = [subheader.value for subheader in app.subheader]
     for criterion in FAKE_GUIDE.technical + FAKE_GUIDE.behavioural:
         assert criterion.name in subheaders
 
 
 def test_guide_page_warns_without_language_and_shows_errors():
-    def failing_send_guide_request(languages, difficulty):
+    def failing_send_guide_request(language, difficulty):
         raise RuntimeError("The model returned an empty answer. Please try again.")
 
     with patch("interview_app.interviewer_guide_generator.send_guide_request", failing_send_guide_request):
         app = open_page("interviewer-guide")
-        language_pills(app).set_value([]).run()
+        language_pills(app).set_value(None).run()
         app.button(key="generate_guide").click().run()
-        assert any("at least one language" in warning.value for warning in app.warning)
+        assert any("choose a language" in warning.value for warning in app.warning)
 
-        language_pills(app).set_value(["PHP"]).run()
+        language_pills(app).set_value("PHP").run()
         app.button(key="generate_guide").click().run()
         assert any("empty answer" in error.value for error in app.error)
 
@@ -285,13 +285,13 @@ def test_guide_page_warns_without_language_and_shows_errors():
 def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
     calls = []
 
-    def fake_send_request_to_llm(languages, difficulty, system_prompt, settings=None):
+    def fake_send_request_to_llm(language, difficulty, system_prompt, settings=None):
         calls.append(settings)
         return FAKE_RESULT
 
     with patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm):
         app = open_page("change-parameters")
-        language_pills(app).set_value(["Python"]).run()
+        language_pills(app).set_value("Python").run()
         app.button_group(key="reasoning_effort").set_value("high").run()
         app.slider(key="max_tokens").set_value(3000).run()
         app.button_group(key="verbosity").set_value("low").run()

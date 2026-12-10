@@ -1,4 +1,4 @@
-"""Page: the user picks languages and a difficulty, and gets 5 interview questions."""
+"""Page: the user picks a language and a difficulty, and gets 5 interview questions."""
 
 import os
 
@@ -43,7 +43,7 @@ with st.container(border=True):
         help="Which OpenRouter model writes the questions. Starts on the model from .env.",
     )
     # PHP starts selected, so one click on the button is enough; it can be unselected
-    languages = st.pills("Languages", LANGUAGES, selection_mode="multi", default=["PHP"])
+    language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
     )
@@ -55,12 +55,12 @@ with st.container(border=True):
 if generate:
     # A new attempt replaces the previous questions
     st.session_state.pop("generated", None)
-    if not languages:
-        st.warning("Please choose at least one language.", icon=":material/warning:")
+    if not language:
+        st.warning("Please choose a language.", icon=":material/warning:")
     else:
         try:
             with st.spinner("Writing your questions..."):
-                result = send_request_to_llm(languages, difficulty, ROLE_PROMPT, model=model)
+                result = send_request_to_llm(language, difficulty, ROLE_PROMPT, model=model)
         except RuntimeError as error:
             # Our own readable errors: missing settings or an empty answer
             st.error(str(error), icon=":material/error:")
@@ -80,7 +80,7 @@ if generate:
             # Save the questions together with the settings that produced them, and the cost
             st.session_state["generated"] = {
                 "question_set": result.question_set,
-                "languages": languages,
+                "language": language,
                 "difficulty": difficulty,
                 "model": result.model,
                 "cost": cost,
@@ -91,9 +91,9 @@ if "generated" in st.session_state:
     generated = st.session_state["generated"]
     st.subheader("Your questions")
     # Colored badges show the settings that produced the questions:
-    # the difficulty in its traffic-light color, each language in blue
+    # the difficulty in its traffic-light color, the language in blue
     badges = [f":{DIFFICULTY_COLORS[generated['difficulty']]}-badge[{generated['difficulty']}]"]
-    badges += [f":blue-badge[{language}]" for language in generated["languages"]]
+    badges.append(f":blue-badge[{generated['language']}]")
     st.markdown(" ".join(badges))
     # One bordered card per question, so each reads like a separate practice card
     for i, question in enumerate(generated["question_set"].questions, start=1):

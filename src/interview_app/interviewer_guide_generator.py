@@ -16,7 +16,7 @@ from interview_app.question_generator import validate_question_parameters
 def create_guide_messages(request: QuestionRequest) -> list[ChatCompletionMessageParam]:
     user_prompt = (
         "<user_input>\n"
-        f"Languages: {', '.join(request.languages)}\n"
+        f"Language: {request.language}\n"
         f"Difficulty: {request.difficulty}\n"
         "</user_input>"
     )
@@ -28,8 +28,8 @@ def create_guide_messages(request: QuestionRequest) -> list[ChatCompletionMessag
 
 # The page calls this. response_format=InterviewerGuide makes the AI answer in that JSON shape,
 # and .parse() checks it. Errors become readable RuntimeErrors, which the page shows.
-def send_guide_request(languages: list[str], difficulty: str) -> InterviewerGuide:
-    request = validate_question_parameters(languages, difficulty)
+def send_guide_request(language: str, difficulty: str) -> InterviewerGuide:
+    request = validate_question_parameters(language, difficulty)
     client = create_client()
 
     try:

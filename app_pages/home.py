@@ -5,7 +5,7 @@ import streamlit as st
 st.title(":material/work: Interview prep for web developers")
 st.markdown(
     "Get ready for your next web developer interview with questions written by AI. "
-    "Pick your languages and a difficulty, and start practicing."
+    "Pick a language and a difficulty, and start practicing."
 )
 
 # The one main action of the app. st.switch_page jumps to another page, like clicking it in the
@@ -22,7 +22,7 @@ st.caption("For candidates getting ready for an interview.")
 with st.container(horizontal=True):
     with st.container(border=True):
         st.markdown("**:material/quiz: Generate questions**")
-        st.write("Get 5 interview questions for your languages and difficulty.")
+        st.write("Get 5 interview questions for your language and difficulty.")
         st.page_link("app_pages/one-prompt.py", label="Generate questions", icon=":material/arrow_forward:")
 
     with st.container(border=True):
