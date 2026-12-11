@@ -23,10 +23,16 @@ guide_page = st.Page(
     "app_pages/interviewer-guide.py", title="Interviewer guide", icon=":material/assignment:"
 )
 chatbot_page = st.Page("app_pages/chatbot.py", title="HR chatbot", icon=":material/chat:")
+hand_scoring_page = st.Page(
+    "app_pages/hand-scoring.py", title="Hand scoring", icon=":material/rate_review:"
+)
 
 # position="top" shows the pages as a navigation bar; returns the page the user is on
 page = st.navigation(
-    [home_page, generate_page, compare_page, parameters_page, styles_page, guide_page, chatbot_page],
+    [
+        home_page, generate_page, compare_page, parameters_page, styles_page, guide_page, chatbot_page,
+        hand_scoring_page,
+    ],
     position="top",
 )
 

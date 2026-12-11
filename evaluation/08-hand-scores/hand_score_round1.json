@@ -1,0 +1,97 @@
+[
+  {
+    "id": "php-hard",
+    "prompt_version": "prompt_v1",
+    "language": "PHP",
+    "difficulty": "Hard",
+    "questions": [
+      "How would you design a PHP application architecture that supports horizontal scaling while keeping session state consistent across multiple web servers?",
+      "How would you investigate and optimize a PHP endpoint with high latency and memory usage under production load, while avoiding regressions in correctness?",
+      "How would you prevent SQL injection, cross-site scripting, and cross-site request forgery in a PHP application, and how would you test that the protections are effective?",
+      "How would you handle database transactions and retries in PHP when an operation spans multiple services and may encounter partial failures?",
+      "How would you design a secure file-upload workflow in PHP that handles large files, validates content, and prevents resource exhaustion and unsafe file access?"
+    ],
+    "my_scores": {
+      "language_match": 5,
+      "difficulty_match": 5,
+      "no_duplicates": 5,
+      "interview_usefulness": 5
+    }
+  },
+  {
+    "id": "typescript-hard",
+    "prompt_version": "prompt_v2",
+    "language": "TypeScript",
+    "difficulty": "Hard",
+    "questions": [
+      "How would you design a TypeScript API boundary that validates untrusted server responses at runtime while preserving useful static types, and how would you handle validation failures across the application?",
+      "In a server-rendered TypeScript web application, how would you prevent request-specific data from leaking between users while supporting caching and hydration?",
+      "How would you model a complex form workflow with conditional fields and asynchronous validation so that invalid state transitions are difficult to represent in TypeScript?",
+      "A TypeScript web application has slow initial loads and large JavaScript bundles; how would you identify the causes and restructure the application to improve performance without sacrificing type safety?",
+      "How would you design a resilient TypeScript frontend for concurrent requests where responses may arrive out of order, retries can duplicate mutations, and users can navigate away during in-flight work?"
+    ],
+    "my_scores": {
+      "language_match": 5,
+      "difficulty_match": 5,
+      "no_duplicates": 5,
+      "interview_usefulness": 5
+    }
+  },
+  {
+    "id": "python-easy",
+    "prompt_version": "prompt_v1",
+    "language": "Python",
+    "difficulty": "Easy",
+    "questions": [
+      "How would you define a function in Python to handle a web request and return a response?",
+      "What is the purpose of a Python web framework such as Flask or Django?",
+      "How can you read a value submitted through a form in a basic Python web application?",
+      "What is the difference between a GET request and a POST request in a web application?",
+      "How would you use a Python template to display a variable in an HTML page?"
+    ],
+    "my_scores": {
+      "language_match": 5,
+      "difficulty_match": 5,
+      "no_duplicates": 5,
+      "interview_usefulness": 5
+    }
+  },
+  {
+    "id": "javascript-medium",
+    "prompt_version": "prompt_v1",
+    "language": "JavaScript",
+    "difficulty": "Medium",
+    "questions": [
+      "How would you use JavaScript's async/await to fetch data from an API and handle both network errors and non-success HTTP responses?",
+      "How do closures work in JavaScript, and how might you use one to maintain private state in a web application?",
+      "What is event delegation, and when would you use it to handle interactions in a dynamically updated DOM?",
+      "How would you prevent a form from submitting duplicate requests while an asynchronous submission is in progress?",
+      "What are the differences between localStorage, sessionStorage, and cookies, and which would you choose to store a user's preference in a web application?"
+    ],
+    "my_scores": {
+      "language_match": 5,
+      "difficulty_match": 5,
+      "no_duplicates": 5,
+      "interview_usefulness": 5
+    }
+  },
+  {
+    "id": "ruby-medium",
+    "prompt_version": "prompt_v2",
+    "language": "Ruby",
+    "difficulty": "Medium",
+    "questions": [
+      "In a Ruby on Rails controller, how would you use strong parameters to safely accept nested attributes from a form, and what problems can arise if parameters are permitted too broadly?",
+      "A Rails page displays a list of records and makes one database query per record to load an associated object; how would you identify and fix this performance issue?",
+      "How would you structure model validations and controller error handling so a form can display useful validation messages when a save fails?",
+      "How would you write a request spec for a Rails endpoint that creates a resource, including checks for both a successful request and invalid input?",
+      "A Rails application behaves differently in development and production after a code change; what steps would you take to investigate the issue and determine whether it involves configuration, caching, or environment-specific behavior?"
+    ],
+    "my_scores": {
+      "language_match": 5,
+      "difficulty_match": 5,
+      "no_duplicates": 5,
+      "interview_usefulness": 5
+    }
+  }
+]

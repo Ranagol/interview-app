@@ -27,6 +27,8 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The project root, so tests can import the evaluation/ folder like the Hand scoring page does
+pythonpath = ["."]
 addopts = ["-ra", "--strict-markers"]
 
 # Type checking. Read by both Pyright (terminal, pre-commit hook) and Pylance (VS Code),
