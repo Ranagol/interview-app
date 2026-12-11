@@ -22,7 +22,7 @@ so the security rules and the "exactly 5 different questions" check work exactly
 - Saved per case: questions, model, tokens, response time and cost.
 
 ## Design
-- Run: `uv run python evaluation/generate.py v1`
+- Run: `uv run python evaluation/run_cases.py v1`
 - The script loads `.env`, reads `evaluation/prompts/<version>.txt` and `evaluation/dataset.json`.
 - For each case it calls `send_request_to_llm(language, difficulty, prompt)` and prints one progress line.
 - Cost uses the existing `fetch_model_pricing` (once per run) and `calculate_cost`.

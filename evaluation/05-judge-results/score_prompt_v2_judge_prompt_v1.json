@@ -1,0 +1,422 @@
+[
+  {
+    "id": "php-easy",
+    "language": "PHP",
+    "difficulty": "Easy",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All 5 questions require PHP-specific knowledge (variable syntax and concatenation, echo/print, $_GET/$_POST, function syntax, include/require).",
+        "score": 5
+      },
+      "difficulty_match": {
+        "reason": "All 5 cover core syntax, basic concepts and everyday web tasks, which fits Easy. None is too hard or too trivial.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question covers a different topic: variables and strings, output constructs, form input, functions, file inclusion. No answer to one would answer another.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "All questions are clear and specific. Q1, Q3 and Q4 each combine two or three sub-parts, but they are still askable as written and not too broad.",
+        "score": 5
+      }
+    }
+  },
+  {
+    "id": "php-medium",
+    "language": "PHP",
+    "difficulty": "Medium",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All five questions are framed around PHP applications, but Q2 (separating routing, business logic and data access) and Q3 (investigating a slow page with related data) could be answered with generic web knowledge. Q2 has little PHP-specific content and Q3 only mentions PHP in passing, so these two count as generic.",
+        "score": 3
+      },
+      "difficulty_match": {
+        "reason": "All five are practical problem-solving, best-practice and debugging questions that fit Medium. Q4 touches security (session fixation), but it is a standard best-practice topic and still fits. No question is clearly too easy or too hard.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question covers a distinct topic: input validation and sanitization (Q1), architecture (Q2), performance (Q3), sessions and authentication (Q4), and a JSON endpoint (Q5). Q1 and Q5 both mention validation, but a complete answer to one would not fully answer the other.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q2 is broad and open-ended, and Q3 lacks specifics (the data source, the queries involved). Q1 and Q4 each bundle several topics into a single question. Q1 and Q4 can still be asked as written. Q2 and Q3 would likely need narrowing or follow-up prompts from the interviewer, so those two count as too vague or too broad.",
+        "score": 3
+      }
+    }
+  },
+  {
+    "id": "php-hard",
+    "language": "PHP",
+    "difficulty": "Hard",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "Each question names PHP, but answering Q1, Q4 and Q5 mostly needs general architecture and security knowledge. Q2 (PHP security functions such as PDO, htmlspecialchars, unserialize) and Q3 (PHP profiling tools such as Xdebug and Blackfire, opcache) draw on PHP specifics. Q5 touches session_regenerate_id. Q1 and Q4 are closer to generic web design with PHP only mentioned in passing. Overall they are acceptably PHP-focused, but Q1 and Q4 are weakly tied to the ecosystem.",
+        "score": 4
+      },
+      "difficulty_match": {
+        "reason": "All 5 questions cover architecture, security, performance, scalability and failure edge cases (idempotency, partial failure, session fixation, token revocation), which fit Hard.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question covers a distinct topic: architecture, security defenses, performance profiling, reliability/idempotency, and authentication/authorization. No answer to one would fully answer another.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1 is very broad and open-ended, and Q2 bundles four vulnerabilities into one question, so an interviewer may have to narrow them. Q5 is also broad, but a good candidate can handle it as written. Q3 and Q4 are clear and askable as written. Overall they are usable, with Q1 the most vague.",
+        "score": 4
+      }
+    }
+  },
+  {
+    "id": "javascript-easy",
+    "language": "JavaScript",
+    "difficulty": "Easy",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All 5 questions need JavaScript knowledge: variable declarations, equality operators, DOM selection and events, form submit handling, and null vs undefined. Q3 and Q4 involve the DOM, but answering them needs JavaScript DOM API knowledge.",
+        "score": 5
+      },
+      "difficulty_match": {
+        "reason": "All 5 cover core syntax, basic concepts and everyday web tasks, which fit Easy. None is too advanced or too trivial.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question asks something different. Q3 (click handler and DOM update) and Q4 (form submit and preventDefault) both involve event handling, but they ask about different things, so one answer would not cover the other.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "All 5 are clear and specific and can be asked as written. Each has a concrete scope and a practical context.",
+        "score": 5
+      }
+    }
+  },
+  {
+    "id": "javascript-medium",
+    "language": "JavaScript",
+    "difficulty": "Medium",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "Q1, Q2, Q4, and Q5 clearly need JavaScript knowledge (async/await, fetch, race conditions, event listeners, modules). Q3 is generic: client-side validation with server authority is a general web concept, and the question never mentions JavaScript APIs, so it can be answered without language knowledge. One question is generic.",
+        "score": 4
+      },
+      "difficulty_match": {
+        "reason": "All five fit Medium: practical problem solving, debugging, and best practices. Q1 is close to basic but includes error handling and non-OK responses, which makes it a practical task. Q5 is somewhat architectural but still reasonable at medium level for module structure. No question is clearly too easy or too hard.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question covers a different topic: data fetching and error handling, stale response race conditions, form validation, duplicate event listeners, and module structure. An answer to one would not fully answer another. Q1 and Q2 both involve fetch but ask different things.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1, Q2, Q3, and Q4 are clear and can be asked as written. Q5 is broad and vague: 'medium-sized web application' and 'structure modules' have no concrete context, so an interviewer would likely need to add specifics. Q3 is also somewhat open-ended, but it is still answerable as written. One question is too broad.",
+        "score": 4
+      }
+    }
+  },
+  {
+    "id": "javascript-hard",
+    "language": "JavaScript",
+    "difficulty": "Hard",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All five are framed for JavaScript web apps, but several are generic web or architecture questions. Q1 (SSR/hydration), Q4 (caching strategy) and Q5 (XSS/security) could be answered without JS-specific knowledge. Q2 (main thread, Web Workers) and Q3 (AbortController, race conditions) lean more clearly on JS/browser APIs. Strictly, Q4 and Q5 are fairly generic, and Q1 is somewhat framework-dependent.",
+        "score": 3
+      },
+      "difficulty_match": {
+        "reason": "All five are Hard-level: architecture, performance, security and edge cases (hydration mismatches, stale responses, cache invalidation, XSS vectors). They fit the level.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question covers a different topic: SSR/hydration, main-thread performance, request race conditions, cache design and security. Q3 and Q4 touch stale data, but they ask different things, so no answer to one fully answers the other.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1 and Q4 are very broad design questions that need scoping. Q5 is broad too, since it spans templates, URLs and storage. They can still be asked as written and would yield discussion. Q2 and Q3 are clear. At most Q1, Q4 and Q5 are borderline broad, but these are typical open-ended Hard design prompts.",
+        "score": 4
+      }
+    }
+  },
+  {
+    "id": "typescript-easy",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "Q2 is mostly about JavaScript semantics (let/const/var), which is generic to JS and not TypeScript-specific, though it is framed as TypeScript. The others clearly need TypeScript knowledge (interfaces, DOM typing, union types, Promise typing). Q1 is about web component props, which is slightly framework-ambiguous but still TypeScript interfaces. Only Q2 is weak.",
+        "score": 4
+      },
+      "difficulty_match": {
+        "reason": "All five cover core syntax and everyday tasks: interfaces, variable declarations, form handling with type narrowing, optional/union types, and typing async functions. Q3 (safely reading input values, with casts/narrowing) is a bit more involved but still within easy. All fit.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question asks something different. Q4 (modeling API data with unions/optionals) and Q5 (typing an async fetch function) are related but ask different things. Q1 and Q4 both touch interfaces/types but ask different questions.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1 is ambiguous ('props of a web component' could mean React, Web Components, etc.) and bundles two questions. Q3 is somewhat vague about what 'safely' means and which framework/DOM context. Q4 bundles two concepts but is usable. Q1 and Q3 would need some clarification.",
+        "score": 3
+      }
+    }
+  },
+  {
+    "id": "typescript-medium",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All 5 questions require TypeScript-specific knowledge: discriminated unions (Q1), ComponentProps and union types (Q2), narrowing and type guards (Q3), generics (Q4), and strict compiler options (Q5).",
+        "score": 5
+      },
+      "difficulty_match": {
+        "reason": "All 5 are practical problem-solving at medium level: discriminated unions, typing React components, validation and narrowing, generics with error handling, and strict mode pitfalls. None is basic syntax and none is deep architecture. Q5 is slightly broad but still fits medium.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Q1 and Q4 both touch API response typing and error handling, but Q1 asks about union result modeling and Q4 asks about generic pagination and network/parsing errors. Q3 and Q5 both involve optional values, but they ask about different things. An answer to one would not fully answer another, so there are no duplicates.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1, Q2, Q3 and Q4 are clear and can be asked as written. Q5 is broad and open-ended (it covers DOM events, optional values and strict options all at once), so an interviewer would likely need to narrow it with examples. Q4 combines two topics (generics and error handling) but is still askable.",
+        "score": 4
+      }
+    }
+  },
+  {
+    "id": "typescript-hard",
+    "language": "TypeScript",
+    "difficulty": "Hard",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "Q1 and Q3 clearly need TypeScript type-system knowledge (runtime validation with static types, making invalid states unrepresentable). Q2, Q4 and Q5 are largely generic web architecture questions (SSR data leaks, bundle performance, concurrent request handling). TypeScript is only mentioned in passing, and no ecosystem specifics are required to answer them. Q2, Q4 and Q5 are therefore generic.",
+        "score": 2
+      },
+      "difficulty_match": {
+        "reason": "All five are open-ended architecture, performance, security and edge-case questions (validation boundaries, cross-request state leaks, bundle optimization, race conditions and idempotency), which fit the Hard level. Q3 is slightly closer to medium but still involves tricky state modeling.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question covers a distinct topic: runtime validation, SSR data isolation, form state modeling, bundle performance, and concurrency resilience. No answer to one would fully answer another.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "All questions are clearly phrased and could be asked as written, though Q5 bundles three concerns (out-of-order responses, duplicate mutations, navigation away) and Q1 bundles two. They are broad but still workable as discussion prompts with follow-ups, so none is clearly unusable.",
+        "score": 4
+      }
+    }
+  },
+  {
+    "id": "python-easy",
+    "language": "Python",
+    "difficulty": "Easy",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All five questions are about Python and its web usage (functions, list vs dict, query parameters, templates, exceptions). Q1, Q3 and Q4 do not name a framework, but they still ask about Python code in web handlers. Q4 ('Python template') is a bit loose but still Python ecosystem.",
+        "score": 5
+      },
+      "difficulty_match": {
+        "reason": "All five cover basic concepts and everyday web tasks: functions, data structures, query params, templating, basic exception handling. They fit Easy.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question asks something different: functions/handlers, list vs dict, query parameter reading, templates, exceptions. Q1 and Q3 both touch on web handlers, but a full answer to one would not answer the other.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1, Q3 and Q4 do not name a framework (Flask, Django, etc.), so the interviewer would have to say which one is meant or accept framework-specific answers. Q4 is also vague about which template engine. Q2 and Q5 are clear. Q1 and Q3 can still be asked as written with generic answers, so Q4 is the main weak point.",
+        "score": 4
+      }
+    }
+  },
+  {
+    "id": "python-medium",
+    "language": "Python",
+    "difficulty": "Medium",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "Q3 is a generic performance investigation question that is not tied to Python or its ecosystem. Q1, Q4 and Q5 are framed for Python but are largely generic web concepts, though they can be answered with Python tools (pydantic, pytest, mock, Pillow). Q2 explicitly names Django or Flask. Strictly, Q3 is the clearest generic one, and Q5 is borderline.",
+        "score": 3
+      },
+      "difficulty_match": {
+        "reason": "All five are practical problem-solving, testing, debugging and best-practice questions, which fit Medium. Q5 touches security, which leans toward Hard, but it is still reasonable at a practical medium level.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "All five cover distinct topics: validation, code structure, performance, testing and file upload security. No answer to one fully answers another.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1, Q3, Q4 and Q5 are clear and can be asked as written, and Q2 is clear too. They are open-ended, but that is typical for interviews. Q5 is somewhat broad, but still workable. Q3 omits the framework, but that is acceptable.",
+        "score": 5
+      }
+    }
+  },
+  {
+    "id": "python-hard",
+    "language": "Python",
+    "difficulty": "Hard",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "Each question names Python, but several could be answered with generic architecture knowledge. Q1 (task queues, idempotency), Q3 (tenant isolation) and Q4 (zero-downtime schema migrations) lean generic, with only light Python ecosystem hooks such as Celery, Django/SQLAlchemy and Alembic. Q2 has Python-specific angles (sync vs async workers, gunicorn/uvicorn config, GIL). Q5 is mostly generic SSRF defence. Overall they are framed around Python web apps but not strongly Python-specific, so I give a modest deduction.",
+        "score": 4
+      },
+      "difficulty_match": {
+        "reason": "All five questions cover hard-level topics: architecture, performance diagnosis, security, scalability and edge cases (idempotent retries, tenant isolation, rolling-deploy migrations, SSRF with DNS rebinding and redirects). None is too easy.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "The five questions cover distinct topics: async task processing, latency investigation, multi-tenancy, schema migrations and SSRF. No answer to one would fully answer another.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "All five are clear, well-scoped and can be asked as written. Each lists specific aspects to cover, which guides the candidate. Q3 and Q1 are broad but still workable in an interview as discussion prompts.",
+        "score": 5
+      }
+    }
+  },
+  {
+    "id": "ruby-easy",
+    "language": "Ruby",
+    "difficulty": "Easy",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All 5 questions require Ruby or Rails knowledge (routes, params, views, Active Record, symbols vs strings). Rails is part of the Ruby ecosystem, so none are generic.",
+        "score": 5
+      },
+      "difficulty_match": {
+        "reason": "All 5 cover core concepts and everyday web tasks (routing, params, views, creating records, symbols vs strings), which fit Easy. Q1's 'what happens when a browser requests' is slightly broad but still basic.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question asks about a different topic: routing, params, views, Active Record creation, and symbols vs strings. An answer to one would not fully answer another.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1 is somewhat broad because it combines defining a route with the full request lifecycle. Q5 combines two ideas, though it is still askable. The rest are clear, and an interviewer can use all of them as written.",
+        "score": 4
+      }
+    }
+  },
+  {
+    "id": "ruby-medium",
+    "language": "Ruby",
+    "difficulty": "Medium",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All five questions require Rails/Ruby ecosystem knowledge: strong parameters, N+1 queries, model validations, request specs, and environment config. Q5 is somewhat generic in phrasing but is explicitly Rails-specific (development vs production environments, caching).",
+        "score": 5
+      },
+      "difficulty_match": {
+        "reason": "All five are practical problem solving, debugging, best practices with common frameworks and tools, which fits Medium. Q1 (strong parameters), Q2 (N+1), Q3 (validations), Q4 (request specs), Q5 (debugging environment differences) all fit. None are clearly too easy or too hard.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "Each question covers a distinct topic: strong parameters, N+1 queries, validation error display, request specs, and environment debugging. No answer to one would fully answer another.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1 through Q4 are clear and can be asked as written. Q3 is somewhat broad but still workable. Q5 is broad and open-ended, but it is a legitimate discussion question, so it is usable. No question needs extra explanation.",
+        "score": 5
+      }
+    }
+  },
+  {
+    "id": "ruby-hard",
+    "language": "Ruby",
+    "difficulty": "Hard",
+    "prompt_version": "prompt_v2",
+    "judge_prompt_version": "judge_prompt_v1",
+    "judge_model": "anthropic/claude-sonnet-5.5",
+    "judged": true,
+    "error": null,
+    "scores": {
+      "language_match": {
+        "reason": "All 5 questions are clearly about Ruby and Rails. Q3 is about a Ruby process, which needs Ruby-specific knowledge such as GC, ObjectSpace and memory profiling gems.",
+        "score": 5
+      },
+      "difficulty_match": {
+        "reason": "All 5 questions cover architecture, scalability, concurrency, security and edge cases, which fit the Hard level.",
+        "score": 5
+      },
+      "no_duplicates": {
+        "reason": "All 5 questions ask different things: scaling, race conditions, memory leaks, multi-tenant security and API design. Q1 and Q2 both touch on database concerns, but they ask different questions.",
+        "score": 5
+      },
+      "interview_usefulness": {
+        "reason": "Q1, Q4 and Q5 are broad. Q5 packs four topics into one question (versioning, backward compatibility, rate limiting and partial failures), and Q4 combines several isolation concerns. Still, they are standard open-ended senior interview questions that can be asked as written and discussed. Q3 is clear and Q2 is well scoped.",
+        "score": 4
+      }
+    }
+  }
+]
