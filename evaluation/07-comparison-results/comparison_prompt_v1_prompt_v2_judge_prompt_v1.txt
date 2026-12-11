@@ -1,0 +1,42 @@
+Comparison: prompt_v1 → prompt_v2, both scored by judge_prompt_v1
+
+Case by case
+                    Language          Difficulty        Duplicates        Usefulness
+php-easy            5 → 5             5 → 5             5 → 5             5 → 5
+php-medium          5 → 3 ▼           5 → 5             5 → 5             4 → 3 ▼
+php-hard            3 → 4 ▲           5 → 5             5 → 5             3 → 4 ▲
+javascript-easy     5 → 5             5 → 5             5 → 5             5 → 5
+javascript-medium   5 → 4 ▼           5 → 5             5 → 5             5 → 4 ▼
+javascript-hard     4 → 3 ▼           5 → 5             5 → 5             3 → 4 ▲
+typescript-easy     4 → 4             5 → 5             5 → 5             4 → 3 ▼
+typescript-medium   5 → 5             5 → 5             5 → 5             5 → 4 ▼
+typescript-hard     4 → 2 ▼           5 → 5             5 → 5             4 → 4
+python-easy         4 → 5 ▲           5 → 5             5 → 5             2 → 4 ▲
+python-medium       5 → 3 ▼           5 → 5             5 → 5             5 → 5
+python-hard         2 → 4 ▲           5 → 5             5 → 5             3 → 5 ▲
+ruby-easy           5 → 5             5 → 5             5 → 5             4 → 4
+ruby-medium         5 → 5             5 → 5             5 → 5             5 → 5
+ruby-hard           5 → 5             5 → 5             5 → 5             5 → 4 ▼
+
+Average per criterion
+                    Language          Difficulty        Duplicates        Usefulness
+All cases           4.40 → 4.13 ▼     5.00 → 5.00       5.00 → 5.00       4.13 → 4.20 ▲
+
+Average per language
+                    Language          Difficulty        Duplicates        Usefulness
+PHP                 4.33 → 4.00 ▼     5.00 → 5.00       5.00 → 5.00       4.00 → 4.00
+JavaScript          4.67 → 4.00 ▼     5.00 → 5.00       5.00 → 5.00       4.33 → 4.33
+TypeScript          4.33 → 3.67 ▼     5.00 → 5.00       5.00 → 5.00       4.33 → 3.67 ▼
+Python              3.67 → 4.00 ▲     5.00 → 5.00       5.00 → 5.00       3.33 → 4.67 ▲
+Ruby                5.00 → 5.00       5.00 → 5.00       5.00 → 5.00       4.67 → 4.33 ▼
+
+Average per difficulty
+                    Language          Difficulty        Duplicates        Usefulness
+Easy                4.60 → 4.80 ▲     5.00 → 5.00       5.00 → 5.00       4.00 → 4.20 ▲
+Medium              5.00 → 4.00 ▼     5.00 → 5.00       5.00 → 5.00       4.80 → 4.20 ▼
+Hard                3.60 → 3.60       5.00 → 5.00       5.00 → 5.00       3.60 → 4.20 ▲
+
+Requests succeeded: 15/15 → 15/15
+
+Verdict: NOT BETTER
+- Language average dropped: 4.40 → 4.13
