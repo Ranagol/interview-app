@@ -10,8 +10,10 @@ A question counts if answering it needs knowledge of the language or its ecosyst
 (frameworks, standard library, tools). Generic web questions don't count.
 
 - **5**: All 5 questions are clearly about the requested language.
-- **3**: 1–2 questions are generic or about another language.
-- **1**: 3 or more questions are not about the requested language.
+- **4**: 1 question is generic or about another language.
+- **3**: 2 questions are generic or about another language.
+- **2**: 3 questions are generic or about another language.
+- **1**: 4 or more questions are not about the requested language.
 
 ## 2. Difficulty match
 
@@ -23,8 +25,10 @@ Difficulty levels:
 - Hard: architecture, performance, security, scalability, and tricky edge cases.
 
 - **5**: All 5 fit the level as defined above.
-- **3**: Most fit, but 1–2 are clearly too easy or too hard.
-- **1**: 3 or more questions don't fit the level.
+- **4**: 1 question is clearly too easy or too hard.
+- **3**: 2 questions are clearly too easy or too hard.
+- **2**: 3 questions are clearly too easy or too hard.
+- **1**: 4 or more questions don't fit the level.
 
 ## 3. No duplicates
 
@@ -34,17 +38,21 @@ Two questions are duplicates if an answer to one would also fully answer the oth
 Questions on the same topic are fine as long as they ask different things.
 
 - **5**: All 5 are different questions.
-- **3**: One pair of duplicates.
-- **1**: Two or more pairs of duplicates.
+- **4**: One pair of duplicates.
+- **3**: Two pairs of duplicates.
+- **2**: Three pairs of duplicates.
+- **1**: Four or more pairs of duplicates.
 
 ## 4. Interview usefulness
 
 *Could a real interviewer use these questions as written?*
 
 - **5**: Every question is clear and can be asked as written, without extra explanation.
-- **3**: 1–2 questions are too vague or too broad, so the interviewer would need to add
-  explanation or examples before asking them.
-- **1**: 3 or more questions are confusing, off-topic or unusable in a real interview.
+- **4**: 1 question is too vague, too broad, confusing or unusable, so the interviewer
+  would need to add explanation or examples before asking it, or could not ask it at all.
+- **3**: 2 questions are too vague, too broad, confusing or unusable.
+- **2**: 3 questions are too vague, too broad, confusing or unusable.
+- **1**: 4 or more questions are too vague, too broad, confusing or unusable.
 
 ## Code check (no LLM judge needed)
 
