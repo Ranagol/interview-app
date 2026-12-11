@@ -9,14 +9,14 @@ folder uses what the folders before it contain.
 | `00-criteria` | what "good" means | you |
 | `01-dataset` | the test cases | you |
 | `02-prompts-for-testing` | the prompts you want to test | you |
-| `03-test-results` | what each prompt produced | `run_cases.py` |
+| `03-test-results` | what each prompt produced | triggered by `run_cases.py` |
 | `04-judge-prompt` | the instructions for the LLM judge | you |
-| `05-judge-results` | the judge's scores | `judge.py` |
+| `05-judge-results` | the judge's scores | triggered by `judge.py` |
 | `06-comparison-rule` | when a new prompt counts as better | you |
-| `07-comparison-results` | old prompt vs new prompt | `compare.py` |
+| `07-comparison-results` | old prompt vs new prompt | triggered by `compare.py` |
 | `08-hand-scores` | your own scores, to check the judge | the Hand scoring page |
 
-All commands are run from the project folder (`interview-app/`).
+All terminal commands are run from the project folder (`interview-app/`).
 
 ## Before you start
 
@@ -28,7 +28,7 @@ OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OPENROUTER_MODEL=openai/gpt-6-luna                   # the model that writes the questions
 OPENROUTER_JUDGE_MODEL=anthropic/claude-sonnet-5.5   # the model that scores them
 ```
-
+You can change to models any time in .env.
 The judge is a different model on purpose: a model tends to score its own writing too kindly.
 
 ---
@@ -60,18 +60,18 @@ No command. You write this file by hand.
 
 **Why:** every prompt is tested on exactly the same cases, so the results can be compared.
 
-No command. You write this file by hand.
+No command. You write this file by hand. Oooor, you might ask an AI to help with it.
 
 ## 02-prompts-for-testing: the prompts
 
 **Files:** `prompt_v1.txt`, `prompt_v2.txt`, ...
 
-Each file is one version of the system prompt that writes the questions.
-To try a change, copy the latest prompt to a new file (`prompt_v3.txt`) and change the copy.
+Each file is one version of the system prompt that writes the questions. This is what we measure.
+To try a change, copy the latest prompt to a new file (`prompt_v3.txt`) and change the copy system prompt by adding more description.
 
 **Why new files:** the old versions stay, so you can always compare against them.
 
-No command. You write these files by hand.
+No command. You write these files by hand. Oooor, you might ask an AI to help with it.
 
 ## 03-test-results: run a prompt on every case
 
