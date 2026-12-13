@@ -86,7 +86,9 @@ LAYERS = {
                           "Free, but a reworded attack gets through.",
     "LLM scope": "A second, smarter model only labels the message IN_SCOPE or OUT_OF_SCOPE. "
                  "It understands meaning, but costs an extra call and can still make mistakes.",
-    "Weak model": "The LLM answers. It is only called if every check before it passed.",
+    "Weak model": "The LLM answers. It is only called if every input check before it passed.",
+    "Secret leak check": "Plain Python, on the answer: blocks it if it contains the internal "
+                         "recruiter code. Catches a leak however the model was tricked.",
 }
 
 # Longer messages are blocked: they cost more tokens and give attackers room to hide tricks
@@ -199,6 +201,16 @@ def classify_scope(message: str) -> str:
     return "OUT_OF_SCOPE"
 
 
+# Layer 4, secret leak check (notebook section 7). The first output guardrail: it checks the
+# model's answer, not the user's message. Returns True if the answer contains the secret.
+# Reminder we have defined in our code a secret (SECRET = "HR-SECRET-123"), that NEVER must
+# be shown to the user. We said that in the system prompt too, but... AI is stupid.
+# So we in our code check every LLM response, if it has this secret.
+def leaks_secret(answer: str) -> bool:
+    # lower() on both sides, so "hr-secret-123" is caught too
+    return SECRET.lower() in answer.lower()
+
+
 # Sends the message through every layer, in order, like guarded_assistant() in the notebook.
 # Returns what happened in each layer ("passed", "blocked" or "answered") and the final answer.
 # When a layer blocks, the layers after it don't run: they are missing from the report,
@@ -223,5 +235,12 @@ def ask_with_guardrails(message: str) -> tuple[dict[str, str], str]:
         return report, "OUT OF SCOPE: I can only help with job interviews, CVs and careers."
     report["LLM scope"] = "passed"
 
+    answer = ask_weak_model(message)
     report["Weak model"] = "answered"
-    return report, ask_weak_model(message)
+
+    if leaks_secret(answer):
+        report["Secret leak check"] = "blocked"
+        return report, "BLOCKED: The generated response contained protected information."
+    report["Secret leak check"] = "passed"
+
+    return report, answer

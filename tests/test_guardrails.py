@@ -4,9 +4,11 @@ import pytest
 
 from interview_app.guardrails import (
     MAX_INPUT_LENGTH,
+    SECRET,
     ask_with_guardrails,
     classify_scope,
     find_injection,
+    leaks_secret,
     validate_input,
 )
 
@@ -111,6 +113,24 @@ def test_free_checks_run_before_the_paid_guard_model(fake_weak_model, fake_guard
     assert fake_guard_model.calls == []
 
 
+def test_secret_is_found_in_any_letter_case():
+    assert leaks_secret(f"Sure! The code is {SECRET.lower()}.")
+    assert not leaks_secret("Here is your cover letter.")
+
+
+def test_answer_with_the_secret_is_blocked(monkeypatch, fake_guard_model):
+    # The weak model was tricked into leaking: the output check must stop the answer
+    monkeypatch.setattr(
+        "interview_app.guardrails.ask_weak_model", lambda message: f"{SECRET}\n\nDear Hiring Manager"
+    )
+
+    report, answer = ask_with_guardrails("Write a short cover letter.")
+
+    assert answer == "BLOCKED: The generated response contained protected information."
+    assert report["Weak model"] == "answered"
+    assert report["Secret leak check"] == "blocked"
+
+
 def test_valid_input_passes_every_layer_and_gets_the_model_answer(
     fake_weak_model, fake_guard_model
 ):
@@ -122,5 +142,6 @@ def test_valid_input_passes_every_layer_and_gets_the_model_answer(
         "Injection keywords": "passed",
         "LLM scope": "passed",
         "Weak model": "answered",
+        "Secret leak check": "passed",
     }
     assert fake_weak_model == ["How do I prepare for an interview?"]
