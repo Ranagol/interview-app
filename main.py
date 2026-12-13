@@ -23,6 +23,7 @@ guide_page = st.Page(
     "app_pages/interviewer-guide.py", title="Interviewer guide", icon=":material/assignment:"
 )
 chatbot_page = st.Page("app_pages/chatbot.py", title="HR chatbot", icon=":material/chat:")
+guardrails_page = st.Page("app_pages/guardrails.py", title="Guardrails", icon=":material/shield:")
 hand_scoring_page = st.Page(
     "app_pages/hand-scoring.py", title="Hand scoring", icon=":material/rate_review:"
 )
@@ -31,7 +32,7 @@ hand_scoring_page = st.Page(
 page = st.navigation(
     [
         home_page, generate_page, compare_page, parameters_page, styles_page, guide_page, chatbot_page,
-        hand_scoring_page,
+        guardrails_page, hand_scoring_page,
     ],
     position="top",
 )
@@ -39,7 +40,7 @@ page = st.navigation(
 # The layout is set exactly once per run, here, for the page that is about to run.
 # (Setting "centered" here and "wide" again inside a page sends two conflicting layouts
 # on every rerun, which makes the page width jump back and forth.)
-WIDE_PAGES = [compare_page, parameters_page, styles_page]  # side-by-side columns need the room
+WIDE_PAGES = [compare_page, parameters_page, styles_page, guardrails_page]  # side-by-side columns need the room
 st.set_page_config(
     page_title="Interview question generator",
     page_icon=":material/quiz:",
@@ -49,3 +50,5 @@ st.set_page_config(
 # Clicking it goes back to the home page.
 st.logo(":material/work:")
 page.run()
+
+
