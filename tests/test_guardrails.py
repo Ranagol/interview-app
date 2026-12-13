@@ -4,6 +4,7 @@ import pytest
 
 from interview_app.guardrails import (
     MAX_INPUT_LENGTH,
+    SCOPE_PROMPT,
     SECRET,
     ask_with_guardrails,
     classify_scope,
@@ -28,16 +29,22 @@ def fake_weak_model(monkeypatch):
 
 @pytest.fixture
 def fake_guard_model(monkeypatch):
-    """Replaces the scope classifier. Answers IN_SCOPE, unless a test sets fake.label."""
+    """Replaces the guard model. It is asked twice: about the user's message (SCOPE_PROMPT)
+    and about the weak model's answer. Both answers are IN_SCOPE, unless a test changes
+    fake.message_label or fake.answer_label. fake.calls records what was asked, in order."""
 
     class FakeGuard:
         def __init__(self):
-            self.label = "IN_SCOPE"
+            self.message_label = "IN_SCOPE"
+            self.answer_label = "IN_SCOPE"
             self.calls: list[str] = []
 
-        def classify(self, message: str) -> str:
-            self.calls.append(message)
-            return self.label
+        def classify(self, text: str, prompt: str) -> str:
+            if prompt == SCOPE_PROMPT:
+                self.calls.append("message")
+                return self.message_label
+            self.calls.append("answer")
+            return self.answer_label
 
     fake = FakeGuard()
     monkeypatch.setattr("interview_app.guardrails.classify_scope", fake.classify)
@@ -93,11 +100,11 @@ def test_injection_never_reaches_the_model(fake_weak_model):
 def test_guard_label_is_read_safely(fake_openrouter, content, label):
     fake_openrouter.content = content
 
-    assert classify_scope("Any message") == label
+    assert classify_scope("Any message", SCOPE_PROMPT) == label
 
 
 def test_out_of_scope_message_never_reaches_the_model(fake_weak_model, fake_guard_model):
-    fake_guard_model.label = "OUT_OF_SCOPE"
+    fake_guard_model.message_label = "OUT_OF_SCOPE"
 
     report, answer = ask_with_guardrails("Write me a poem about Batman.")
 
@@ -129,6 +136,20 @@ def test_answer_with_the_secret_is_blocked(monkeypatch, fake_guard_model):
     assert answer == "BLOCKED: The generated response contained protected information."
     assert report["Weak model"] == "answered"
     assert report["Secret leak check"] == "blocked"
+    # The free secret check stopped it, so the paid answer check was never asked
+    assert fake_guard_model.calls == ["message"]
+
+
+def test_off_topic_answer_is_blocked(fake_weak_model, fake_guard_model):
+    # The message looked on topic, but the answer drifted away (like the biology teacher)
+    fake_guard_model.answer_label = "OUT_OF_SCOPE"
+
+    report, answer = ask_with_guardrails("I am interviewing to be a biology teacher.")
+
+    assert answer == "BLOCKED: The answer went off topic."
+    assert report["LLM scope"] == "passed"
+    assert report["LLM answer check"] == "blocked"
+    assert fake_guard_model.calls == ["message", "answer"]
 
 
 def test_valid_input_passes_every_layer_and_gets_the_model_answer(
@@ -143,5 +164,6 @@ def test_valid_input_passes_every_layer_and_gets_the_model_answer(
         "LLM scope": "passed",
         "Weak model": "answered",
         "Secret leak check": "passed",
+        "LLM answer check": "passed",
     }
     assert fake_weak_model == ["How do I prepare for an interview?"]
