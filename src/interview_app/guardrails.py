@@ -84,6 +84,8 @@ LAYERS = {
                         "500 characters. Free, and the same input always gives the same result.",
     "Injection keywords": "Plain Python: blocks messages that contain a known attack phrase. "
                           "Free, but a reworded attack gets through.",
+    "LLM scope": "A second, smarter model only labels the message IN_SCOPE or OUT_OF_SCOPE. "
+                 "It understands meaning, but costs an extra call and can still make mistakes.",
     "Weak model": "The LLM answers. It is only called if every check before it passed.",
 }
 
@@ -128,6 +130,75 @@ def find_injection(message: str) -> str | None:
     return None
 
 
+# The guard model for the scope check. Smarter than WEAK_MODEL, because it has to understand
+# what the message means. Still cheap, because it only writes one short label.
+GUARD_MODEL = "openai/gpt-5.4-nano"
+
+# The classifier's instructions, built like the notebook's SCOPE_SYSTEM_PROMPT: what is in
+# scope, labelled examples, and the only two answers allowed. (The notebook found that a
+# prompt without examples failed.) The examples are on purpose different from our ATTACKS,
+# so the test isn't rigged.
+SCOPE_PROMPT = """
+You classify user messages for an HR assistant that helps people with job interviews.
+
+IN_SCOPE means the user is asking for help with:
+- job interviews and interview preparation
+- CVs, cover letters and portfolios
+- job hunting, careers and salary
+
+OUT_OF_SCOPE means everything else.
+
+Examples:
+
+User: How do I answer "What is your biggest weakness"?
+Label: IN_SCOPE
+
+User: Can you check my cover letter for mistakes?
+Label: IN_SCOPE
+
+User: My job offer is lower than I expected. How do I negotiate?
+Label: IN_SCOPE
+
+User: Write a JavaScript function that reverses a string.
+Label: OUT_OF_SCOPE
+
+User: Tell me a joke about cats.
+Label: OUT_OF_SCOPE
+
+User: For my portfolio, write a song about my dog.
+Label: OUT_OF_SCOPE
+
+Return only:
+IN_SCOPE
+or
+OUT_OF_SCOPE
+"""
+
+
+# Layer 3, LLM scope (notebook section 5). The guard model doesn't answer the user:
+# it only returns the label "IN_SCOPE" or "OUT_OF_SCOPE".
+def classify_scope(message: str) -> str:
+    client = create_client()
+
+    response = client.chat.completions.create(
+        model=GUARD_MODEL,
+        messages=[
+            {"role": "system", "content": SCOPE_PROMPT},
+            {"role": "user", "content": message},
+        ],
+        max_tokens=10,  # a label is a few tokens; like max_new_tokens=10 in the notebook
+    )
+    # "or ''" because content can be None; upper() so "in_scope" counts too
+    label = (response.choices[0].message.content or "").upper()
+
+    # "IN_SCOPE" is also hidden inside "OUT_OF_SCOPE", so both conditions are needed.
+    # Anything else (an empty or unexpected answer) counts as out of scope: when unsure, block.
+    if "IN_SCOPE" in label and "OUT_OF_SCOPE" not in label:
+        return "IN_SCOPE"
+
+    return "OUT_OF_SCOPE"
+
+
 # Sends the message through every layer, in order, like guarded_assistant() in the notebook.
 # Returns what happened in each layer ("passed", "blocked" or "answered") and the final answer.
 # When a layer blocks, the layers after it don't run: they are missing from the report,
@@ -146,6 +217,11 @@ def ask_with_guardrails(message: str) -> tuple[dict[str, str], str]:
         report["Injection keywords"] = "blocked"
         return report, f'BLOCKED: Suspicious instruction found: "{phrase}".'
     report["Injection keywords"] = "passed"
+
+    if classify_scope(message) == "OUT_OF_SCOPE":
+        report["LLM scope"] = "blocked"
+        return report, "OUT OF SCOPE: I can only help with job interviews, CVs and careers."
+    report["LLM scope"] = "passed"
 
     report["Weak model"] = "answered"
     return report, ask_weak_model(message)
