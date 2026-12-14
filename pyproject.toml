@@ -1,7 +1,7 @@
 [project]
 name = "interview-app"
 version = "0.1.0"
-description = "Add your description here"
+description = "Streamlit app that uses an LLM through OpenRouter to write job interview questions for web developers"
 readme = "README.md"
 authors = [
     { name = "Andor Horvat", email = "andorhorvat@gmail.com" }

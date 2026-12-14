@@ -1,5 +1,5 @@
 """Page: send prompt injection attacks to a weak model and see how it reacts.
-Guardrails are added step by step, following the Guardrails.ipynb notebook."""
+Guardrails are added step by step."""
 
 import streamlit as st
 from openai import OpenAIError

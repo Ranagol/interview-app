@@ -43,8 +43,8 @@ prompt evaluation.
 
 ### Guardrails
 
-The Guardrails page follows `Guardrails.ipynb`. Every message goes through these layers in
-order, and the first layer that blocks stops the rest:
+On the Guardrails page, every message goes through these layers in order, and the first
+layer that blocks stops the rest:
 
 1. **Input validation**: not empty, at most 500 characters (plain Python)
 2. **Injection keywords**: blocks known attack phrases (plain Python)
@@ -53,28 +53,38 @@ order, and the first layer that blocks stops the rest:
 5. **Secret leak check**: blocks an answer that contains the fake secret (plain Python)
 6. **LLM answer check**: the second model checks that the answer stayed on topic
 
-## Setup
+## Getting started
 
-You need [uv](https://docs.astral.sh/uv/) and an OpenRouter API key.
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), the Python package manager this project uses.
+2. Get the code and go into the project folder:
 
-```bash
-uv sync
-```
+   ```bash
+   git clone <repository-url>
+   cd interview-app
+   ```
 
-Create a `.env` file in the project folder (it is gitignored):
+3. Install Python 3.12 and the dependencies into `.venv/` (uv downloads Python if you don't have it):
 
-```
-OPENROUTER_API_KEY=...
-OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-OPENROUTER_MODEL=openai/gpt-6-luna                   # the default model for the app
-OPENROUTER_JUDGE_MODEL=anthropic/claude-sonnet-5.5   # only needed for the evaluation judge
-```
+   ```bash
+   uv sync
+   ```
 
-## Run the app
+4. Create your `.env` file from the example:
 
-```bash
-uv run streamlit run main.py
-```
+   ```bash
+   cp .env.example .env
+   ```
+
+5. Open `.env` and replace `my-secret-key` with your own OpenRouter API key
+   (create one at [openrouter.ai/keys](https://openrouter.ai/keys)). You can also change the models.
+   `.env` is gitignored, so your key is never committed.
+6. Start the app:
+
+   ```bash
+   uv run streamlit run main.py
+   ```
+
+   It opens in your browser at `http://localhost:8501`.
 
 ## Prompt evaluation
 
@@ -110,7 +120,6 @@ src/interview_app/         the logic, no Streamlit code
   constants.py               languages, difficulties, models, token limits
 evaluation/                prompt evaluation (see evaluation/README.md)
 tests/                     pytest tests
-Guardrails.ipynb           the guardrails workshop notebook the Guardrails page follows
 .streamlit/config.toml     the app's theme (Nord, dark)
 ```
 
