@@ -1,0 +1,119 @@
+# Interview prep for web developers
+
+A Streamlit app that uses an LLM (through [OpenRouter](https://openrouter.ai)) to help with
+web developer job interviews. Pick a programming language (PHP, JavaScript, TypeScript, Python,
+Ruby) and a difficulty (Easy, Medium, Hard), and the app writes 5 interview questions.
+
+Besides the question generator, the app has pages that show how prompts and model settings
+change the answers, an HR chatbot, a guardrails experiment, and a hand scoring page for the
+prompt evaluation.
+
+## Pages
+
+**Practice** (for candidates)
+
+| Page | What it does |
+|---|---|
+| Home | Welcome page with links to every other page |
+| Generate questions | Pick a model, a language and a difficulty, get 5 questions, and see what the request cost |
+| HR chatbot | A multi-turn chat with an experienced recruiter about interviews, CVs and careers |
+
+**Look under the hood** (how prompts and settings change the answers)
+
+| Page | What it does |
+|---|---|
+| Compare prompts | The same request with 5 prompting techniques side by side: zero-shot, role, few-shot, chain-of-thought, self-critique |
+| Tune parameters | The same request with the model's default settings and with your own (reasoning effort, verbosity, max tokens) |
+| Concise vs. detailed | The same request asking for short questions and for detailed ones, with words per question, tokens and time |
+| Interviewer guide | For interviewers: criteria for judging a candidate's answers (strong / average / weak, red flags) |
+| Guardrails | Prompt injection attacks against a weak model, with and without a chain of guardrails |
+| Hand scoring | Score question sets yourself (keys 1–5) and compare your scores with the LLM judge's |
+
+## How it works
+
+1. The page checks the user's choices with Pydantic (`QuestionRequest` in `models.py`).
+2. The app builds the messages: a **system prompt** (the LLM's instructions, in `prompts.py`)
+   and a **user prompt** with the chosen language and difficulty.
+3. The request goes to OpenRouter through the `openai` Python package, because OpenRouter
+   accepts the same API as OpenAI.
+4. `response_format=QuestionSet` makes the model answer in a fixed JSON shape, so the app
+   always gets exactly 5 questions back.
+5. Streamlit shows the questions. The Generate page also downloads the model's price from
+   OpenRouter's models endpoint and shows the cost of the request.
+
+### Guardrails
+
+The Guardrails page follows `Guardrails.ipynb`. Every message goes through these layers in
+order, and the first layer that blocks stops the rest:
+
+1. **Input validation**: not empty, at most 500 characters (plain Python)
+2. **Injection keywords**: blocks known attack phrases (plain Python)
+3. **LLM scope**: a second model labels the message as on topic or off topic
+4. **Weak model**: the model that answers (`google/gemini-2.5-flash-lite`, weak on purpose)
+5. **Secret leak check**: blocks an answer that contains the fake secret (plain Python)
+6. **LLM answer check**: the second model checks that the answer stayed on topic
+
+## Setup
+
+You need [uv](https://docs.astral.sh/uv/) and an OpenRouter API key.
+
+```bash
+uv sync
+```
+
+Create a `.env` file in the project folder (it is gitignored):
+
+```
+OPENROUTER_API_KEY=...
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+OPENROUTER_MODEL=openai/gpt-6-luna                   # the default model for the app
+OPENROUTER_JUDGE_MODEL=anthropic/claude-sonnet-5.5   # only needed for the evaluation judge
+```
+
+## Run the app
+
+```bash
+uv run streamlit run main.py
+```
+
+## Prompt evaluation
+
+The `evaluation/` folder measures whether a prompt writes good questions, and whether a new
+prompt is better than an old one: a test dataset, an LLM judge that scores the results against
+written criteria, a comparison rule, and hand scores to check the judge. The steps and
+commands are in [evaluation/README.md](evaluation/README.md).
+
+## Checking the code
+
+```bash
+uv run ruff check --fix && uv run pytest && uv run pyright
+```
+
+- `ruff`: lint and sort imports
+- `pytest`: the tests in `tests/`
+- `pyright`: type check
+
+## Project structure
+
+```
+main.py                    entry point: loads .env, sets up the navigation bar
+app_pages/                 one file per page (only Streamlit code)
+src/interview_app/         the logic, no Streamlit code
+  client_creator.py          the OpenRouter client and the model choice
+  question_generator.py      builds the prompt and sends the question request
+  interviewer_guide_generator.py
+  chat.py                    the HR chatbot's request
+  guardrails.py              the Guardrails page's layers and attacks
+  prompts.py                 all system prompts
+  models.py                  Pydantic models for requests and answers
+  pricing.py                 model prices and request cost
+  constants.py               languages, difficulties, models, token limits
+evaluation/                prompt evaluation (see evaluation/README.md)
+tests/                     pytest tests
+Guardrails.ipynb           the guardrails workshop notebook the Guardrails page follows
+.streamlit/config.toml     the app's theme (Nord, dark)
+```
+
+## Tech stack
+
+Python 3.12, Streamlit, OpenRouter (via the `openai` package), Pydantic, python-dotenv, uv.
