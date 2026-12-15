@@ -159,11 +159,16 @@ def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
     assert "Written by anthropic/claude-sonnet-5.5" in captions(app)
 
 
-def test_home_page_main_button_opens_the_generate_page():
+def test_home_page_shows_the_task_map_with_working_links():
     app = AppTest.from_file(MAIN).run()  # starts on the home page
-    app.button(key="start_practicing").click().run()
 
-    assert app.title[0].value.endswith("Interview question generator")
+    # A page link to a file that isn't a page raises an error, so no exception means every link works
+    assert not app.exception
+    assert [subheader.value for subheader in app.subheader] == [
+        "Required tasks",
+        "Optional tasks",
+        "Grading criteria: what to show while explaining",
+    ]
 
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):

@@ -31,7 +31,7 @@ def show_questions(result: LLMResponse) -> None:
 
 st.title(":material/short_text: Concise vs. detailed")
 st.caption(
-    "Send the same request twice: once asking for short questions, once for detailed ones. "
+    "Send the same request twice: once asking for short, concise questions, once for detailed ones. "
     "Only one instruction in the prompt is different."
 )
 
