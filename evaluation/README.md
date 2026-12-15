@@ -28,7 +28,7 @@ OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OPENROUTER_MODEL=openai/gpt-6-luna                   # the model that writes the questions
 OPENROUTER_JUDGE_MODEL=anthropic/claude-sonnet-5.5   # the model that scores them
 ```
-You can change to models any time in .env.
+You can change the models any time in .env.
 The judge is a different model on purpose: a model tends to score its own writing too kindly.
 
 ---

@@ -96,7 +96,7 @@ def call_llm(
 
 
 # A helper function to build the interview question prompt for OpenRouter.There is no chat here,
-# this is just a signle request - single response thing.
+# this is just a single request - single response thing.
 def create_prompt(request: QuestionRequest, system_prompt: str) -> list[ChatCompletionMessageParam]:
 
     # Every request gets the same security rules, added after the chosen technique prompt.

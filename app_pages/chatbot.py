@@ -43,7 +43,7 @@ for message in chat:
     with st.chat_message(message["role"], avatar=AVATARS[message["role"]]):
         st.markdown(message["content"])
 
-# We display the input box the the users new question.
+# We display the input box for the user's new question.
 # If an example pill was clicked instead, its question is used (pop also removes it, so it's sent once).
 question = st.chat_input("Ask about job interviews...") or st.session_state.pop("pending_question", None)
 
@@ -87,7 +87,7 @@ if question:
 
         # Runs if the try was successful, and the model returned a response
         else:
-            # Ads the new LLM answer to the chat history in session state
+            # Adds the new LLM answer to the chat history in session state
             chat.append({"role": "assistant", "content": response})
             # Displays the new LLM answer on the screen
             st.markdown(response)
