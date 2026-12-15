@@ -42,3 +42,25 @@ with st.container(horizontal=True):
         st.markdown("**:material/tune: Tune parameters**")
         st.write("See how LLM settings like reasoning effort change the questions.")
         st.page_link("app_pages/change-parameters.py", label="Tune parameters", icon=":material/arrow_forward:")
+
+with st.container(horizontal=True):
+    with st.container(border=True):
+        st.markdown("**:material/short_text: Concise vs. detailed**")
+        st.write("See how asking for short or detailed questions changes the answers.")
+        st.page_link("app_pages/concise-vs-detailed.py", label="Compare styles", icon=":material/arrow_forward:")
+
+    with st.container(border=True):
+        st.markdown("**:material/assignment: Interviewer guide**")
+        st.write("For interviewers: criteria for judging a candidate's answers.")
+        st.page_link("app_pages/interviewer-guide.py", label="Generate a guide", icon=":material/arrow_forward:")
+
+with st.container(horizontal=True):
+    with st.container(border=True):
+        st.markdown("**:material/shield: Guardrails**")
+        st.write("Try prompt injection attacks and see how the guardrails stop them.")
+        st.page_link("app_pages/guardrails.py", label="Try an attack", icon=":material/arrow_forward:")
+
+    with st.container(border=True):
+        st.markdown("**:material/rate_review: Hand scoring**")
+        st.write("Score question sets yourself and compare with the LLM judge.")
+        st.page_link("app_pages/hand-scoring.py", label="Score questions", icon=":material/arrow_forward:")
