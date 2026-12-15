@@ -5,7 +5,7 @@ Python, Streamlit, OpenRouter
 
 ## App description
 This app can generate job interview questions for web developers. The user states his desired 
-programming language(s) (example: PHP, JS, Python) and the difficulty level (easy/medium/hard). The app then needs to call OpenRouter, write a system prompt as 
+programming language (example: PHP, JS, Python) and the difficulty level (easy/medium/hard). The app then needs to call OpenRouter, write a system prompt as 
 the instructions for an LLM, and write his own prompt. The output should be 5 interview questions.
 And this should be displayed for the user with Streamlit.
 

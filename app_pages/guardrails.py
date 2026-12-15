@@ -53,8 +53,8 @@ if run:
         }
     except RuntimeError as error:
         st.error(str(error), icon=":material/error:")
-    except OpenAIError:
-        st.error("Could not reach OpenRouter.", icon=":material/error:")
+    except OpenAIError as error:
+        st.error(f"OpenRouter error: {error}", icon=":material/error:")
 
 result = st.session_state.get("guardrails_result")
 

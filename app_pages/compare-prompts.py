@@ -105,8 +105,8 @@ with st.container(horizontal=True, wrap=False):
                             )
                     except RuntimeError as error:
                         results[name] = str(error)
-                    except OpenAIError:
-                        results[name] = "Could not reach OpenRouter."
+                    except OpenAIError as error:
+                        results[name] = f"OpenRouter error: {error}"
 
                 result = results[name]
                 if isinstance(result, str):

@@ -44,8 +44,8 @@ elif generate and language:
         st.session_state["guide"] = {"language": language, "difficulty": difficulty, "guide": guide}
     except RuntimeError as error:
         st.error(str(error), icon=":material/error:")
-    except OpenAIError:
-        st.error("Could not reach OpenRouter.", icon=":material/error:")
+    except OpenAIError as error:
+        st.error(f"OpenRouter error: {error}", icon=":material/error:")
 
 saved = st.session_state.get("guide")
 if saved:

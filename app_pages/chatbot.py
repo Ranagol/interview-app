@@ -81,7 +81,7 @@ if question:
         except (RuntimeError, OpenAIError) as error:
             # chat.pop() removes the last item from the list: the question you just added. pop() is built into lists, like clear()
             chat.pop()
-            error_text = str(error) if isinstance(error, RuntimeError) else "Could not reach OpenRouter."
+            error_text = str(error) if isinstance(error, RuntimeError) else f"OpenRouter error: {error}"
             # shows the red error box
             st.error(error_text, icon=":material/error:")
 

@@ -66,8 +66,8 @@ elif generate and language:
         }
     except RuntimeError as error:
         st.error(str(error), icon=":material/error:")
-    except OpenAIError:
-        st.error("Could not reach OpenRouter.", icon=":material/error:")
+    except OpenAIError as error:
+        st.error(f"OpenRouter error: {error}", icon=":material/error:")
 
 # comparison is initially None. Once the user clicks "Generate both", then we store here the LLMResponse 
 comparison = st.session_state.get("comparison")

@@ -64,9 +64,9 @@ if generate:
         except RuntimeError as error:
             # Our own readable errors: missing settings or an empty answer
             st.error(str(error), icon=":material/error:")
-        except OpenAIError:
+        except OpenAIError as error:
             # Problems talking to OpenRouter: wrong key, unknown model, no internet, ...
-            st.error("Could not reach OpenRouter.", icon=":material/error:")
+            st.error(f"OpenRouter error: {error}", icon=":material/error:")
         else:
             # What the request cost: tokens used × the model's price per token.
             # If the price list can't be loaded, the questions are still shown, without a price.

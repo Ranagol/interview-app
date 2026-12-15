@@ -123,8 +123,8 @@ if tuned:
                         )
                 except RuntimeError as error:
                     results[key] = str(error)
-                except OpenAIError:
-                    results[key] = "Could not reach OpenRouter."
+                except OpenAIError as error:
+                    results[key] = f"OpenRouter error: {error}"
 
             st.caption(used_label)
             result: LLMResponse | str = results[key]
