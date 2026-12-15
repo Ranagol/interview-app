@@ -1,8 +1,9 @@
 import pytest
 from pydantic import ValidationError
 
-from interview_app.models import QuestionRequest, QuestionSet
-from interview_app.prompts import (
+from interview_app.questions import create_prompt, send_request_to_llm
+from interview_app.shared.models import QuestionRequest, QuestionSet
+from interview_app.shared.prompts import (
     COT_PROMPT,
     FEW_SHOT_PROMPT,
     GUIDE_PROMPT,
@@ -11,7 +12,6 @@ from interview_app.prompts import (
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
-from interview_app.question_generator import create_prompt, send_request_to_llm
 
 
 def test_system_prompt_comes_first_with_security_rules_last():

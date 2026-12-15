@@ -16,7 +16,7 @@ so the security rules and the "exactly 5 different questions" check work exactly
 
 ## Decided together
 - Prompt versions are text files: `evaluation/prompts/v1.txt`, `v2.txt`, ... Old versions are never edited.
-- `v1.txt` is an exact copy of `ROLE_PROMPT` from `src/interview_app/prompts.py`.
+- `v1.txt` is an exact copy of `ROLE_PROMPT` from `src/interview_app/shared/prompts.py`.
 - The model is always the one from `.env` (no model choice per run).
 - Each case runs once.
 - Saved per case: questions, model, tokens, response time and cost.

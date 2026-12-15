@@ -8,7 +8,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from interview_app.models import (
+from interview_app.shared.models import (
     Criterion,
     InterviewerGuide,
     LLMResponse,
@@ -16,7 +16,7 @@ from interview_app.models import (
     ModelSettings,
     QuestionSet,
 )
-from interview_app.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
+from interview_app.shared.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
 
 MAIN = str(Path(__file__).parent.parent / "main.py")
 FAKE_ANSWER = QuestionSet(questions=["Q1?", "Q2?", "Q3?", "Q4?", "Q5?"])
@@ -37,7 +37,7 @@ def fake_ai():
         return FAKE_RESULT
 
     st.cache_data.clear()  # the compare page's cache must not keep answers from other tests
-    with patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm):
+    with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
         yield calls
 
 
@@ -68,8 +68,8 @@ def fake_generate_page():
 
     st.cache_data.clear()  # the page caches the price list
     with (
-        patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm),
-        patch("interview_app.pricing.fetch_model_pricing", lambda model: FAKE_PRICING),
+        patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm),
+        patch("interview_app.shared.pricing.fetch_model_pricing", lambda model: FAKE_PRICING),
     ):
         yield calls
 
@@ -85,7 +85,7 @@ def generate_for_python(app: AppTest) -> None:
 
 
 def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
-    app = open_page("one-prompt")
+    app = open_page("questions_one_prompt")
     generate_for_python(app)
 
     language_pills(app).set_value("PHP").run()  # the user clicks another pill
@@ -99,7 +99,7 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
 
 
 def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):
-    app = open_page("one-prompt")
+    app = open_page("questions_one_prompt")
     generate_for_python(app)
 
     for number, question in enumerate(FAKE_ANSWER.questions, start=1):
@@ -108,7 +108,7 @@ def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):
 
 
 def test_generate_page_shows_the_cost_and_keeps_it(fake_generate_page):
-    app = open_page("one-prompt")
+    app = open_page("questions_one_prompt")
     generate_for_python(app)
     language_pills(app).set_value("PHP").run()  # another click
 
@@ -122,8 +122,8 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
     def no_price_list(model):
         raise RuntimeError("Could not load the price list from OpenRouter.")
 
-    with patch("interview_app.pricing.fetch_model_pricing", no_price_list):
-        app = open_page("one-prompt")
+    with patch("interview_app.shared.pricing.fetch_model_pricing", no_price_list):
+        app = open_page("questions_one_prompt")
         generate_for_python(app)
 
     assert questions_shown(app) == 1
@@ -132,14 +132,14 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
 
 def test_generate_page_starts_on_the_env_model(fake_generate_page, monkeypatch):
     monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-6-luna")
-    app = open_page("one-prompt")
+    app = open_page("questions_one_prompt")
 
     assert app.selectbox(key="model").value == "openai/gpt-6-luna"
 
 
 def test_generate_page_adds_an_env_model_that_is_not_in_the_list(fake_generate_page, monkeypatch):
     monkeypatch.setenv("OPENROUTER_MODEL", "some/other-model")
-    app = open_page("one-prompt")
+    app = open_page("questions_one_prompt")
 
     model_box = app.selectbox(key="model")
     assert model_box.value == "some/other-model"
@@ -147,7 +147,7 @@ def test_generate_page_adds_an_env_model_that_is_not_in_the_list(fake_generate_p
 
 
 def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
-    app = open_page("one-prompt")
+    app = open_page("questions_one_prompt")
     app.selectbox(key="model").set_value("anthropic/claude-sonnet-5.5").run()
     generate_for_python(app)
 
@@ -167,7 +167,7 @@ def test_home_page_main_button_opens_the_generate_page():
 
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
-    app = open_page("compare-prompts")
+    app = open_page("questions_compare_prompts")
     language_pills(app).set_value("Python").run()
     app.button[0].click().run()  # Compare
     assert len(fake_ai) == 5  # one call per prompt
@@ -186,8 +186,8 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
         raise RuntimeError("Something went wrong.")
 
     st.cache_data.clear()
-    with patch("interview_app.question_generator.send_request_to_llm", failing_send_request_to_llm):
-        app = open_page("compare-prompts")
+    with patch("interview_app.questions.send_request_to_llm", failing_send_request_to_llm):
+        app = open_page("questions_compare_prompts")
         language_pills(app).set_value("Python").run()
         app.button[0].click().run()  # Compare: all 5 calls fail
         language_pills(app).set_value("PHP").run()  # the user clicks another pill
@@ -203,8 +203,8 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
         prompts.append(system_prompt)
         return FAKE_RESULT
 
-    with patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm):
-        app = open_page("concise-vs-detailed")
+    with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
+        app = open_page("questions_styles")
         language_pills(app).set_value("Python").run()
         app.button(key="generate_styles").click().run()
 
@@ -223,7 +223,7 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
 
 @pytest.mark.parametrize(
     "page",
-    ["one-prompt", "compare-prompts", "change-parameters", "concise-vs-detailed", "interviewer-guide"],
+    ["questions_one_prompt", "questions_compare_prompts", "questions_parameters", "questions_styles", "interviewer_guide"],
 )
 def test_pages_start_with_php_selected(page):
     app = open_page(page)
@@ -231,7 +231,7 @@ def test_pages_start_with_php_selected(page):
 
 
 def test_styles_page_php_can_be_unselected():
-    app = open_page("concise-vs-detailed")
+    app = open_page("questions_styles")
     language_pills(app).set_value(None).run()
     app.button(key="generate_styles").click().run()
     assert any("choose a language" in warning.value for warning in app.warning)
@@ -256,8 +256,8 @@ def test_guide_page_shows_7_criteria_and_keeps_them():
         calls.append((language, difficulty))
         return FAKE_GUIDE
 
-    with patch("interview_app.interviewer_guide_generator.send_guide_request", fake_send_guide_request):
-        app = open_page("interviewer-guide")
+    with patch("interview_app.interviewer_guide.send_guide_request", fake_send_guide_request):
+        app = open_page("interviewer_guide")
         app.button(key="generate_guide").click().run()
         language_pills(app).set_value("Python").run()  # another click afterwards
 
@@ -271,8 +271,8 @@ def test_guide_page_warns_without_language_and_shows_errors():
     def failing_send_guide_request(language, difficulty):
         raise RuntimeError("The model returned an empty answer. Please try again.")
 
-    with patch("interview_app.interviewer_guide_generator.send_guide_request", failing_send_guide_request):
-        app = open_page("interviewer-guide")
+    with patch("interview_app.interviewer_guide.send_guide_request", failing_send_guide_request):
+        app = open_page("interviewer_guide")
         language_pills(app).set_value(None).run()
         app.button(key="generate_guide").click().run()
         assert any("choose a language" in warning.value for warning in app.warning)
@@ -289,8 +289,8 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
         calls.append(settings)
         return FAKE_RESULT
 
-    with patch("interview_app.question_generator.send_request_to_llm", fake_send_request_to_llm):
-        app = open_page("change-parameters")
+    with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
+        app = open_page("questions_parameters")
         language_pills(app).set_value("Python").run()
         app.button_group(key="reasoning_effort").set_value("high").run()
         app.slider(key="max_tokens").set_value(3000).run()
@@ -328,7 +328,7 @@ def fake_chat():
         calls.append([dict(message) for message in history])
         return f"Answer {len(calls)}"
 
-    with patch("interview_app.chat.send_chat", fake_send_chat):
+    with patch("interview_app.chatbot.send_chat", fake_send_chat):
         yield calls
 
 
@@ -354,7 +354,7 @@ def test_chatbot_removes_the_message_when_the_request_fails():
     def failing_send_chat(history):
         raise RuntimeError("Something went wrong.")
 
-    with patch("interview_app.chat.send_chat", failing_send_chat):
+    with patch("interview_app.chatbot.send_chat", failing_send_chat):
         app = open_page("chatbot")
         send_message(app, "How do I prepare?")
 

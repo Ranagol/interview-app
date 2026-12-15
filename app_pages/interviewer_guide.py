@@ -3,9 +3,9 @@
 import streamlit as st
 from openai import OpenAIError
 
-from interview_app.constants import DIFFICULTIES, LANGUAGES
-from interview_app.interviewer_guide_generator import send_guide_request
-from interview_app.models import Criterion
+from interview_app.interviewer_guide import send_guide_request
+from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
+from interview_app.shared.models import Criterion
 
 
 # Shows one criterion in a bordered card

@@ -1,12 +1,10 @@
 # Interview prep for web developers
 
 A Streamlit app that uses an LLM (through [OpenRouter](https://openrouter.ai)) to help with
-web developer job interviews. Pick a programming language (PHP, JavaScript, TypeScript, Python,
-Ruby) and a difficulty (Easy, Medium, Hard), and the app writes 5 interview questions.
+web developer job interviews and demonstrate basic AI Engineer terms. 
 
 Besides the question generator, the app has pages that show how prompts and model settings
-change the answers, an HR chatbot, a guardrails experiment, and a hand scoring page for the
-prompt evaluation.
+change the answers, an HR chatbot, and a guardrails experiment.
 
 ## Pages
 
@@ -27,7 +25,9 @@ prompt evaluation.
 | Concise vs. detailed | The same request asking for short questions and for detailed ones, with words per question, tokens and time |
 | Interviewer guide | For interviewers: criteria for judging a candidate's answers (strong / average / weak, red flags) |
 | Guardrails | Prompt injection attacks against a weak model, with and without a chain of guardrails |
+<!-- Hidden for now, like the page in the app:
 | Hand scoring | Score question sets yourself (keys 1–5) and compare your scores with the LLM judge's |
+-->
 
 ## How it works
 
@@ -107,17 +107,18 @@ uv run ruff check --fix && uv run pytest && uv run pyright
 
 ```
 main.py                    entry point: loads .env, sets up the navigation bar
-app_pages/                 one file per page (only Streamlit code)
+app_pages/                 one file per page (only Streamlit code). This is the frontend section.
 src/interview_app/         the logic, no Streamlit code
-  client_creator.py          the OpenRouter client and the model choice
-  question_generator.py      builds the prompt and sends the question request
-  interviewer_guide_generator.py
-  chat.py                    the HR chatbot's request
+  questions.py               builds the prompt and sends the question request
+  interviewer_guide.py       the Interviewer guide request
+  chatbot.py                 the HR chatbot's request
   guardrails.py              the Guardrails page's layers and attacks
-  prompts.py                 all system prompts
-  models.py                  Pydantic models for requests and answers
-  pricing.py                 model prices and request cost
-  constants.py               languages, difficulties, models, token limits
+  shared/                    helpers used by several pages, not tied to one page
+    client_creator.py          the OpenRouter client and the model choice
+    prompts.py                 all system prompts
+    models.py                  Pydantic models for requests and answers
+    pricing.py                 model prices and request cost
+    constants.py               languages, difficulties, models, token limits
 evaluation/                prompt evaluation (see evaluation/README.md)
 tests/                     pytest tests
 .streamlit/config.toml     the app's theme (Nord, dark)

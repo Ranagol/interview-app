@@ -3,16 +3,16 @@
 import streamlit as st
 from openai import OpenAIError
 
-from interview_app.constants import DIFFICULTIES, LANGUAGES
-from interview_app.models import QuestionSet
-from interview_app.prompts import (
+from interview_app.questions import send_request_to_llm
+from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
+from interview_app.shared.models import QuestionSet
+from interview_app.shared.prompts import (
     COT_PROMPT,
     FEW_SHOT_PROMPT,
     ROLE_PROMPT,
     SELF_CRITIQUE_PROMPT,
     ZERO_SHOT_PROMPT,
 )
-from interview_app.question_generator import send_request_to_llm
 
 # The prompts to compare: column title -> system prompt
 PROMPTS = {

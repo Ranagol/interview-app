@@ -5,7 +5,7 @@ import urllib.request
 
 from pydantic import ValidationError
 
-from interview_app.models import CostBreakdown, ModelPricing
+from interview_app.shared.models import CostBreakdown, ModelPricing
 
 # OpenRouter's public list of all models, including their prices (no API key needed)
 MODELS_URL = "https://openrouter.ai/api/v1/models"

@@ -13,7 +13,7 @@ st.markdown(
 if st.button(
     "Start practicing", type="primary", icon=":material/arrow_forward:", key="start_practicing"
 ):
-    st.switch_page("app_pages/one-prompt.py")
+    st.switch_page("app_pages/questions_one_prompt.py")
 
 # The cards are split into two groups, by who they are for. Card titles are bold text,
 # not headings, so they sit one level below the group headings.
@@ -23,7 +23,7 @@ with st.container(horizontal=True):
     with st.container(border=True):
         st.markdown("**:material/quiz: Generate questions**")
         st.write("Get 5 interview questions for your language and difficulty.")
-        st.page_link("app_pages/one-prompt.py", label="Generate questions", icon=":material/arrow_forward:")
+        st.page_link("app_pages/questions_one_prompt.py", label="Generate questions", icon=":material/arrow_forward:")
 
     with st.container(border=True):
         st.markdown("**:material/chat: HR chatbot**")
@@ -36,31 +36,33 @@ with st.container(horizontal=True):
     with st.container(border=True):
         st.markdown("**:material/compare: Compare prompts**")
         st.write("See how different prompting techniques change the questions.")
-        st.page_link("app_pages/compare-prompts.py", label="Compare prompts", icon=":material/arrow_forward:")
+        st.page_link("app_pages/questions_compare_prompts.py", label="Compare prompts", icon=":material/arrow_forward:")
 
     with st.container(border=True):
         st.markdown("**:material/tune: Tune parameters**")
         st.write("See how LLM settings like reasoning effort change the questions.")
-        st.page_link("app_pages/change-parameters.py", label="Tune parameters", icon=":material/arrow_forward:")
+        st.page_link("app_pages/questions_parameters.py", label="Tune parameters", icon=":material/arrow_forward:")
 
 with st.container(horizontal=True):
     with st.container(border=True):
         st.markdown("**:material/short_text: Concise vs. detailed**")
         st.write("See how asking for short or detailed questions changes the answers.")
-        st.page_link("app_pages/concise-vs-detailed.py", label="Compare styles", icon=":material/arrow_forward:")
+        st.page_link("app_pages/questions_styles.py", label="Compare styles", icon=":material/arrow_forward:")
 
     with st.container(border=True):
         st.markdown("**:material/assignment: Interviewer guide**")
         st.write("For interviewers: criteria for judging a candidate's answers.")
-        st.page_link("app_pages/interviewer-guide.py", label="Generate a guide", icon=":material/arrow_forward:")
+        st.page_link("app_pages/interviewer_guide.py", label="Generate a guide", icon=":material/arrow_forward:")
 
-with st.container(horizontal=True):
+# "noqa: SIM117" stops ruff from merging these two "with" lines while the hand scoring card is commented out
+with st.container(horizontal=True):  # noqa: SIM117
     with st.container(border=True):
         st.markdown("**:material/shield: Guardrails**")
         st.write("Try prompt injection attacks and see how the guardrails stop them.")
         st.page_link("app_pages/guardrails.py", label="Try an attack", icon=":material/arrow_forward:")
 
-    with st.container(border=True):
-        st.markdown("**:material/rate_review: Hand scoring**")
-        st.write("Score question sets yourself and compare with the LLM judge.")
-        st.page_link("app_pages/hand-scoring.py", label="Score questions", icon=":material/arrow_forward:")
+    # Hidden for now: the hand scoring card is not shown on the Home page.
+    # with st.container(border=True):
+    #     st.markdown("**:material/rate_review: Hand scoring**")
+    #     st.write("Score question sets yourself and compare with the LLM judge.")
+    #     st.page_link("app_pages/hand_scoring.py", label="Score questions", icon=":material/arrow_forward:")

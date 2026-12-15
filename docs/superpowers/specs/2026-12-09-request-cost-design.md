@@ -20,4 +20,4 @@ endpoint (https://openrouter.ai/api/v1/models). Generate page only.
   `LLMResponse` gains `input_tokens` and `model`.
 - `pricing.py` (no Streamlit): `find_model_pricing(models_json, model)`,
   `fetch_model_pricing(model)` (errors → RuntimeError), `calculate_cost(...)`.
-- `one-prompt.py`: uses `send_request_to_llm()`; cost saved in session state with the questions.
+- `questions_one_prompt.py`: uses `send_request_to_llm()`; cost saved in session state with the questions.

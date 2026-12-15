@@ -3,7 +3,8 @@
 import streamlit as st
 from openai import OpenAIError
 
-from interview_app.constants import (
+from interview_app.questions import send_request_to_llm
+from interview_app.shared.constants import (
     DIFFICULTIES,
     LANGUAGES,
     MAX_TOKENS_DEFAULT,
@@ -12,9 +13,8 @@ from interview_app.constants import (
     REASONING_EFFORTS,
     VERBOSITIES,
 )
-from interview_app.models import LLMResponse, ModelSettings
-from interview_app.prompts import ROLE_PROMPT
-from interview_app.question_generator import send_request_to_llm
+from interview_app.shared.models import LLMResponse, ModelSettings
+from interview_app.shared.prompts import ROLE_PROMPT
 
 st.title(":material/tune: Tune parameters")
 st.caption(

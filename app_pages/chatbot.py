@@ -3,7 +3,7 @@
 import streamlit as st
 from openai import OpenAIError
 
-from interview_app.chat import build_chat_messages, send_chat
+from interview_app.chatbot import build_chat_messages, send_chat
 
 # The picture next to each chat bubble: a person for the user, a name badge for the recruiter
 AVATARS = {"user": ":material/person:", "assistant": ":material/badge:"}

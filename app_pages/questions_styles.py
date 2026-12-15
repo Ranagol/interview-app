@@ -3,10 +3,10 @@
 import streamlit as st
 from openai import OpenAIError
 
-from interview_app.constants import DIFFICULTIES, LANGUAGES
-from interview_app.models import LLMResponse
-from interview_app.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
-from interview_app.question_generator import send_request_to_llm
+from interview_app.questions import send_request_to_llm
+from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
+from interview_app.shared.models import LLMResponse
+from interview_app.shared.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
 
 
 # Shows one AI answer: the numbered questions, and under them how long they are

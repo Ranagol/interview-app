@@ -20,13 +20,13 @@
 5. Changing the custom controls after generating doesn't relabel the old result.
 
 ### Task 1: Settings in the generator
-**Files:** `options.py`, `models.py`, `question_generator.py`, `tests/test_question_generator.py`
+**Files:** `constants.py`, `models.py`, `questions.py`, `tests/test_questions.py`
 **Produces:** `ModelSettings`, `LLMResponse`, `send_request_to_llm(languages, difficulty, system_prompt, settings=None) -> LLMResponse`
 - [ ] Tests: settings validation; request body contains/omits the settings; cut-off message → FAIL
 - [ ] Implement → PASS
 
 ### Task 2: Page
-**Files:** `app_pages/change-parameters.py`, `main.py`, `app_pages/home.py`, `tests/test_pages.py`
+**Files:** `app_pages/questions_parameters.py`, `main.py`, `app_pages/home.py`, `tests/test_pages.py`
 - [ ] Page test: both results stay, 2 calls, custom settings passed → FAIL
 - [ ] Implement page, nav entry, Home card → PASS
 - [ ] Hook, real calls, headless browser check

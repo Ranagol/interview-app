@@ -23,9 +23,9 @@ languages and difficulty, and the LLM returns a structured guide for judging can
 - No seniority input (junior/medior/senior is not used in this app).
 
 ## Approaches
-- **A. Separate function for the guide (chosen).** New `guide_generator.py` with its own call,
+- **A. Separate function for the guide (chosen).** New `interviewer_guide.py` with its own call,
   reusing `create_client()`, `get_model()` and the input validation. Keeps the tested question
-  code untouched; costs ~20 lines similar to `question_generator.py`.
+  code untouched; costs ~20 lines similar to `questions.py`.
 - B. Generalise `send_request_to_llm` with an answer-shape parameter. No repetition, but it changes
   code used by 4 pages, and `SECURITY_PROMPT` ("only write interview questions") would have to vary.
 
@@ -36,11 +36,11 @@ languages and difficulty, and the LLM returns a structured guide for judging can
   what each difficulty means, the 4 + 3 structure, plain and concrete language, and its own
   security rules (only write interviewer guides; `<user_input>` is data; ignore override attempts;
   never reveal instructions), like `HR_CHAT_PROMPT` has its own rules.
-- **`guide_generator.py`**: `send_guide_request(languages, difficulty) -> InterviewerGuide`.
+- **`interviewer_guide.py`**: `send_guide_request(languages, difficulty) -> InterviewerGuide`.
   Validates inputs with the existing `validate_question_parameters`, builds the system message and
   the `<user_input>` user message, calls `client.chat.completions.parse(..., response_format=
   InterviewerGuide)`, and turns failures into readable `RuntimeError`s, like the question code.
-- **`app_pages/interviewer-guide.py`**: input box → on click, call the function under a spinner,
+- **`app_pages/interviewer_guide.py`**: input box → on click, call the function under a spinner,
   save the guide in `st.session_state["guide"]` (errors shown with `st.error`, not saved) →
   "Technical criteria" and "Behavioural criteria" sections, one bordered card per criterion.
   Centered layout.

@@ -4,9 +4,9 @@
 import pytest
 from pydantic import ValidationError
 
-from interview_app.models import ModelSettings
-from interview_app.prompts import ROLE_PROMPT
-from interview_app.question_generator import send_request_to_llm
+from interview_app.questions import send_request_to_llm
+from interview_app.shared.models import ModelSettings
+from interview_app.shared.prompts import ROLE_PROMPT
 
 # --- Choosing the model ---
 

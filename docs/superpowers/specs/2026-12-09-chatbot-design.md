@@ -25,6 +25,6 @@ experienced HR professional and recruiter who helps with anything about job inte
 ## Design
 - `client_creator.py` (new): `create_client() -> tuple[OpenAI, str]` reads `.env`, raises the same
   RuntimeError as before when a value is missing. `send_request_to_llm()` uses it; its behavior is unchanged.
-- `chat.py` (new): `build_chat_messages(history)` (system prompt + history) and
+- `chatbot.py` (new): `build_chat_messages(history)` (system prompt + history) and
   `send_chat(history) -> str`.
 - `app_pages/chatbot.py`: `st.chat_message` per message, `st.chat_input` at the bottom.

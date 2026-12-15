@@ -11,29 +11,35 @@ load_dotenv()
 
 # Each st.Page is one file in app_pages/
 home_page = st.Page("app_pages/home.py", title="Home", icon=":material/home:", default=True)
-generate_page = st.Page("app_pages/one-prompt.py", title="Generate questions", icon=":material/quiz:")
-compare_page = st.Page("app_pages/compare-prompts.py", title="Compare prompts", icon=":material/compare:")
+generate_page = st.Page("app_pages/questions_one_prompt.py", title="Generate questions", icon=":material/quiz:")
+compare_page = st.Page("app_pages/questions_compare_prompts.py", title="Compare prompts", icon=":material/compare:")
 parameters_page = st.Page(
-    "app_pages/change-parameters.py", title="Tune parameters", icon=":material/tune:"
+    "app_pages/questions_parameters.py", title="Tune parameters", icon=":material/tune:"
 )
 styles_page = st.Page(
-    "app_pages/concise-vs-detailed.py", title="Concise vs. detailed", icon=":material/short_text:"
+    "app_pages/questions_styles.py", title="Concise vs. detailed", icon=":material/short_text:"
 )
 guide_page = st.Page(
-    "app_pages/interviewer-guide.py", title="Interviewer guide", icon=":material/assignment:"
+    "app_pages/interviewer_guide.py", title="Interviewer guide", icon=":material/assignment:"
 )
 chatbot_page = st.Page("app_pages/chatbot.py", title="HR chatbot", icon=":material/chat:")
 guardrails_page = st.Page("app_pages/guardrails.py", title="Guardrails", icon=":material/shield:")
 hand_scoring_page = st.Page(
-    "app_pages/hand-scoring.py", title="Hand scoring", icon=":material/rate_review:"
+    "app_pages/hand_scoring.py",
+    title="Hand scoring",
+    icon=":material/rate_review:",
+    visibility="hidden",  # not in the menu for now; still opens at /hand_scoring
 )
 
-# position="top" shows the pages as a navigation bar; returns the page the user is on
+# position="top" shows the pages as a navigation bar; returns the page the user is on.
+# Pages under "" are plain links; each other key becomes one dropdown menu in the bar.
 page = st.navigation(
-    [
-        home_page, generate_page, compare_page, parameters_page, styles_page, guide_page, chatbot_page,
-        guardrails_page, hand_scoring_page,
-    ],
+    {
+        "": [home_page, generate_page, chatbot_page],
+        "Look under the hood": [
+            compare_page, parameters_page, styles_page, guide_page, guardrails_page, hand_scoring_page,
+        ],
+    },
     position="top",
 )
 

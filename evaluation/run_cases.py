@@ -12,10 +12,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAIError
 
-from interview_app.client_creator import get_model
-from interview_app.models import LLMResponse, ModelPricing
-from interview_app.pricing import calculate_cost, fetch_model_pricing
-from interview_app.question_generator import send_request_to_llm
+from interview_app.questions import send_request_to_llm
+from interview_app.shared.client_creator import get_model
+from interview_app.shared.models import LLMResponse, ModelPricing
+from interview_app.shared.pricing import calculate_cost, fetch_model_pricing
 
 # This is a Path object. It contains the path to exactly this file.
 # print(EVAL_DIR)         # /home/andor/learning/streamlit/interview-app/evaluation
