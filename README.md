@@ -12,7 +12,7 @@ change the answers, an HR chatbot, and a guardrails experiment.
 
 | Page | What it does |
 |---|---|
-| Home | Welcome page, and a task map for the review: each course task, the page that shows it and its code |
+| Home | A task map for the review: each course task and the page that shows it |
 | Generate questions | Pick a model, a language and a difficulty, get 5 questions, and see what the request cost |
 | HR chatbot | A multi-turn chat with an experienced recruiter about interviews, CVs and careers |
 

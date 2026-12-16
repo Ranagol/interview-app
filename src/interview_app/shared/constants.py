@@ -57,9 +57,4 @@ MODELS: list[str] = [
     "openai/gpt-4.1-mini",
     "openai/gpt-4o-mini",
     "~openai/gpt-mini-latest",
-    # Free
-    "particle-ai/particle-1:free",
-    "nvidia/nemotron-3.5-super-vl:free",
-    "meta/muse-ember-1.1:free",
-    "liquid/lfm-3-1.7b:free",
 ]

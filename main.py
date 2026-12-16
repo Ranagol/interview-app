@@ -32,21 +32,18 @@ hand_scoring_page = st.Page(
 )
 
 # position="top" shows the pages as a navigation bar; returns the page the user is on.
-# Pages under "" are plain links; each other key becomes one dropdown menu in the bar.
 page = st.navigation(
-    {
-        "": [home_page, generate_page, chatbot_page],
-        "Look under the hood": [
-            compare_page, parameters_page, styles_page, guide_page, guardrails_page, hand_scoring_page,
-        ],
-    },
+    [
+        home_page, generate_page, compare_page, parameters_page, styles_page, guide_page, chatbot_page,
+        guardrails_page, hand_scoring_page,
+    ],
     position="top",
 )
 
 # The layout is set exactly once per run, here, for the page that is about to run.
 # (Setting "centered" here and "wide" again inside a page sends two conflicting layouts
 # on every rerun, which makes the page width jump back and forth.)
-# side-by-side columns need the room (the home page has the 4-column task map)
+# Side-by-side columns need the room. (The home page sets its own, smaller width inside the wide layout.)
 WIDE_PAGES = [home_page, compare_page, parameters_page, styles_page, guardrails_page]
 st.set_page_config(
     page_title="Interview question generator",
