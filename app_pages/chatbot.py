@@ -3,8 +3,8 @@
 import streamlit as st
 from openai import OpenAIError
 
-from components.review_note import show_review_note
-from components.task_map import CHATBOT
+from app_pages.components.review_note import show_review_note
+from app_pages.components.task_map import CHATBOT
 from interview_app.chatbot import build_chat_messages, send_chat
 
 # The picture next to each chat bubble: a person for the user, a name badge for the recruiter

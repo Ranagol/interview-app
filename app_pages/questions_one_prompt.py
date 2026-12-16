@@ -5,8 +5,8 @@ import os
 import streamlit as st
 from openai import OpenAIError
 
-from components.review_note import show_review_note
-from components.task_map import GENERATE
+from app_pages.components.review_note import show_review_note
+from app_pages.components.task_map import GENERATE
 from interview_app.questions import send_request_to_llm
 from interview_app.shared.constants import DIFFICULTIES, LANGUAGES, MODELS
 
