@@ -42,7 +42,7 @@ st.caption("Send the same request with different prompting techniques and compar
 # Called here, not at the end of the file, so the note stays visible while the AI is writing
 show_review_note(COMPARE)
 
-with st.container(border=True):
+with st.container(border=True, key="card_inputs"):
     # PHP starts selected, so one click on the button is enough; it can be unselected
     language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
@@ -91,7 +91,7 @@ st.html(
 # each column as soon as its answer arrives.
 with st.container(horizontal=True, wrap=False):
     for name, system_prompt in PROMPTS.items():
-        with st.container(border=True, width=COLUMN_WIDTH):
+        with st.container(border=True, width=COLUMN_WIDTH, key=f"card_{name}"):
             st.subheader(name)
             st.caption("System prompt")
             st.code(system_prompt, language=None, wrap_lines=True)

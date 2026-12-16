@@ -124,7 +124,8 @@ src/interview_app/         the logic, no Streamlit code
     constants.py               languages, difficulties, models, token limits
 evaluation/                prompt evaluation (see evaluation/README.md)
 tests/                     pytest tests
-.streamlit/config.toml     the app's theme (Nord, dark)
+.streamlit/config.toml     picks the app's theme (one line to switch)
+.streamlit/themes/         the themes: Dusk (dusk.toml + dusk.css) and Nord (nord.toml)
 ```
 
 ## Tech stack

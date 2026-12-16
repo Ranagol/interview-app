@@ -1,0 +1,29 @@
+# Theme for the interview app: "Nord", dark only.
+# Nord (nordtheme.com) is an arctic, gray-blue palette: the background is a soft dark gray,
+# not black, so it is easier on the eyes. Streamlit reads this file on startup.
+# Only one [theme] is defined (no [theme.light]), so the app is always dark.
+
+[theme]
+base = "dark"
+primaryColor = "#5E81AC"              # buttons, selected pills, sliders (Nord "frost" blue)
+backgroundColor = "#2E3440"           # page background (Nord "polar night")
+secondaryBackgroundColor = "#3B4252"  # inputs, dropdowns, code blocks: one step lighter
+codeBackgroundColor = "#3B4252"
+textColor = "#ECEFF4"
+linkColor = "#88C0D0"
+borderColor = "#4C566A"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+# Source Code Pro has no ligatures, so "==" and "===" are shown exactly as typed
+codeFont = "'Source Code Pro':https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+linkUnderline = false
+
+# Nord's "aurora" colors, used by badges (difficulty, languages) and colored text
+greenColor = "#A3BE8C"
+orangeColor = "#D08770"
+redColor = "#BF616A"
+blueColor = "#81A1C1"

@@ -41,7 +41,7 @@ st.caption(
 show_review_note(STYLES)
 
 # Display the language + difficulty + "Generate both" button
-with st.container(border=True):
+with st.container(border=True, key="card_inputs"):
     # PHP starts selected, so one click on "Generate both" is enough; it can be unselected
     language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
@@ -84,10 +84,10 @@ if comparison:
     # st.columns(2) returns a list of 2 columns; the 1st goes into concise_column, the 2nd into detailed_column.
     concise_column, detailed_column = st.columns(2)
 
-    with concise_column.container(border=True):
+    with concise_column.container(border=True, key="card_concise"):
         st.subheader("Concise")
         show_questions(comparison["concise"])
 
-    with detailed_column.container(border=True):
+    with detailed_column.container(border=True, key="card_detailed"):
         st.subheader("Detailed")
         show_questions(comparison["detailed"])

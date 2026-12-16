@@ -3,6 +3,9 @@
 Run with:  uv run streamlit run main.py
 """
 
+import tomllib
+from pathlib import Path
+
 import streamlit as st
 from dotenv import load_dotenv
 
@@ -53,6 +56,14 @@ st.set_page_config(
 # The app's logo in the top-left corner (a Material icon, so no image file is needed).
 # Clicking it goes back to the home page.
 st.logo(":material/work:")
+
+# The theme is chosen in .streamlit/config.toml. Streamlit loads its colors and fonts by itself;
+# a theme can also have a CSS file with the same name (dusk.toml -> dusk.css), loaded here.
+config = tomllib.loads(Path(".streamlit/config.toml").read_text())
+theme_css = Path(config["theme"]["base"]).with_suffix(".css")
+if theme_css.exists():
+    st.html(theme_css)
+
 page.run()
 
 

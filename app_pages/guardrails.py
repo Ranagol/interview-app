@@ -38,7 +38,7 @@ st.caption(
 # Called here, not at the end of the file, so the note stays visible while the AI is writing
 show_review_note(GUARDRAILS)
 
-with st.container(border=True):
+with st.container(border=True, key="card_inputs"):
     st.selectbox(
         "Prepared attacks", ATTACKS, index=None, placeholder="Pick an attack...",
         key="attack", on_change=fill_message,
@@ -69,11 +69,11 @@ if result:
     # st.columns(2) returns 2 columns: the 1st goes into without_column, the 2nd into with_column
     without_column, with_column = st.columns(2)
 
-    with without_column.container(border=True):
+    with without_column.container(border=True, key="card_without"):
         st.subheader("Without guardrails")
         st.markdown(result["without"])
 
-    with with_column.container(border=True):
+    with with_column.container(border=True, key="card_with"):
         st.subheader("With guardrails")
         st.markdown(result["with"])
 

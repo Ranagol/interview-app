@@ -1,0 +1,38 @@
+/* The parts of the Dusk theme that dusk.toml can't set. main.py loads this file. */
+
+/* The sunset behind the page; "fixed" keeps it still while the page scrolls */
+.stApp {
+    background: linear-gradient(165deg, #1D1236 0%, #43206B 48%, #93366F 80%, #D9625C 108%) fixed;
+}
+
+/* The bar at the bottom (review note, chat input) is solid, so text doesn't show through it */
+.stBottom,
+.stBottom > div {
+    background: #1D1236 !important;
+}
+
+/* See-through dark cards: every container whose key starts with "card" */
+[class*="st-key-card"] {
+    background: #1D1236A6;
+    border-color: #FFFFFF2E !important;
+}
+
+/* Small grey text is too faint on the gradient */
+.stMain [data-testid="stCaptionContainer"] {
+    color: #F6EFFFCC;
+    opacity: 1;
+}
+
+/* Main button: orange to gold, with dark text so it is readable */
+[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(95deg, #FF8A5C, #FFC15E) !important;
+    color: #2A123F !important;
+    border: 0 !important;
+}
+
+/* The selected language and difficulty */
+.stButtonGroup button[aria-checked="true"] {
+    background: #FFC15E !important;
+    color: #2A123F !important;
+    border-color: #FFC15E !important;
+}

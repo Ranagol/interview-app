@@ -33,8 +33,8 @@ show_review_note(PARAMETERS)
 showing = st.empty()
 
 left, right = st.columns(2)
-default_card = left.container(border=True)
-custom_card = right.container(border=True)
+default_card = left.container(border=True, key="card_default")
+custom_card = right.container(border=True, key="card_custom")
 
 with default_card:
     st.subheader("Default settings")
@@ -73,7 +73,7 @@ settings = ModelSettings.model_validate({
 # The inputs are created here, after the two cards, so they appear BELOW them on the page.
 # But their code runs BEFORE the results code further down: Streamlit runs the script top to
 # bottom, and a click must be saved before the results are drawn, or nothing would appear.
-with st.container(border=True):
+with st.container(border=True, key="card_inputs"):
     # PHP starts selected, so one click on the button is enough; it can be unselected
     language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(

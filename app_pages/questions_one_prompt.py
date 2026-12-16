@@ -39,7 +39,7 @@ show_review_note(GENERATE)
 env_model = os.environ.get("OPENROUTER_MODEL")
 model_options = [env_model] + MODELS if env_model and env_model not in MODELS else MODELS
 
-with st.container(border=True):
+with st.container(border=True, key="card_inputs"):
     model = st.selectbox(
         "Model",
         model_options,
@@ -102,7 +102,7 @@ if "generated" in st.session_state:
     st.markdown(" ".join(badges))
     # One bordered card per question, so each reads like a separate practice card
     for i, question in enumerate(generated["question_set"].questions, start=1):
-        with st.container(border=True):
+        with st.container(border=True, key=f"card_question_{i}"):
             st.caption(f"Question {i}")
             st.markdown(question)
     # The cost of the request, in dollars with 7 decimals (the amounts are tiny).

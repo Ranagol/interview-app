@@ -1,0 +1,29 @@
+# Theme for the interview app: "Dusk", dark only.
+# A night sky turning into a sunset: dark purple page, orange and gold accents.
+# The gradient and the see-through cards can't be set here; they are in dusk.css.
+
+[theme]
+base = "dark"
+primaryColor = "#FF8A5C"              # sliders, checkboxes, focused inputs (sunset orange)
+backgroundColor = "#1D1236"           # night purple; the gradient starts with this color
+secondaryBackgroundColor = "#2E1F52"  # inputs, dropdowns: one step lighter
+codeBackgroundColor = "#2E1F52"
+codeTextColor = "#FFC98A"
+textColor = "#F6EFFF"
+linkColor = "#FFB08A"
+borderColor = "#5A4590"
+font = "Outfit:https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+# Source Code Pro has no ligatures, so "==" and "===" are shown exactly as typed
+codeFont = "'Source Code Pro':https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseRadius = "14px"
+buttonRadius = "full"
+showWidgetBorder = true
+headingFontWeights = 600
+linkUnderline = false
+
+# Used by badges (difficulty, languages) and colored text
+greenColor = "#7EE0B0"
+orangeColor = "#FFB454"
+redColor = "#FF7A90"
+blueColor = "#8FB8FF"

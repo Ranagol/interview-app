@@ -11,8 +11,8 @@ from interview_app.shared.models import Criterion
 
 
 # Shows one criterion in a bordered card
-def show_criterion(criterion: Criterion) -> None:
-    with st.container(border=True):
+def show_criterion(criterion: Criterion, key: str) -> None:
+    with st.container(border=True, key=key):
         st.subheader(criterion.name)
         st.caption(criterion.checks)
         st.markdown(
@@ -30,7 +30,7 @@ st.caption("For interviewers: criteria for judging a candidate in the technical 
 # Called here, not at the end of the file, so the note stays visible while the AI is writing
 show_review_note(GUIDE)
 
-with st.container(border=True):
+with st.container(border=True, key="card_inputs"):
     language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")
     difficulty = st.segmented_control(
         "Difficulty", DIFFICULTIES, default="Medium", required=True
@@ -57,9 +57,9 @@ if saved:
     st.caption(f"Showing: {saved['difficulty']} · {saved['language']}")
 
     st.header("Technical criteria")
-    for criterion in saved["guide"].technical:
-        show_criterion(criterion)
+    for i, criterion in enumerate(saved["guide"].technical, start=1):
+        show_criterion(criterion, key=f"card_technical_{i}")
 
     st.header("Behavioural criteria")
-    for criterion in saved["guide"].behavioural:
-        show_criterion(criterion)
+    for i, criterion in enumerate(saved["guide"].behavioural, start=1):
+        show_criterion(criterion, key=f"card_behavioural_{i}")
