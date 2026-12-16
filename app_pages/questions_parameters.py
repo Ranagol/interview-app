@@ -4,6 +4,7 @@ import streamlit as st
 from openai import OpenAIError
 
 from components.review_note import show_review_note
+from components.task_map import PARAMETERS
 from interview_app.questions import send_request_to_llm
 from interview_app.shared.constants import (
     DIFFICULTIES,
@@ -24,10 +25,7 @@ st.caption(
 )
 
 # Called here, not at the end of the file, so the note stays visible while the AI is writing
-show_review_note("""
-    - **Tasks:** Easy 8 (tune a setting and compare), Medium 1 (all settings, partly).
-    - **Show:** set reasoning effort to high, click Generate both, and compare the tokens and the time.
-""")
+show_review_note(PARAMETERS)
 
 
 

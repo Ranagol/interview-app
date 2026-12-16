@@ -2,8 +2,12 @@
 
 import streamlit as st
 
+from components.task_map import OPTIONAL, REQUIRED
 
-def show_review_note(text: str) -> None:
-    """Show the note, folded. Each page passes its own text (Markdown works)."""
+
+def show_review_note(page: tuple[str, str]) -> None:
+    """Show the page's tasks, folded: the required ones first. The page is one from task_map.py."""
+    tasks = [f"**Required:** {task}" for task, task_page in REQUIRED if task_page == page]
+    tasks += [task for task, task_page in OPTIONAL if task_page == page]
     with st.bottom, st.expander("What this page demonstrates", icon=":material/info:"):
-        st.markdown(text)
+        st.markdown("\n".join(f"- {task}" for task in tasks))

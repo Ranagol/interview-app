@@ -5,6 +5,8 @@ All the logic (which item is next, saving, comparing) is in evaluation/hand_scor
 
 import streamlit as st
 
+from components.review_note import show_review_note
+from components.task_map import HAND_SCORING
 from evaluation.hand_scoring import (
     agreement_summary,
     compare_with_judge,
@@ -17,6 +19,8 @@ from evaluation.hand_scoring import (
 )
 
 st.title(":material/rate_review: Hand scoring")
+
+show_review_note(HAND_SCORING)
 
 form = load_form()
 item = next_item(form)

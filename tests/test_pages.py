@@ -99,19 +99,26 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
 
 
 @pytest.mark.parametrize(
-    "page",
+    ("page", "tasks"),
     [
-        "questions_one_prompt", "questions_compare_prompts", "questions_parameters", "questions_styles",
-        "interviewer_guide", "chatbot", "guardrails",
+        ("questions_one_prompt", ["Required", "Easy 2", "Easy 4", "Medium 3", "Medium 7"]),
+        ("questions_compare_prompts", ["Required"]),
+        ("questions_parameters", ["Easy 8", "Medium 1 (partly done)"]),
+        ("questions_styles", ["Easy 5"]),
+        ("interviewer_guide", ["Easy 6", "Medium 2"]),
+        ("chatbot", ["Required", "Hard 1"]),
+        ("guardrails", ["Easy 3"]),
+        ("hand_scoring", ["Hard 5"]),
     ],
 )
-def test_page_shows_the_review_note_folded(page):
+def test_page_shows_its_own_tasks_in_a_folded_review_note(page, tasks):
     app = open_page(page)
 
     notes = [expander for expander in app.expander if expander.label == "What this page demonstrates"]
     assert len(notes) == 1
     assert not notes[0].proto.expanded
-    assert notes[0].markdown[0].value
+    lines = notes[0].markdown[0].value.splitlines()
+    assert [line.split(":**")[0] for line in lines] == [f"- **{task}" for task in tasks]
 
 
 def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):

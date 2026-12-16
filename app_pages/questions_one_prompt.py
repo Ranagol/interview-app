@@ -6,6 +6,7 @@ import streamlit as st
 from openai import OpenAIError
 
 from components.review_note import show_review_note
+from components.task_map import GENERATE
 from interview_app.questions import send_request_to_llm
 from interview_app.shared.constants import DIFFICULTIES, LANGUAGES, MODELS
 
@@ -31,11 +32,7 @@ st.title(":material/quiz: Interview question generator")
 st.caption("Practice for your next web developer interview with 5 fresh questions.")
 
 # Called here, not at the end of the file, so the note stays visible while the AI is writing
-show_review_note("""
-    - **Tasks:** required: an allowed OpenRouter model. Easy 2 (my domain), Easy 4 (difficulty levels), Medium 3 (price),
-      Medium 7 (choose an LLM).
-    - **Show:** generate Easy, then Hard. Point at the Model list and the cost line.
-""")
+show_review_note(GENERATE)
 
 # The dropdown starts on the model from .env. If that model is not in the list, it is added
 # at the top, so the default still works.

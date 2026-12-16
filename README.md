@@ -110,6 +110,7 @@ main.py                    entry point: loads .env, sets up the navigation bar
 app_pages/                 one file per page (only Streamlit code). This is the frontend section.
 components/                Streamlit parts reused by several pages
   review_note.py             the foldable note about what a page demonstrates
+  task_map.py                the course tasks and the page that shows each one
 src/interview_app/         the logic, no Streamlit code
   questions.py               builds the prompt and sends the question request
   interviewer_guide.py       the Interviewer guide request
