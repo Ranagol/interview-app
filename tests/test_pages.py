@@ -183,7 +183,6 @@ def test_home_page_shows_the_task_map_with_working_links():
     assert [subheader.value for subheader in app.subheader] == [
         "Required tasks",
         "Optional tasks",
-        "Grading criteria: what to show while explaining",
     ]
 
 

@@ -33,7 +33,7 @@ st.caption("Practice for your next web developer interview with 5 fresh question
 # Called here, not at the end of the file, so the note stays visible while the AI is writing
 show_review_note("""
     - **Tasks:** required: an allowed OpenRouter model. Easy 2 (my domain), Easy 4 (difficulty levels), Medium 3 (price),
-      Medium 4 (OpenRouter improvement, partly), Medium 7 (choose an LLM), Hard 4 (open-source LLMs, partly).
+      Medium 7 (choose an LLM).
     - **Show:** generate Easy, then Hard. Point at the Model list and the cost line.
 """)
 

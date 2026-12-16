@@ -1,7 +1,7 @@
 """Page: the home page, with a map of the course tasks for the review demo.
 
 Each table row is one task and the page where it is shown.
-The rows are in demo order: the required tasks first, then the optional ones (Easy, Medium, Hard), then the grading criteria.
+The rows are in demo order: the required tasks first, then the optional ones (Easy, Medium, Hard).
 """
 
 import streamlit as st
@@ -74,51 +74,16 @@ OPTIONAL = [
         GENERATE,
     ),
     (
-        "**Medium 4 (partly done):** Read OpenRouter docs documentation, think of your own improvement, and implement it.",
-        GENERATE,
-    ),
-    (
         "**Medium 7:** Provide the user with the ability to choose from a list of LLMs (Gemini, OpenAI, etc.) for this project.",
         GENERATE,
-    ),
-    (
-        "**Medium 9 (partly done):** Design for usability: keep the developer settings (model and system prompt selection) separate from the user experience, as your users may not be familiar with LLMs.",
-        None,
     ),
     (
         "**Hard 1:** Using Streamlit (Python) or React (JS) components, implement a full-fledged chatbot application instead of a one-time call to the OpenRouter API.",
         CHATBOT,
     ),
     (
-        "**Hard 4 (partly done):** Use open-source LLMs (not Gemini, OpenAI, etc.) for the project.",
-        GENERATE,
-    ),
-    (
         "**Hard 5:** Evaluate your prompt and/or model systematically, e.g. with a test dataset and LLM-as-a-judge (Part 4).",
         HAND_SCORING,
-    ),
-]
-
-CRITERIA = [
-    (
-        "The learner can explain different types of prompting techniques clearly.",
-        COMPARE,
-    ),
-    (
-        "The learner understands how different LLM settings (temperature, max tokens, etc.) work and how they affect the output.",
-        PARAMETERS,
-    ),
-    (
-        "The learner understands the differences between user, system, and assistant roles.",
-        CHATBOT,
-    ),
-    (
-        "The learner demonstrates understanding of different LLM output types.",
-        CHATBOT,
-    ),
-    (
-        "The learner's project successfully calls the OpenRouter API with the correct parameters.",
-        None,
     ),
 ]
 
@@ -148,6 +113,3 @@ with st.container(horizontal_alignment="center"), st.container(width=PAGE_WIDTH)
 
     st.subheader("Optional tasks")
     show_table(OPTIONAL)
-
-    st.subheader("Grading criteria: what to show while explaining")
-    show_table(CRITERIA)
