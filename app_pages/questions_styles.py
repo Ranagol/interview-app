@@ -3,6 +3,7 @@
 import streamlit as st
 from openai import OpenAIError
 
+from components.review_note import show_review_note
 from interview_app.questions import send_request_to_llm
 from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
 from interview_app.shared.models import LLMResponse
@@ -34,6 +35,12 @@ st.caption(
     "Send the same request twice: once asking for short, concise questions, once for detailed ones. "
     "Only one instruction in the prompt is different."
 )
+
+# Called here, not at the end of the file, so the note stays visible while the AI is writing
+show_review_note("""
+    - **Tasks:** Easy 5 (concise vs. detailed responses).
+    - **Show:** click Generate both and compare words per question, tokens and time.
+""")
 
 # Display the language + difficulty + "Generate both" button
 with st.container(border=True):

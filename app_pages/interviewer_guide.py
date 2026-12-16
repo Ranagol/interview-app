@@ -3,6 +3,7 @@
 import streamlit as st
 from openai import OpenAIError
 
+from components.review_note import show_review_note
 from interview_app.interviewer_guide import send_guide_request
 from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
 from interview_app.shared.models import Criterion
@@ -24,6 +25,12 @@ def show_criterion(criterion: Criterion) -> None:
 
 st.title(":material/assignment: Interviewer guide")
 st.caption("For interviewers: criteria for judging a candidate in the technical and behavioural interview.")
+
+# Called here, not at the end of the file, so the note stays visible while the AI is writing
+show_review_note("""
+    - **Tasks:** Easy 6 (interviewer guidelines), Medium 2 (two JSON formats).
+    - **Show:** generate a guide and point at one technical and one behavioural criterion.
+""")
 
 with st.container(border=True):
     language = st.pills("Language", LANGUAGES, selection_mode="single", default="PHP")

@@ -3,6 +3,7 @@
 import streamlit as st
 from openai import OpenAIError
 
+from components.review_note import show_review_note
 from interview_app.questions import send_request_to_llm
 from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
 from interview_app.shared.models import QuestionSet
@@ -36,6 +37,12 @@ def cached_questions(language: str, difficulty: str, system_prompt: str) -> Ques
 
 st.title(":material/compare: Compare prompts")
 st.caption("Send the same request with different prompting techniques and compare the questions.")
+
+# Called here, not at the end of the file, so the note stays visible while the AI is writing
+show_review_note("""
+    - **Tasks:** required: at least 5 system prompts with different techniques.
+    - **Show:** click Compare, then scroll right through the five columns.
+""")
 
 with st.container(border=True):
     # PHP starts selected, so one click on the button is enough; it can be unselected

@@ -98,6 +98,22 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
     assert ":blue-badge[PHP]" not in badges
 
 
+@pytest.mark.parametrize(
+    "page",
+    [
+        "questions_one_prompt", "questions_compare_prompts", "questions_parameters", "questions_styles",
+        "interviewer_guide", "chatbot", "guardrails",
+    ],
+)
+def test_page_shows_the_review_note_folded(page):
+    app = open_page(page)
+
+    notes = [expander for expander in app.expander if expander.label == "What this page demonstrates"]
+    assert len(notes) == 1
+    assert not notes[0].proto.expanded
+    assert notes[0].markdown[0].value
+
+
 def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):
     app = open_page("questions_one_prompt")
     generate_for_python(app)
