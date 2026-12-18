@@ -11,27 +11,11 @@ from interview_app.shared.models_be import InterviewerGuide, QuestionRequest
 from interview_app.shared.prompts_be import GUIDE_PROMPT
 
 
-# The system prompt with the rules, and the user's choices wrapped in delimiters,
-# the same way the question generator does it.
-def create_guide_messages(request: QuestionRequest) -> list[ChatCompletionMessageParam]:
-    user_prompt = (
-        "<user_input>\n"
-        f"Language: {request.language}\n"
-        f"Difficulty: {request.difficulty}\n"
-        "</user_input>"
-    )
-    return [
-        {"role": "system", "content": GUIDE_PROMPT},
-        {"role": "user", "content": user_prompt},
-    ]
-
-
 # The page calls this. response_format=InterviewerGuide makes the AI answer in that JSON shape,
 # and .parse() checks it. Errors become readable RuntimeErrors, which the page shows.
 def send_guide_request(language: str, difficulty: str) -> InterviewerGuide:
     request = validate_question_parameters(language, difficulty)
     client = create_client()
-
     try:
         response = client.chat.completions.parse(
             model=get_model(),
@@ -51,3 +35,18 @@ def send_guide_request(language: str, difficulty: str) -> InterviewerGuide:
     if guide is None:
         raise RuntimeError("The model returned an empty answer. Please try again.")
     return guide
+
+
+# The system prompt with the rules, and the user's choices wrapped in delimiters,
+# the same way the question generator does it.
+def create_guide_messages(request: QuestionRequest) -> list[ChatCompletionMessageParam]:
+    user_prompt = (
+        "<user_input>\n"
+        f"Language: {request.language}\n"
+        f"Difficulty: {request.difficulty}\n"
+        "</user_input>"
+    )
+    return [
+        {"role": "system", "content": GUIDE_PROMPT},
+        {"role": "user", "content": user_prompt},
+    ]

@@ -64,8 +64,8 @@ class Criterion(BaseModel):
 
 # The AI's answer on the "Interviewer guide" page: exactly 4 technical and 3 behavioural criteria.
 class InterviewerGuide(BaseModel):
-    technical: list[Criterion] = Field(min_length=4, max_length=4)
-    behavioural: list[Criterion] = Field(min_length=3, max_length=3)
+    technical: list[Criterion] = Field(min_length=4, max_length=4) # Exactly 4 technical Criterion
+    behavioural: list[Criterion] = Field(min_length=3, max_length=3) # Exactly 3 behavioural Criterion
 
 
 # The LLM's response to one question request
