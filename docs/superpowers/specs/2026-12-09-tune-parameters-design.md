@@ -5,7 +5,7 @@ Course demonstration: show how LLM settings change the answer to the same task. 
 feature; keep it simple.
 
 ## Goals
-- New page `app_pages/questions_parameters.py` ("Tune parameters", `:material/tune:`), in the nav bar and as a
+- New page `app_pages/tune_parameters.py` ("Tune parameters", `:material/tune:`), in the nav bar and as a
   third card on Home.
 - Shared inputs (languages, difficulty) and one "Generate both" button.
 - Two columns, same prompt (`ROLE_PROMPT`), run one after the other:

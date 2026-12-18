@@ -44,7 +44,7 @@
 ### Task 2: `MODELS` list and the Generate page picker
 
 **Files:**
-- Modify: `src/interview_app/shared/constants.py`, `app_pages/questions_one_prompt.py`
+- Modify: `src/interview_app/shared/constants.py`, `app_pages/generate_questions.py`
 - Test: `tests/test_pages.py`
 
 **Interfaces:**
@@ -56,7 +56,7 @@
   - `test_generate_page_adds_an_env_model_that_is_not_in_the_list`: env `some/other-model` → value is it, and `options[0] == "some/other-model"`.
   - `test_generate_page_uses_the_chosen_model_and_shows_it`: select `anthropic/claude-sonnet-5.5`, generate → recorded model is it; then select another model → captions still contain `Written by anthropic/claude-sonnet-5.5`.
 - [ ] **Step 2:** Run → FAIL (no selectbox).
-- [ ] **Step 3:** `MODELS` in `constants.py`; in `questions_one_prompt.py` a `st.selectbox("Model", options, index=..., key="model")` above Languages, model passed to `send_request_to_llm`, saved in `st.session_state["generated"]["model"]`, and the cost caption prefixed with `Written by {model} · `. "Price unavailable" caption also names the model.
+- [ ] **Step 3:** `MODELS` in `constants.py`; in `generate_questions.py` a `st.selectbox("Model", options, index=..., key="model")` above Languages, model passed to `send_request_to_llm`, saved in `st.session_state["generated"]["model"]`, and the cost caption prefixed with `Written by {model} · `. "Price unavailable" caption also names the model.
 - [ ] **Step 4:** All tests PASS.
 
 ### Task 3: Verify

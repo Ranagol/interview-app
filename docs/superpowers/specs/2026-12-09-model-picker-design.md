@@ -25,7 +25,7 @@ always using `OPENROUTER_MODEL` from `.env`. The `.env` model stays the default.
 - `constants.py`: `MODELS: list[str]` with the 25 IDs.
 - `questions.py`: `send_request_to_llm(..., model: str | None = None)`; `None` → `.env`.
   `generate_questions()`, the Compare and Tune parameters pages are unchanged.
-- `questions_one_prompt.py`: `st.selectbox("Model", ...)` at the top of the card, above Languages; the
+- `generate_questions.py`: `st.selectbox("Model", ...)` at the top of the card, above Languages; the
   chosen model is passed to `send_request_to_llm()` and saved with the result.
 
 ## Tests

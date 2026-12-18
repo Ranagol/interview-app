@@ -21,6 +21,6 @@
 - [ ] Tests (find / missing model / exact cost) → FAIL → implement → PASS
 ### Task 2: Tokens and model in `LLMResponse` — `questions.py`, `tests/test_settings.py`
 - [ ] Extend result test → FAIL → implement → PASS
-### Task 3: Generate page — `app_pages/questions_one_prompt.py`, `tests/test_pages.py`
+### Task 3: Generate page — `app_pages/generate_questions.py`, `tests/test_pages.py`
 - [ ] Page tests (cost shown and kept; price unavailable) → FAIL → implement → PASS
 - [ ] Ruff, hook, real run in headless browser

@@ -14,13 +14,13 @@ load_dotenv()
 
 # Each st.Page is one file in app_pages/
 home_page = st.Page("app_pages/home.py", title="Home", icon=":material/home:", default=True)
-generate_page = st.Page("app_pages/questions_one_prompt.py", title="Generate questions", icon=":material/quiz:")
-compare_page = st.Page("app_pages/questions_compare_prompts.py", title="Compare prompts", icon=":material/compare:")
+generate_page = st.Page("app_pages/generate_questions.py", title="Generate questions", icon=":material/quiz:")
+compare_page = st.Page("app_pages/compare_prompts.py", title="Compare prompts", icon=":material/compare:")
 parameters_page = st.Page(
-    "app_pages/questions_parameters.py", title="Tune parameters", icon=":material/tune:"
+    "app_pages/tune_parameters.py", title="Tune parameters", icon=":material/tune:"
 )
 styles_page = st.Page(
-    "app_pages/questions_styles.py", title="Concise vs. detailed", icon=":material/short_text:"
+    "app_pages/concise_vs_detailed.py", title="Concise vs. detailed", icon=":material/short_text:"
 )
 guide_page = st.Page(
     "app_pages/interviewer_guide.py", title="Interviewer guide", icon=":material/assignment:"

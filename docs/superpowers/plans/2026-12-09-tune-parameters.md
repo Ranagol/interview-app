@@ -26,7 +26,7 @@
 - [ ] Implement → PASS
 
 ### Task 2: Page
-**Files:** `app_pages/questions_parameters.py`, `main.py`, `app_pages/home.py`, `tests/test_pages.py`
+**Files:** `app_pages/tune_parameters.py`, `main.py`, `app_pages/home.py`, `tests/test_pages.py`
 - [ ] Page test: both results stay, 2 calls, custom settings passed → FAIL
 - [ ] Implement page, nav entry, Home card → PASS
 - [ ] Hook, real calls, headless browser check

@@ -65,7 +65,10 @@ if generate:
     else:
         try:
             with st.spinner("Writing your questions..."):
+
+                # Send request to LLM
                 result = send_request_to_llm(language, difficulty, ROLE_PROMPT, model=model)
+
         except RuntimeError as error:
             # Our own readable errors: missing settings or an empty answer
             st.error(str(error), icon=":material/error:")

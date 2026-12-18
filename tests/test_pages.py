@@ -85,7 +85,7 @@ def generate_for_python(app: AppTest) -> None:
 
 
 def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
-    app = open_page("questions_one_prompt")
+    app = open_page("generate_questions")
     generate_for_python(app)
 
     language_pills(app).set_value("PHP").run()  # the user clicks another pill
@@ -101,10 +101,10 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
 @pytest.mark.parametrize(
     ("page", "tasks"),
     [
-        ("questions_one_prompt", ["Required", "Easy 2", "Easy 4", "Medium 3", "Medium 7"]),
-        ("questions_compare_prompts", ["Required"]),
-        ("questions_parameters", ["Easy 8", "Medium 1 (partly done)"]),
-        ("questions_styles", ["Easy 5"]),
+        ("generate_questions", ["Required", "Easy 2", "Easy 4", "Medium 3", "Medium 7"]),
+        ("compare_prompts", ["Required"]),
+        ("tune_parameters", ["Easy 8", "Medium 1 (partly done)"]),
+        ("concise_vs_detailed", ["Easy 5"]),
         ("interviewer_guide", ["Easy 6", "Medium 2"]),
         ("chatbot", ["Required", "Hard 1"]),
         ("guardrails", ["Easy 3"]),
@@ -122,7 +122,7 @@ def test_page_shows_its_own_tasks_in_a_folded_review_note(page, tasks):
 
 
 def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):
-    app = open_page("questions_one_prompt")
+    app = open_page("generate_questions")
     generate_for_python(app)
 
     for number, question in enumerate(FAKE_ANSWER.questions, start=1):
@@ -131,7 +131,7 @@ def test_generate_page_shows_each_question_in_its_own_card(fake_generate_page):
 
 
 def test_generate_page_shows_the_cost_and_keeps_it(fake_generate_page):
-    app = open_page("questions_one_prompt")
+    app = open_page("generate_questions")
     generate_for_python(app)
     language_pills(app).set_value("PHP").run()  # another click
 
@@ -146,7 +146,7 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
         raise RuntimeError("Could not load the price list from OpenRouter.")
 
     with patch("interview_app.shared.pricing.fetch_model_pricing", no_price_list):
-        app = open_page("questions_one_prompt")
+        app = open_page("generate_questions")
         generate_for_python(app)
 
     assert questions_shown(app) == 1
@@ -155,14 +155,14 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
 
 def test_generate_page_starts_on_the_env_model(fake_generate_page, monkeypatch):
     monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-6-luna")
-    app = open_page("questions_one_prompt")
+    app = open_page("generate_questions")
 
     assert app.selectbox(key="model").value == "openai/gpt-6-luna"
 
 
 def test_generate_page_adds_an_env_model_that_is_not_in_the_list(fake_generate_page, monkeypatch):
     monkeypatch.setenv("OPENROUTER_MODEL", "some/other-model")
-    app = open_page("questions_one_prompt")
+    app = open_page("generate_questions")
 
     model_box = app.selectbox(key="model")
     assert model_box.value == "some/other-model"
@@ -170,7 +170,7 @@ def test_generate_page_adds_an_env_model_that_is_not_in_the_list(fake_generate_p
 
 
 def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
-    app = open_page("questions_one_prompt")
+    app = open_page("generate_questions")
     app.selectbox(key="model").set_value("anthropic/claude-sonnet-5.5").run()
     generate_for_python(app)
 
@@ -194,7 +194,7 @@ def test_home_page_shows_the_task_map_with_working_links():
 
 
 def test_compare_page_keeps_questions_without_new_ai_calls(fake_ai):
-    app = open_page("questions_compare_prompts")
+    app = open_page("compare_prompts")
     language_pills(app).set_value("Python").run()
     app.button[0].click().run()  # Compare
     assert len(fake_ai) == 5  # one call per prompt
@@ -214,7 +214,7 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
 
     st.cache_data.clear()
     with patch("interview_app.questions.send_request_to_llm", failing_send_request_to_llm):
-        app = open_page("questions_compare_prompts")
+        app = open_page("compare_prompts")
         language_pills(app).set_value("Python").run()
         app.button[0].click().run()  # Compare: all 5 calls fail
         language_pills(app).set_value("PHP").run()  # the user clicks another pill
@@ -231,7 +231,7 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
         return FAKE_RESULT
 
     with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
-        app = open_page("questions_styles")
+        app = open_page("concise_vs_detailed")
         language_pills(app).set_value("Python").run()
         app.button(key="generate_styles").click().run()
 
@@ -250,7 +250,7 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
 
 @pytest.mark.parametrize(
     "page",
-    ["questions_one_prompt", "questions_compare_prompts", "questions_parameters", "questions_styles", "interviewer_guide"],
+    ["generate_questions", "compare_prompts", "tune_parameters", "concise_vs_detailed", "interviewer_guide"],
 )
 def test_pages_start_with_php_selected(page):
     app = open_page(page)
@@ -258,7 +258,7 @@ def test_pages_start_with_php_selected(page):
 
 
 def test_styles_page_php_can_be_unselected():
-    app = open_page("questions_styles")
+    app = open_page("concise_vs_detailed")
     language_pills(app).set_value(None).run()
     app.button(key="generate_styles").click().run()
     assert any("choose a language" in warning.value for warning in app.warning)
@@ -317,7 +317,7 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
         return FAKE_RESULT
 
     with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
-        app = open_page("questions_parameters")
+        app = open_page("tune_parameters")
         language_pills(app).set_value("Python").run()
         app.button_group(key="reasoning_effort").set_value("high").run()
         app.slider(key="max_tokens").set_value(3000).run()

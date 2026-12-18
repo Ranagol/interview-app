@@ -5,10 +5,10 @@ Edit a task here, and both change.
 """
 
 # The pages, as (file, link text). None means the task is not on one page.
-GENERATE = ("app_pages/questions_one_prompt.py", "Generate questions")
-COMPARE = ("app_pages/questions_compare_prompts.py", "Compare prompts")
-PARAMETERS = ("app_pages/questions_parameters.py", "Tune parameters")
-STYLES = ("app_pages/questions_styles.py", "Concise vs. detailed")
+GENERATE = ("app_pages/generate_questions.py", "Generate questions")
+COMPARE = ("app_pages/compare_prompts.py", "Compare prompts")
+PARAMETERS = ("app_pages/tune_parameters.py", "Tune parameters")
+STYLES = ("app_pages/concise_vs_detailed.py", "Concise vs. detailed")
 GUIDE = ("app_pages/interviewer_guide.py", "Interviewer guide")
 CHATBOT = ("app_pages/chatbot.py", "HR chatbot")
 GUARDRAILS = ("app_pages/guardrails.py", "Guardrails")
