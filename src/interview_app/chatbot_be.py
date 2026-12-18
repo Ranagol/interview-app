@@ -14,6 +14,25 @@ from interview_app.shared.prompts_be import HR_CHAT_PROMPT
 ChatMessage = dict[str, str]
 
 
+# Sends the conversation (ending with the user's newest message) to the LLM 
+def send_chat(old_chat_history: list[ChatMessage]) -> str:
+
+    client = create_client()
+    model = get_model()
+
+    # Unlike the question generator, there is no response_format: a chat reply is free text.
+    response = client.chat.completions.create(
+        model=model,
+        messages=build_chat_messages(old_chat_history),
+        max_tokens=MAX_TOKENS_DEFAULT,  # upper limit for one reply, like on the Generate page
+    )
+    reply = response.choices[0].message.content
+    
+    if not reply:
+        raise RuntimeError("The model returned an empty answer. Please try again.")
+    return reply
+
+
 # This function receives the old chat history, and prepares it for a new sending to the model.
 # To do so, it adds the system prompt at the beginning. Then separates the user and assistant messages.
 # receives the list of all ChatMessages (the conversation so far)
@@ -41,22 +60,3 @@ def build_chat_messages(old_chat_history: list[ChatMessage]) -> list[ChatComplet
         else:
             new_chat_history.append({"role": "assistant", "content": message["content"]})
     return new_chat_history
-
-
-# Sends the conversation (ending with the user's newest message) to the LLM 
-def send_chat(old_chat_history: list[ChatMessage]) -> str:
-
-    client = create_client()
-    model = get_model()
-
-    # Unlike the question generator, there is no response_format: a chat reply is free text.
-    response = client.chat.completions.create(
-        model=model,
-        messages=build_chat_messages(old_chat_history),
-        max_tokens=MAX_TOKENS_DEFAULT,  # upper limit for one reply, like on the Generate page
-    )
-    reply = response.choices[0].message.content
-    
-    if not reply:
-        raise RuntimeError("The model returned an empty answer. Please try again.")
-    return reply

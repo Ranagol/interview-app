@@ -48,8 +48,8 @@ layer that blocks stops the rest:
 
 1. **Input validation**: not empty, at most 500 characters (plain Python)
 2. **Injection keywords**: blocks known attack phrases (plain Python)
-3. **LLM scope**: a second model labels the message as on topic or off topic
-4. **Weak model**: the model that answers (`google/gemini-2.5-flash-lite`, weak on purpose)
+3. **LLM scope**: a second model (`OPENROUTER_GUARD_MODEL` in `.env`) labels the message as on topic or off topic
+4. **Weak model**: the model that answers (`OPENROUTER_WEAK_MODEL` in `.env`, weak on purpose)
 5. **Secret leak check**: blocks an answer that contains the fake secret (plain Python)
 6. **LLM answer check**: the second model checks that the answer stayed on topic
 

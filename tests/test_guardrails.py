@@ -4,14 +4,13 @@ import pytest
 
 from interview_app.guardrails_be import (
     MAX_INPUT_LENGTH,
-    SCOPE_PROMPT,
-    SECRET,
     ask_with_guardrails,
     classify_scope,
     find_injection,
     leaks_secret,
     validate_input,
 )
+from interview_app.shared.prompts_be import SCOPE_PROMPT, SECRET
 
 
 @pytest.fixture
