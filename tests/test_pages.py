@@ -113,7 +113,9 @@ def test_generate_page_keeps_questions_after_another_click(fake_generate_page):
         ("hand_scoring", ["Hard 5"]),
     ],
 )
-def test_page_shows_its_own_tasks_in_a_folded_review_note(page, tasks):
+def test_page_shows_its_own_tasks_in_a_folded_review_note(page, tasks, monkeypatch):
+    # The guardrails page shows the weak model's name; set it here so the test doesn't need .env
+    monkeypatch.setenv("OPENROUTER_WEAK_MODEL", "test-weak-model")
     app = open_page(page)
 
     notes = [expander for expander in app.expander if expander.label == "What this page demonstrates"]
