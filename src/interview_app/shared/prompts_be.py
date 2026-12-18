@@ -73,7 +73,9 @@ Example questions (copy their style and level of detail, not their topics):
 - Medium: A form sometimes saves the same record twice. How would you find the cause and prevent it?
 - Hard: How would you handle user sessions for an app running on several servers behind a load balancer?"""
 
-# Chain-of-Thought: asks the AI to reason step by step before answering.
+# Chain-of-Thought: asks the AI to work through set steps (a plan) before answering.
+# Worded as "plan", not "think step by step / write your reasoning": Claude Sonnet 5.5 refused
+# that wording (finish reason "content_filter"), while gpt-6-luna accepted it.
 COT_PROMPT = """Write exactly 5 interview questions for the programming language and difficulty the user gives.
 
 Difficulty levels:
@@ -85,15 +87,17 @@ Rules:
 - Every question must be about web development with the given language.
 - Do not include answers or hints to the questions.
 
-Think step by step before writing the questions:
+Before writing the questions, plan them:
 1. What does the chosen difficulty mean for the chosen language?
 2. Which web development topics are most important to cover at this level?
 3. How will you spread the 5 questions across different topics?
 
-Write your reasoning in the "reasoning" field first. Then put the 5 questions in the
+Write this short plan in the "reasoning" field first. Then put the 5 questions in the
 "questions" field, one question per item, without numbering."""
 
-# Self-critique: asks the AI to write a draft, review it, then improve it.
+# Self-critique: asks the AI to write a draft, check it, then improve it.
+# The AI only reports what it changed, not the draft itself: Claude Sonnet 5.5 refused every
+# wording that asked it to write out the draft and its review (finish reason "content_filter").
 SELF_CRITIQUE_PROMPT = """Write exactly 5 interview questions for the programming language and difficulty the user gives.
 
 Difficulty levels:
@@ -105,12 +109,14 @@ Rules:
 - Every question must be about web development with the given language.
 - Do not include answers or hints to the questions.
 
-Work in three steps and write all three in your answer, in this order:
-1. In the "reasoning" field, under the heading "## Draft": a first version of the 5 questions.
-2. In the "reasoning" field, under the heading "## Critique": review the draft. Does every
-   question match the difficulty? Is each one about web development? Are any two questions
-   too similar? Write down what to improve.
-3. In the "questions" field: the 5 improved questions, one question per item, without numbering."""
+First write a version of the 5 questions, then check it:
+- Does every question match the difficulty?
+- Is each one about web development?
+- Are any two questions too similar?
+Improve the questions where the check finds a problem.
+
+In the "reasoning" field, write a short list of what you changed and why.
+Put the 5 improved questions in the "questions" field, one question per item, without numbering."""
 
 # Question styles for the "Concise vs. detailed" page. One of them is added to the end of
 # ROLE_PROMPT, so the two requests differ only in this one instruction about question length.
