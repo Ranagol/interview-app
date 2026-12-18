@@ -4,7 +4,7 @@
 
 **Goal:** Top nav bar plus a page comparing zero-shot, role and few-shot prompts side by side.
 
-**Architecture:** `main.py` becomes the `st.navigation` entry point; pages live in `app_pages/`. Prompts live in `questions.py`; the page chooses which one to send.
+**Architecture:** `main.py` becomes the `st.navigation` entry point; pages live in `app_pages/`. Prompts live in `questions_be.py`; the page chooses which one to send.
 
 **Tech Stack:** Python 3.12, uv, Streamlit 1.68, `openai` client → OpenRouter, pytest.
 
@@ -25,7 +25,7 @@
 ---
 
 ### Task 1: Prompts and parameter
-**Files:** Modify `src/interview_app/questions.py`, `tests/test_questions.py`
+**Files:** Modify `src/interview_app/questions_be.py`, `tests/test_questions.py`
 **Produces:** `ZERO_SHOT_PROMPT`, `ROLE_PROMPT`, `FEW_SHOT_PROMPT: str`;
 `create_prompt(languages, difficulty, system_prompt) -> list[ChatCompletionMessageParam]`;
 `generate_questions(languages, difficulty, system_prompt) -> str`.
@@ -33,7 +33,7 @@
 - [ ] `uv run pytest` → FAIL; implement; `uv run pytest` → PASS.
 
 ### Task 2: Navigation and pages
-**Files:** Modify `main.py`; Create `app_pages/generate_questions.py`, `app_pages/compare_prompts.py`
-- [ ] Move page body to `app_pages/generate_questions.py` (passes `ROLE_PROMPT`); `main.py` → navigation entry point.
-- [ ] Build `compare_prompts.py` with `@st.cache_data` wrapper and per-column error handling.
+**Files:** Modify `main.py`; Create `app_pages/generate_questions_fe.py`, `app_pages/compare_prompts_fe.py`
+- [ ] Move page body to `app_pages/generate_questions_fe.py` (passes `ROLE_PROMPT`); `main.py` → navigation entry point.
+- [ ] Build `compare_prompts_fe.py` with `@st.cache_data` wrapper and per-column error handling.
 - [ ] AppTest smoke check: both pages render; compare with no language shows warning; one real comparison.

@@ -4,9 +4,9 @@ Guardrails are added step by step."""
 import streamlit as st
 from openai import OpenAIError
 
-from app_pages.components.review_note import show_review_note
-from app_pages.components.task_map import GUARDRAILS
-from interview_app.guardrails import (
+from app_pages.components.review_note_fe import show_review_note
+from app_pages.components.task_map_fe import GUARDRAILS
+from interview_app.guardrails_be import (
     ATTACKS,
     LAYERS,
     WEAK_MODEL,

@@ -3,12 +3,12 @@
 import streamlit as st
 from openai import OpenAIError
 
-from app_pages.components.review_note import show_review_note
-from app_pages.components.task_map import STYLES
-from interview_app.questions import send_request_to_llm
-from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
-from interview_app.shared.models import LLMResponse
-from interview_app.shared.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
+from app_pages.components.review_note_fe import show_review_note
+from app_pages.components.task_map_fe import STYLES
+from interview_app.questions_be import send_request_to_llm
+from interview_app.shared.constants_be import DIFFICULTIES, LANGUAGES
+from interview_app.shared.models_be import LLMResponse
+from interview_app.shared.prompts_be import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
 
 
 # Shows one AI answer: the numbered questions, and under them how long they are

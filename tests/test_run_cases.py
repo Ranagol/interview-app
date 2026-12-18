@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import pytest
 
-from interview_app.shared.models import LLMResponse, ModelPricing, QuestionSet
+from interview_app.shared.models_be import LLMResponse, ModelPricing, QuestionSet
 
 # evaluation/ is a folder of scripts, not a package, so the script is loaded from its path
 SCRIPT = Path(__file__).parent.parent / "evaluation" / "run_cases.py"

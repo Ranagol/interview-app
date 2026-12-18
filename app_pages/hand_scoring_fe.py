@@ -5,8 +5,8 @@ All the logic (which item is next, saving, comparing) is in evaluation/hand_scor
 
 import streamlit as st
 
-from app_pages.components.review_note import show_review_note
-from app_pages.components.task_map import HAND_SCORING
+from app_pages.components.review_note_fe import show_review_note
+from app_pages.components.task_map_fe import HAND_SCORING
 from evaluation.hand_scoring import (
     agreement_summary,
     compare_with_judge,

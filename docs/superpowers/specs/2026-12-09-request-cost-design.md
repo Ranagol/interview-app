@@ -16,8 +16,8 @@ endpoint (https://openrouter.ai/api/v1/models). Generate page only.
 - Not handled: the higher price tier above 272,000 input tokens (the app uses ~400).
 
 ## Design
-- `models.py`: `ModelPricing` (prompt, completion: Decimal per token), `CostBreakdown`;
+- `models_be.py`: `ModelPricing` (prompt, completion: Decimal per token), `CostBreakdown`;
   `LLMResponse` gains `input_tokens` and `model`.
-- `pricing.py` (no Streamlit): `find_model_pricing(models_json, model)`,
+- `pricing_be.py` (no Streamlit): `find_model_pricing(models_json, model)`,
   `fetch_model_pricing(model)` (errors → RuntimeError), `calculate_cost(...)`.
-- `generate_questions.py`: uses `send_request_to_llm()`; cost saved in session state with the questions.
+- `generate_questions_fe.py`: uses `send_request_to_llm()`; cost saved in session state with the questions.

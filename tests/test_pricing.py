@@ -4,8 +4,8 @@ from decimal import Decimal
 
 import pytest
 
-from interview_app.shared.models import ModelPricing
-from interview_app.shared.pricing import calculate_cost, find_model_pricing
+from interview_app.shared.models_be import ModelPricing
+from interview_app.shared.pricing_be import calculate_cost, find_model_pricing
 
 # Shaped like OpenRouter's https://openrouter.ai/api/v1/models answer (prices in USD per token)
 MODELS_JSON = {

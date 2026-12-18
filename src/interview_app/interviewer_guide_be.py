@@ -4,11 +4,11 @@ from openai import LengthFinishReasonError
 from openai.types.chat import ChatCompletionMessageParam
 from pydantic import ValidationError
 
-from interview_app.questions import validate_question_parameters
-from interview_app.shared.client_creator import create_client, get_model
-from interview_app.shared.constants import GUIDE_MAX_TOKENS
-from interview_app.shared.models import InterviewerGuide, QuestionRequest
-from interview_app.shared.prompts import GUIDE_PROMPT
+from interview_app.questions_be import validate_question_parameters
+from interview_app.shared.client_creator_be import create_client, get_model
+from interview_app.shared.constants_be import GUIDE_MAX_TOKENS
+from interview_app.shared.models_be import InterviewerGuide, QuestionRequest
+from interview_app.shared.prompts_be import GUIDE_PROMPT
 
 
 # The system prompt with the rules, and the user's choices wrapped in delimiters,

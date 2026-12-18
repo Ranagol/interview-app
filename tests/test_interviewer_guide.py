@@ -1,9 +1,9 @@
 import pytest
 from pydantic import ValidationError
 
-from interview_app.interviewer_guide import create_guide_messages, send_guide_request
-from interview_app.shared.models import Criterion, InterviewerGuide, QuestionRequest
-from interview_app.shared.prompts import GUIDE_PROMPT
+from interview_app.interviewer_guide_be import create_guide_messages, send_guide_request
+from interview_app.shared.models_be import Criterion, InterviewerGuide, QuestionRequest
+from interview_app.shared.prompts_be import GUIDE_PROMPT
 
 CRITERION = Criterion(
     name="Security awareness",

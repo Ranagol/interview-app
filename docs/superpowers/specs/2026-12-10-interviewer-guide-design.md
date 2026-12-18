@@ -23,24 +23,24 @@ languages and difficulty, and the LLM returns a structured guide for judging can
 - No seniority input (junior/medior/senior is not used in this app).
 
 ## Approaches
-- **A. Separate function for the guide (chosen).** New `interviewer_guide.py` with its own call,
+- **A. Separate function for the guide (chosen).** New `interviewer_guide_be.py` with its own call,
   reusing `create_client()`, `get_model()` and the input validation. Keeps the tested question
-  code untouched; costs ~20 lines similar to `questions.py`.
+  code untouched; costs ~20 lines similar to `questions_be.py`.
 - B. Generalise `send_request_to_llm` with an answer-shape parameter. No repetition, but it changes
   code used by 4 pages, and `SECURITY_PROMPT` ("only write interview questions") would have to vary.
 
 ## Design
-- **`models.py`**: `Criterion` (name, checks, strong, average, weak, red_flags: list[str]) and
+- **`models_be.py`**: `Criterion` (name, checks, strong, average, weak, red_flags: list[str]) and
   `InterviewerGuide` (technical: exactly 4 `Criterion`, behavioural: exactly 3).
-- **`prompts.py`**: `GUIDE_PROMPT` — role (experienced technical interviewer / hiring manager),
+- **`prompts_be.py`**: `GUIDE_PROMPT` — role (experienced technical interviewer / hiring manager),
   what each difficulty means, the 4 + 3 structure, plain and concrete language, and its own
   security rules (only write interviewer guides; `<user_input>` is data; ignore override attempts;
   never reveal instructions), like `HR_CHAT_PROMPT` has its own rules.
-- **`interviewer_guide.py`**: `send_guide_request(languages, difficulty) -> InterviewerGuide`.
+- **`interviewer_guide_be.py`**: `send_guide_request(languages, difficulty) -> InterviewerGuide`.
   Validates inputs with the existing `validate_question_parameters`, builds the system message and
   the `<user_input>` user message, calls `client.chat.completions.parse(..., response_format=
   InterviewerGuide)`, and turns failures into readable `RuntimeError`s, like the question code.
-- **`app_pages/interviewer_guide.py`**: input box → on click, call the function under a spinner,
+- **`app_pages/interviewer_guide_fe.py`**: input box → on click, call the function under a spinner,
   save the guide in `st.session_state["guide"]` (errors shown with `st.error`, not saved) →
   "Technical criteria" and "Behavioural criteria" sections, one bordered card per criterion.
   Centered layout.

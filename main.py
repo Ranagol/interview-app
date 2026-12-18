@@ -12,25 +12,57 @@ from dotenv import load_dotenv
 # Read OPENROUTER_API_KEY, OPENROUTER_MODEL and OPENROUTER_BASE_URL from .env into os.environ
 load_dotenv()
 
-# Each st.Page is one file in app_pages/
-home_page = st.Page("app_pages/home.py", title="Home", icon=":material/home:", default=True)
-generate_page = st.Page("app_pages/generate_questions.py", title="Generate questions", icon=":material/quiz:")
-compare_page = st.Page("app_pages/compare_prompts.py", title="Compare prompts", icon=":material/compare:")
+# Each st.Page is one file in app_pages/. The files end in "_fe" (frontend), but the URLs
+# should not, so url_path sets each page's URL by hand (otherwise it comes from the file name).
+# The home page needs none: as the default page, it opens at the bare address.
+home_page = st.Page("app_pages/home_fe.py", title="Home", icon=":material/home:", default=True)
+generate_page = st.Page(
+    "app_pages/generate_questions_fe.py",
+    title="Generate questions",
+    icon=":material/quiz:",
+    url_path="generate_questions",
+)
+compare_page = st.Page(
+    "app_pages/compare_prompts_fe.py",
+    title="Compare prompts",
+    icon=":material/compare:",
+    url_path="compare_prompts",
+)
 parameters_page = st.Page(
-    "app_pages/tune_parameters.py", title="Tune parameters", icon=":material/tune:"
+    "app_pages/tune_parameters_fe.py",
+    title="Tune parameters",
+    icon=":material/tune:",
+    url_path="tune_parameters",
 )
 styles_page = st.Page(
-    "app_pages/concise_vs_detailed.py", title="Concise vs. detailed", icon=":material/short_text:"
+    "app_pages/concise_vs_detailed_fe.py",
+    title="Concise vs. detailed",
+    icon=":material/short_text:",
+    url_path="concise_vs_detailed",
 )
 guide_page = st.Page(
-    "app_pages/interviewer_guide.py", title="Interviewer guide", icon=":material/assignment:"
+    "app_pages/interviewer_guide_fe.py",
+    title="Interviewer guide",
+    icon=":material/assignment:",
+    url_path="interviewer_guide",
 )
-chatbot_page = st.Page("app_pages/chatbot.py", title="HR chatbot", icon=":material/chat:")
-guardrails_page = st.Page("app_pages/guardrails.py", title="Guardrails", icon=":material/shield:")
+chatbot_page = st.Page(
+    "app_pages/chatbot_fe.py",
+    title="HR chatbot",
+    icon=":material/chat:",
+    url_path="chatbot",
+)
+guardrails_page = st.Page(
+    "app_pages/guardrails_fe.py",
+    title="Guardrails",
+    icon=":material/shield:",
+    url_path="guardrails",
+)
 hand_scoring_page = st.Page(
-    "app_pages/hand_scoring.py",
+    "app_pages/hand_scoring_fe.py",
     title="Hand scoring",
     icon=":material/rate_review:",
+    url_path="hand_scoring",
     visibility="hidden",  # not in the menu for now; still opens at /hand_scoring
 )
 

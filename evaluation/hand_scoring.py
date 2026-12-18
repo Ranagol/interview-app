@@ -1,4 +1,4 @@
-"""Evaluation: the logic of the Hand scoring page (app_pages/hand_scoring.py).
+"""Evaluation: the logic of the Hand scoring page (app_pages/hand_scoring_fe.py).
 
 You score question sets yourself, blind (the judge's scores are never shown while scoring),
 then your scores are compared with the judge's.

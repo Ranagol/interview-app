@@ -8,7 +8,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from interview_app.shared.models import (
+from interview_app.shared.models_be import (
     Criterion,
     InterviewerGuide,
     LLMResponse,
@@ -16,7 +16,7 @@ from interview_app.shared.models import (
     ModelSettings,
     QuestionSet,
 )
-from interview_app.shared.prompts import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
+from interview_app.shared.prompts_be import CONCISE_STYLE, DETAILED_STYLE, ROLE_PROMPT
 
 MAIN = str(Path(__file__).parent.parent / "main.py")
 FAKE_ANSWER = QuestionSet(questions=["Q1?", "Q2?", "Q3?", "Q4?", "Q5?"])
@@ -37,13 +37,13 @@ def fake_ai():
         return FAKE_RESULT
 
     st.cache_data.clear()  # the compare page's cache must not keep answers from other tests
-    with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
+    with patch("interview_app.questions_be.send_request_to_llm", fake_send_request_to_llm):
         yield calls
 
 
 def open_page(page: str) -> AppTest:
     app = AppTest.from_file(MAIN).run()
-    app.switch_page(f"app_pages/{page}.py").run()
+    app.switch_page(f"app_pages/{page}_fe.py").run()
     return app
 
 
@@ -68,8 +68,8 @@ def fake_generate_page():
 
     st.cache_data.clear()  # the page caches the price list
     with (
-        patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm),
-        patch("interview_app.shared.pricing.fetch_model_pricing", lambda model: FAKE_PRICING),
+        patch("interview_app.questions_be.send_request_to_llm", fake_send_request_to_llm),
+        patch("interview_app.shared.pricing_be.fetch_model_pricing", lambda model: FAKE_PRICING),
     ):
         yield calls
 
@@ -145,7 +145,7 @@ def test_generate_page_shows_questions_even_if_the_price_is_unavailable(fake_gen
     def no_price_list(model):
         raise RuntimeError("Could not load the price list from OpenRouter.")
 
-    with patch("interview_app.shared.pricing.fetch_model_pricing", no_price_list):
+    with patch("interview_app.shared.pricing_be.fetch_model_pricing", no_price_list):
         app = open_page("generate_questions")
         generate_for_python(app)
 
@@ -213,7 +213,7 @@ def test_compare_page_does_not_retry_failed_calls_on_every_click():
         raise RuntimeError("Something went wrong.")
 
     st.cache_data.clear()
-    with patch("interview_app.questions.send_request_to_llm", failing_send_request_to_llm):
+    with patch("interview_app.questions_be.send_request_to_llm", failing_send_request_to_llm):
         app = open_page("compare_prompts")
         language_pills(app).set_value("Python").run()
         app.button[0].click().run()  # Compare: all 5 calls fail
@@ -230,7 +230,7 @@ def test_styles_page_sends_concise_and_detailed_prompts_and_keeps_results():
         prompts.append(system_prompt)
         return FAKE_RESULT
 
-    with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
+    with patch("interview_app.questions_be.send_request_to_llm", fake_send_request_to_llm):
         app = open_page("concise_vs_detailed")
         language_pills(app).set_value("Python").run()
         app.button(key="generate_styles").click().run()
@@ -283,7 +283,7 @@ def test_guide_page_shows_7_criteria_and_keeps_them():
         calls.append((language, difficulty))
         return FAKE_GUIDE
 
-    with patch("interview_app.interviewer_guide.send_guide_request", fake_send_guide_request):
+    with patch("interview_app.interviewer_guide_be.send_guide_request", fake_send_guide_request):
         app = open_page("interviewer_guide")
         app.button(key="generate_guide").click().run()
         language_pills(app).set_value("Python").run()  # another click afterwards
@@ -298,7 +298,7 @@ def test_guide_page_warns_without_language_and_shows_errors():
     def failing_send_guide_request(language, difficulty):
         raise RuntimeError("The model returned an empty answer. Please try again.")
 
-    with patch("interview_app.interviewer_guide.send_guide_request", failing_send_guide_request):
+    with patch("interview_app.interviewer_guide_be.send_guide_request", failing_send_guide_request):
         app = open_page("interviewer_guide")
         language_pills(app).set_value(None).run()
         app.button(key="generate_guide").click().run()
@@ -316,7 +316,7 @@ def test_parameters_page_runs_default_and_custom_settings_and_keeps_results():
         calls.append(settings)
         return FAKE_RESULT
 
-    with patch("interview_app.questions.send_request_to_llm", fake_send_request_to_llm):
+    with patch("interview_app.questions_be.send_request_to_llm", fake_send_request_to_llm):
         app = open_page("tune_parameters")
         language_pills(app).set_value("Python").run()
         app.button_group(key="reasoning_effort").set_value("high").run()
@@ -355,7 +355,7 @@ def fake_chat():
         calls.append([dict(message) for message in history])
         return f"Answer {len(calls)}"
 
-    with patch("interview_app.chatbot.send_chat", fake_send_chat):
+    with patch("interview_app.chatbot_be.send_chat", fake_send_chat):
         yield calls
 
 
@@ -381,7 +381,7 @@ def test_chatbot_removes_the_message_when_the_request_fails():
     def failing_send_chat(history):
         raise RuntimeError("Something went wrong.")
 
-    with patch("interview_app.chatbot.send_chat", failing_send_chat):
+    with patch("interview_app.chatbot_be.send_chat", failing_send_chat):
         app = open_page("chatbot")
         send_message(app, "How do I prepare?")
 

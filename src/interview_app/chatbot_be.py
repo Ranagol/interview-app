@@ -5,9 +5,9 @@ Contains no Streamlit code; the page keeps the conversation in st.session_state.
 #that goes to and comes from the model. 
 from openai.types.chat import ChatCompletionMessageParam
 
-from interview_app.shared.client_creator import create_client, get_model
-from interview_app.shared.constants import MAX_TOKENS_DEFAULT
-from interview_app.shared.prompts import HR_CHAT_PROMPT
+from interview_app.shared.client_creator_be import create_client, get_model
+from interview_app.shared.constants_be import MAX_TOKENS_DEFAULT
+from interview_app.shared.prompts_be import HR_CHAT_PROMPT
 
 # One message of the conversation. Example:
 # message: ChatMessage = {"role": "user", "content": "Hi, I'm Sam."}

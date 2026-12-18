@@ -5,14 +5,14 @@ Edit a task here, and both change.
 """
 
 # The pages, as (file, link text). None means the task is not on one page.
-GENERATE = ("app_pages/generate_questions.py", "Generate questions")
-COMPARE = ("app_pages/compare_prompts.py", "Compare prompts")
-PARAMETERS = ("app_pages/tune_parameters.py", "Tune parameters")
-STYLES = ("app_pages/concise_vs_detailed.py", "Concise vs. detailed")
-GUIDE = ("app_pages/interviewer_guide.py", "Interviewer guide")
-CHATBOT = ("app_pages/chatbot.py", "HR chatbot")
-GUARDRAILS = ("app_pages/guardrails.py", "Guardrails")
-HAND_SCORING = ("app_pages/hand_scoring.py", "Hand scoring")  # hidden from the menu, but the link works
+GENERATE = ("app_pages/generate_questions_fe.py", "Generate questions")
+COMPARE = ("app_pages/compare_prompts_fe.py", "Compare prompts")
+PARAMETERS = ("app_pages/tune_parameters_fe.py", "Tune parameters")
+STYLES = ("app_pages/concise_vs_detailed_fe.py", "Concise vs. detailed")
+GUIDE = ("app_pages/interviewer_guide_fe.py", "Interviewer guide")
+CHATBOT = ("app_pages/chatbot_fe.py", "HR chatbot")
+GUARDRAILS = ("app_pages/guardrails_fe.py", "Guardrails")
+HAND_SCORING = ("app_pages/hand_scoring_fe.py", "Hand scoring")  # hidden from the menu, but the link works
 
 # One row: (task as written in TASKS.md, page)
 REQUIRED = [

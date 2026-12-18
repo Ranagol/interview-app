@@ -2,8 +2,8 @@
 
 import pytest
 
-from interview_app.chatbot import build_chat_messages, send_chat
-from interview_app.shared.prompts import HR_CHAT_PROMPT
+from interview_app.chatbot_be import build_chat_messages, send_chat
+from interview_app.shared.prompts_be import HR_CHAT_PROMPT
 
 # A conversation after one full turn, plus the user's next question
 HISTORY = [

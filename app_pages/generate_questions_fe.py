@@ -5,16 +5,16 @@ import os
 import streamlit as st
 from openai import OpenAIError
 
-from app_pages.components.review_note import show_review_note
-from app_pages.components.task_map import GENERATE
-from interview_app.questions import send_request_to_llm
-from interview_app.shared.constants import DIFFICULTIES, LANGUAGES, MODELS
+from app_pages.components.review_note_fe import show_review_note
+from app_pages.components.task_map_fe import GENERATE
+from interview_app.questions_be import send_request_to_llm
+from interview_app.shared.constants_be import DIFFICULTIES, LANGUAGES, MODELS
 
 # Import the models, the button options, the prompt, the pricing functions,
 # and the function that calls the AI
-from interview_app.shared.models import CostBreakdown, ModelPricing
-from interview_app.shared.pricing import calculate_cost, fetch_model_pricing
-from interview_app.shared.prompts import ROLE_PROMPT
+from interview_app.shared.models_be import CostBreakdown, ModelPricing
+from interview_app.shared.pricing_be import calculate_cost, fetch_model_pricing
+from interview_app.shared.prompts_be import ROLE_PROMPT
 
 
 # The price list rarely changes, so it is downloaded at most once an hour.

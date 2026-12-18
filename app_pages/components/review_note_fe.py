@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from app_pages.components.task_map import OPTIONAL, REQUIRED
+from app_pages.components.task_map_fe import OPTIONAL, REQUIRED
 
 
 def show_review_note(page: tuple[str, str]) -> None:

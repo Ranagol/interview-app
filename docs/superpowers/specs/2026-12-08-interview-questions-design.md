@@ -17,11 +17,11 @@ Code must stay simple.
 
 ## Approaches
 - **A. Everything in `main.py`** — simplest, but prompt logic is mixed with UI and hard to test.
-- **B. Logic module + thin UI (chosen)** — `questions.py` holds prompts and the API call, `main.py`
+- **B. Logic module + thin UI (chosen)** — `questions_be.py` holds prompts and the API call, `main.py`
   is the page only. Same size, clearer separation, prompt logic is testable. Picked by the user.
 
 ## Design
-**`src/interview_app/questions.py`** (no Streamlit imports)
+**`src/interview_app/questions_be.py`** (no Streamlit imports)
 - `LANGUAGES` — fixed list: PHP, JavaScript, TypeScript, Python, Java, C#, Go, Ruby.
 - `DIFFICULTIES` — `["Easy", "Medium", "Hard"]`.
 - `SYSTEM_PROMPT` — the rules: act as a web developer interviewer; return exactly 5 questions as a

@@ -5,7 +5,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
-from interview_app.shared.constants import (
+from interview_app.shared.constants_be import (
     MAX_TOKENS_DEFAULT,
     MAX_TOKENS_HIGHEST,
     MAX_TOKENS_LOWEST,

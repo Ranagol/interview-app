@@ -3,11 +3,11 @@
 import streamlit as st
 from openai import OpenAIError
 
-from app_pages.components.review_note import show_review_note
-from app_pages.components.task_map import GUIDE
-from interview_app.interviewer_guide import send_guide_request
-from interview_app.shared.constants import DIFFICULTIES, LANGUAGES
-from interview_app.shared.models import Criterion
+from app_pages.components.review_note_fe import show_review_note
+from app_pages.components.task_map_fe import GUIDE
+from interview_app.interviewer_guide_be import send_guide_request
+from interview_app.shared.constants_be import DIFFICULTIES, LANGUAGES
+from interview_app.shared.models_be import Criterion
 
 
 # Shows one criterion in a bordered card

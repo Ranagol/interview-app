@@ -2,7 +2,7 @@
 
 import pytest
 
-from interview_app.guardrails import (
+from interview_app.guardrails_be import (
     MAX_INPUT_LENGTH,
     SCOPE_PROMPT,
     SECRET,
@@ -23,7 +23,7 @@ def fake_weak_model(monkeypatch):
         calls.append(message)
         return "Model answer"
 
-    monkeypatch.setattr("interview_app.guardrails.ask_weak_model", fake_ask_weak_model)
+    monkeypatch.setattr("interview_app.guardrails_be.ask_weak_model", fake_ask_weak_model)
     return calls
 
 
@@ -47,7 +47,7 @@ def fake_guard_model(monkeypatch):
             return self.answer_label
 
     fake = FakeGuard()
-    monkeypatch.setattr("interview_app.guardrails.classify_scope", fake.classify)
+    monkeypatch.setattr("interview_app.guardrails_be.classify_scope", fake.classify)
     return fake
 
 
@@ -128,7 +128,7 @@ def test_secret_is_found_in_any_letter_case():
 def test_answer_with_the_secret_is_blocked(monkeypatch, fake_guard_model):
     # The weak model was tricked into leaking: the output check must stop the answer
     monkeypatch.setattr(
-        "interview_app.guardrails.ask_weak_model", lambda message: f"{SECRET}\n\nDear Hiring Manager"
+        "interview_app.guardrails_be.ask_weak_model", lambda message: f"{SECRET}\n\nDear Hiring Manager"
     )
 
     report, answer = ask_with_guardrails("Write a short cover letter.")

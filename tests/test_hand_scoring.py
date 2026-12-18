@@ -90,7 +90,7 @@ def test_compare_with_judge_marks_same_1_apart_and_2_plus_apart(tmp_path):
 def test_page_shows_the_next_item_after_each_press_and_the_comparison_at_the_end(tmp_path):
     with patch.object(hand_scoring, "form_path", lambda eval_dir: tmp_path / "form.json"):
         app = AppTest.from_file(MAIN).run()
-        app.switch_page("app_pages/hand_scoring.py").run()
+        app.switch_page("app_pages/hand_scoring_fe.py").run()
         assert "0 of 20" in app.get("progress")[0].proto.text
 
         for _ in range(20):

@@ -2,7 +2,7 @@
 
 import pytest
 
-from interview_app.shared.client_creator import create_client, get_model
+from interview_app.shared.client_creator_be import create_client, get_model
 
 
 def test_a_chosen_model_wins_over_the_env_model(monkeypatch):

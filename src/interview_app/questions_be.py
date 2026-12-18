@@ -6,10 +6,10 @@ from openai import LengthFinishReasonError, OpenAI, omit
 from openai.types.chat import ChatCompletionMessageParam, ParsedChatCompletion
 from pydantic import ValidationError
 
-from interview_app.shared.client_creator import create_client, get_model
-from interview_app.shared.constants import MAX_TOKENS_DEFAULT
-from interview_app.shared.models import LLMResponse, ModelSettings, QuestionRequest, QuestionSet
-from interview_app.shared.prompts import SECURITY_PROMPT
+from interview_app.shared.client_creator_be import create_client, get_model
+from interview_app.shared.constants_be import MAX_TOKENS_DEFAULT
+from interview_app.shared.models_be import LLMResponse, ModelSettings, QuestionRequest, QuestionSet
+from interview_app.shared.prompts_be import SECURITY_PROMPT
 
 
 # This is the main function that the pages call to get questions from the LLM.

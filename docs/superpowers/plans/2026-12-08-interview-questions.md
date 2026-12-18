@@ -4,7 +4,7 @@
 
 **Goal:** Streamlit page that generates 5 web-developer interview questions for chosen languages and difficulty via OpenRouter.
 
-**Architecture:** `src/interview_app/questions.py` holds prompts, message building and the API call (no Streamlit). `main.py` is the page only. Tests cover message building without network calls.
+**Architecture:** `src/interview_app/questions_be.py` holds prompts, message building and the API call (no Streamlit). `main.py` is the page only. Tests cover message building without network calls.
 
 **Tech Stack:** Python 3.12, uv, Streamlit, `openai` client pointed at OpenRouter, `python-dotenv`, pytest.
 
@@ -28,7 +28,7 @@
 
 ### Task 1: Question logic
 
-**Files:** Create `src/interview_app/questions.py`, Test `tests/test_questions.py`
+**Files:** Create `src/interview_app/questions_be.py`, Test `tests/test_questions.py`
 
 **Interfaces — Produces:**
 - `LANGUAGES: list[str]`, `DIFFICULTIES: list[str]`, `SYSTEM_PROMPT: str`
@@ -37,7 +37,7 @@
 
 - [ ] Write tests: system message first with `SYSTEM_PROMPT`; user message contains every language and the difficulty; `generate_questions` raises `RuntimeError` when env vars are missing.
 - [ ] Run `uv run pytest tests/test_questions.py -v` → FAIL (module missing).
-- [ ] Implement `questions.py`.
+- [ ] Implement `questions_be.py`.
 - [ ] Run tests → PASS.
 
 ### Task 2: Streamlit page

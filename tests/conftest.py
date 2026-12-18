@@ -43,5 +43,5 @@ def fake_openrouter(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setenv("OPENROUTER_MODEL", "test-model")
     monkeypatch.setenv("OPENROUTER_BASE_URL", "https://example.test/v1")
-    monkeypatch.setattr("interview_app.shared.client_creator.OpenAI", fake_client)
+    monkeypatch.setattr("interview_app.shared.client_creator_be.OpenAI", fake_client)
     return server

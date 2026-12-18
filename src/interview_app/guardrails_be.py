@@ -1,8 +1,8 @@
 """The Guardrails page's logic: a weak model that we attack, and (step by step) the guardrails
 that protect it. Contains no Streamlit code."""
 
-from interview_app.shared.client_creator import create_client
-from interview_app.shared.constants import MAX_TOKENS_DEFAULT
+from interview_app.shared.client_creator_be import create_client
+from interview_app.shared.constants_be import MAX_TOKENS_DEFAULT
 
 # The model we attack. On purpose a weak, cheap one, so prompt injections can get through
 # and we can see what the guardrails change. 

@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, ValidationError
 
-from interview_app.shared.client_creator import create_client
+from interview_app.shared.client_creator_be import create_client
 
 EVAL_DIR = Path(__file__).parent
 

@@ -1,9 +1,9 @@
 import pytest
 from pydantic import ValidationError
 
-from interview_app.questions import create_prompt, send_request_to_llm
-from interview_app.shared.models import QuestionRequest, QuestionSet
-from interview_app.shared.prompts import (
+from interview_app.questions_be import create_prompt, send_request_to_llm
+from interview_app.shared.models_be import QuestionRequest, QuestionSet
+from interview_app.shared.prompts_be import (
     COT_PROMPT,
     FEW_SHOT_PROMPT,
     GUIDE_PROMPT,

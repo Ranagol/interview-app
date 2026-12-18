@@ -4,7 +4,7 @@ LLM settings, models) and the limits for max tokens. To add or remove a choice, 
 from typing import Literal, get_args
 
 # The allowed values as types. Literal means "only exactly these strings";
-# the Pydantic models in models.py use these to validate requests.
+# the Pydantic models in models_be.py use these to validate requests.
 Language = Literal["PHP", "JavaScript", "TypeScript", "Python", "Ruby"]
 Difficulty = Literal["Easy", "Medium", "Hard"]
 
@@ -24,7 +24,7 @@ VERBOSITIES: list[str] = list(get_args(Verbosity))
 # Max tokens: the upper limit for one answer, including the model's hidden reasoning.
 MAX_TOKENS_DEFAULT = 2000  # used when nothing else is chosen; leaves room for the reasoning prompts
 MAX_TOKENS_LOWEST = 100    # the "Tune parameters" slider's range,
-MAX_TOKENS_HIGHEST = 8000  # also enforced by ModelSettings in models.py
+MAX_TOKENS_HIGHEST = 8000  # also enforced by ModelSettings in models_be.py
 GUIDE_MAX_TOKENS = 4000    # the interviewer guide (7 criteria) is much longer than 5 questions
 
 # The models for the Generate page's dropdown. Only models that support structured outputs

@@ -1,11 +1,11 @@
 """Page: the home page, with a map of the course tasks for the review demo.
 
-Each table row is one task and the page where it is shown. The tasks are in app_pages/components/task_map.py.
+Each table row is one task and the page where it is shown. The tasks are in app_pages/components/task_map_fe.py.
 """
 
 import streamlit as st
 
-from app_pages.components.task_map import OPTIONAL, REQUIRED
+from app_pages.components.task_map_fe import OPTIONAL, REQUIRED
 
 PAGE_WIDTH = 860  # pixels: wider than the "centered" layout, narrower than "wide"
 COLUMN_WIDTHS = [13, 4]  # the original task texts are long, so they get the most room

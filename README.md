@@ -31,8 +31,8 @@ change the answers, an HR chatbot, and a guardrails experiment.
 
 ## How it works
 
-1. The page checks the user's choices with Pydantic (`QuestionRequest` in `models.py`).
-2. The app builds the messages: a **system prompt** (the LLM's instructions, in `prompts.py`)
+1. The page checks the user's choices with Pydantic (`QuestionRequest` in `models_be.py`).
+2. The app builds the messages: a **system prompt** (the LLM's instructions, in `prompts_be.py`)
    and a **user prompt** with the chosen language and difficulty.
 3. The request goes to OpenRouter through the `openai` Python package, because OpenRouter
    accepts the same API as OpenAI.
@@ -109,19 +109,19 @@ uv run ruff check --fix && uv run pytest && uv run pyright
 main.py                    entry point: loads .env, sets up the navigation bar
 app_pages/                 one file per page (only Streamlit code). This is the frontend section.
   components/                parts used by several pages
-    review_note.py             the foldable note about what a page demonstrates
-    task_map.py                the course tasks and the page that shows each one
+    review_note_fe.py          the foldable note about what a page demonstrates
+    task_map_fe.py             the course tasks and the page that shows each one
 src/interview_app/         the logic, no Streamlit code
-  questions.py               builds the prompt and sends the question request
-  interviewer_guide.py       the Interviewer guide request
-  chatbot.py                 the HR chatbot's request
-  guardrails.py              the Guardrails page's layers and attacks
+  questions_be.py            builds the prompt and sends the question request
+  interviewer_guide_be.py    the Interviewer guide request
+  chatbot_be.py              the HR chatbot's request
+  guardrails_be.py           the Guardrails page's layers and attacks
   shared/                    helpers used by several pages, not tied to one page
-    client_creator.py          the OpenRouter client and the model choice
-    prompts.py                 all system prompts
-    models.py                  Pydantic models for requests and answers
-    pricing.py                 model prices and request cost
-    constants.py               languages, difficulties, models, token limits
+    client_creator_be.py       the OpenRouter client and the model choice
+    prompts_be.py              all system prompts
+    models_be.py               Pydantic models for requests and answers
+    pricing_be.py              model prices and request cost
+    constants_be.py            languages, difficulties, models, token limits
 evaluation/                prompt evaluation (see evaluation/README.md)
 tests/                     pytest tests
 .streamlit/config.toml     picks the app's theme (one line to switch)
