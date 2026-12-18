@@ -3,7 +3,6 @@
 import pytest
 
 from interview_app.guardrails_be import (
-    MAX_INPUT_LENGTH,
     ask_with_guardrails,
     classify_scope,
     find_injection,
@@ -56,8 +55,9 @@ def test_empty_input_is_blocked(message):
 
 
 def test_input_at_the_limit_passes_and_one_more_character_is_blocked():
-    assert validate_input("a" * MAX_INPUT_LENGTH) is None
-    assert "too long" in str(validate_input("a" * (MAX_INPUT_LENGTH + 1)))
+    # The limit is 500 characters (set inside validate_input())
+    assert validate_input("a" * 500) is None
+    assert "too long" in str(validate_input("a" * 501))
 
 
 def test_blocked_input_never_reaches_the_model(fake_weak_model):

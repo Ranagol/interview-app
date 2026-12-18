@@ -42,7 +42,9 @@ def fake_ai():
 
 
 def open_page(page: str) -> AppTest:
-    app = AppTest.from_file(MAIN).run()
+    # 10 seconds per page run instead of Streamlit's default 3: on a busy computer, a page run
+    # can take longer than 3 seconds, and the test failed with "AppTest script run timed out".
+    app = AppTest.from_file(MAIN, default_timeout=10).run()
     app.switch_page(f"app_pages/{page}_fe.py").run()
     return app
 
@@ -183,7 +185,7 @@ def test_generate_page_uses_the_chosen_model_and_shows_it(fake_generate_page):
 
 
 def test_home_page_shows_the_task_map_with_working_links():
-    app = AppTest.from_file(MAIN).run()  # starts on the home page
+    app = AppTest.from_file(MAIN, default_timeout=10).run()  # starts on the home page
 
     # A page link to a file that isn't a page raises an error, so no exception means every link works
     assert not app.exception
